@@ -1,14 +1,7 @@
 const LOCATION_CHANGE_EVENT = "sa:locationchange";
 
-/**
- * Patching the History API is what keeps this router-agnostic — pushState and
- * replaceState fire no native event. The patches broadcast a synthetic event
- * rather than calling onChange directly so several subscribers can coexist on
- * one set of patched methods.
- *
- * @param {() => void} onChange - invoked after every navigation
- * @returns {() => void} unsubscribe — restores the original History methods
- */
+// pushState and replaceState fire no event, so they are patched to send one.
+// Returns an unsubscribe that puts the original methods back.
 export function subscribeToRouteChanges(onChange) {
   if (typeof window === "undefined") return () => {};
 

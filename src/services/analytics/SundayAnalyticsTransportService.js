@@ -1,14 +1,5 @@
-/**
- * sendBeacon first so the hit survives an unload; the keepalive fetch covers
- * browsers without it as well as beacons the browser refuses to queue.
- *
- * The body goes out as text/plain rather than JSON to keep it a CORS-simple
- * request — a preflight would be dropped during unload. The ingest function
- * parses the text as JSON regardless of content-type.
- *
- * @param {string} apiUrl - the ingest endpoint
- * @param {Record<string, unknown>} payload - the hit payload
- */
+// text/plain, not JSON, keeps it a simple CORS request: a preflight is dropped on
+// page unload. The ingest parses the body as JSON anyway.
 export function sendHit(apiUrl, payload) {
   if (typeof window === "undefined") return;
   const body = JSON.stringify(payload);
@@ -25,7 +16,7 @@ export function sendHit(apiUrl, payload) {
       keepalive: true,
       method: "POST",
     }).catch(() => {
-      // Analytics is best-effort; a dropped hit must never surface to the host app.
+      // A lost hit is fine; it must never throw into the page.
     });
   }
 }

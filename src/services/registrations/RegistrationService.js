@@ -1,8 +1,4 @@
-// Supabase access for camp registrations.
-//
-// Every method resolves to `{ data, error }` and never throws. Rows are stored
-// snake_case; `buildRegistrationRow` is the only place the camelCase form shape
-// is translated.
+// Methods return { data, error } and never throw.
 import { getSupabase } from "../supabase/SupabaseService";
 import {
   SHIRT_PRICE,
@@ -13,10 +9,8 @@ import { getDaysSince, getCurrentYear } from "../../utils/formatting/FormatUtili
 
 const REGISTRATIONS_TABLE = "camp_registrations";
 
-// The boundary between the form's shape and the table's. Everything downstream
-// of here is a database row, and nothing upstream needs to know the column
-// names. `total_cost` and `camp_year` are derived here rather than accepted
-// from the caller so a client cannot set its own price or backdate a sign-up.
+// total_cost and camp_year are computed here, never taken from the caller, so a
+// client can't set its own price or backdate a sign-up.
 const buildRegistrationRow = (formData, userId) => ({
   user_id: userId,
   kid_name: formData.kidName,
@@ -37,10 +31,8 @@ const buildRegistrationRow = (formData, userId) => ({
 });
 
 const RegistrationService = {
-  // The row id is minted here rather than read back from the insert. The select
-  // policy identifies a family by its session, and a parent filing without an
-  // account has none, so the returning clause on their insert would come back
-  // empty and the payment page would have no registration to show.
+  // The id is made here, not read back: a parent with no account can't select
+  // the row, so a returning insert would come back empty.
   async createRegistration(registrationData, userId = null) {
     const supabase = await getSupabase();
     const row = { id: crypto.randomUUID(), ...buildRegistrationRow(registrationData, userId) };
@@ -82,8 +74,7 @@ const RegistrationService = {
     return { data: data ?? [], error: error ?? null };
   },
 
-  // Falls back to the current year rather than an empty list, so a failed read
-  // still leaves the staff panel with a year to filter by.
+  // Falls back to the current year so the staff panel always has a year to filter by.
   async getAllYears() {
     const supabase = await getSupabase();
     const { data, error } = await supabase
@@ -102,9 +93,7 @@ const RegistrationService = {
     };
   },
 
-  // Names the row and nothing else. Which rows this account may touch is the
-  // update policy's answer, and a predicate repeated here would only be a
-  // second copy of it that the browser is free to drop.
+  // No owner filter here: the update policy decides which rows an account may change.
   async updateRegistration(id, updates) {
     const supabase = await getSupabase();
     const { data, error } = await supabase
@@ -121,9 +110,7 @@ const RegistrationService = {
     return this.updateRegistration(id, { cashapp_username: cashappUsername });
   },
 
-  // Deliberately not constrained by user id: verifying payment is a staff
-  // action against someone else's row, and the staff policy is what authorises
-  // it. This is the one write that crosses owners.
+  // No user id filter: staff mark other families' rows paid; the staff policy allows it.
   async updatePaymentStatus(id, status) {
     const supabase = await getSupabase();
     const { data, error } = await supabase
@@ -136,8 +123,7 @@ const RegistrationService = {
     return { data: data ?? null, error: error ?? null };
   },
 
-  // The edit window runs from creation, not from the camp date, so a parent who
-  // signs up early still gets the same number of days to correct a shirt size.
+  // The edit window counts from sign-up, not the camp date; the database enforces it too.
   canEdit(registration) {
     const daysSinceCreation = getDaysSince(registration?.created_at);
     return daysSinceCreation !== null && daysSinceCreation <= EDIT_WINDOW_DAYS;

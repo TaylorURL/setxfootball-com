@@ -24,16 +24,11 @@ function writeDescriptor(descriptor) {
   try {
     window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(descriptor));
   } catch {
-    // Best-effort; an unwritable store just means a new id next call.
+    // Blocked storage only means a new id on the next call.
   }
 }
 
-/**
- * Every call bumps lastActivity, so the id only rolls after a genuine gap in
- * traffic — an active session never expires mid-visit.
- *
- * @returns {string} the active session id
- */
+// Every call refreshes lastActivity, so an active visit never gets a new id.
 export function resolveSessionId() {
   if (typeof window === "undefined") return createSessionId();
   const now = Date.now();

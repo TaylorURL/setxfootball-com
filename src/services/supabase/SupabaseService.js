@@ -1,5 +1,5 @@
-// The client is imported on first call: it is about a third of the bundle and
-// most visitors never query. No fallback URL or key, so live credentials never get committed.
+// Loaded on first call: it is a third of the bundle and most visitors never query.
+// No fallback URL or key, so live credentials never get committed.
 const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
 const supabaseKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
 
@@ -22,9 +22,8 @@ export const getSupabase = () => {
   return pending;
 };
 
-// Whether this browser could hold a session, checked without loading the client.
-// Matches the `sb-<ref>-auth-token` prefix because large sessions and the PKCE
-// verifier use numbered or suffixed keys; tokens in the URL count too.
+// Checks for a session without loading the client. Matches the key prefix because
+// large sessions and the PKCE verifier add suffixes; tokens in the URL count too.
 export const hasStoredSession = () => {
   if (typeof window === "undefined" || !supabaseUrl) return false;
 
@@ -46,9 +45,7 @@ export const hasStoredSession = () => {
     }
     return false;
   } catch {
-    // Storage the browser refuses to open answers nothing either way, and a
-    // reader wrongly treated as signed out is worse than a download nobody
-    // needed, so the client is left to decide it.
+    // Storage blocked: assume a session, since wrongly signing someone out is worse.
     return true;
   }
 };
