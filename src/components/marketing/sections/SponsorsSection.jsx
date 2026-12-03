@@ -1,4 +1,3 @@
-/** The businesses and families funding the camp. */
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
 import { SPONSORS, SPONSOR_NOTES } from "../../../constants/camp/CampContentConstants";

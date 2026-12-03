@@ -1,13 +1,5 @@
-/**
- * The camp's answers, as headings shaped like the questions parents type.
- *
- * The rendered list and the FAQPage markup are built from one array, so a
- * search result quoting an answer quotes what the page says.
- *
- * Native `details` elements rather than scripted panels: they open with no
- * JavaScript, the browser's own find reaches inside a shut one, and a crawler
- * reads the answer whether the panel is open or not.
- */
+// The list and the FAQPage markup come from one array so search results match the page.
+// Native <details>: works without JavaScript, and find-in-page and crawlers see closed answers.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
 import { FAQ } from "../../../constants/camp/CampContentConstants";

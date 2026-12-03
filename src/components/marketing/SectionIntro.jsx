@@ -1,15 +1,4 @@
-/**
- * @param {object} props
- * @param {string} [props.eyebrow] - Optional small uppercase label.
- * @param {React.ReactNode} [props.badge] - Optional inline icon + label group
- *   (rendered with the same register as eyebrow).
- * @param {React.ReactNode} props.title - Display heading content.
- * @param {'h1'|'h2'} [props.as='h2'] - Heading level. The section that leads a
- *   route sets h1; every section under it keeps the default.
- * @param {React.ReactNode} [props.children] - Supporting copy beneath the heading.
- * @param {'start'|'center'} [props.align='start'] - Text alignment.
- * @param {string} [props.className]
- */
+// Only the section that leads a page passes as="h1"; the rest keep h2.
 import clsx from "clsx";
 
 const SectionIntro = ({

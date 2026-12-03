@@ -1,11 +1,4 @@
-/**
- * Per-page head tags: title, description, canonical, Open Graph and Twitter.
- *
- * Every page renders one of these with a `PAGE_SEO` entry. The canonical URL is
- * built from `path` rather than read from the browser so it is stable no matter
- * what query or hash a visitor arrived with, and the title only appends the
- * site name when the page has not already included it.
- */
+// The canonical URL is built from `path`, not the browser, so a query or hash never changes it.
 import { Helmet } from "react-helmet-async";
 import {
   SITE_URL,

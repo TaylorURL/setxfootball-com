@@ -1,11 +1,4 @@
-/**
- * Waits for the auth session to resolve before deciding. Without that, a
- * signed-in user refreshing the page gets bounced to /auth mid-load.
- *
- * @param {object} props
- * @param {React.ReactNode} props.children - The protected page.
- * @param {boolean} [props.requireStaff=false] - Require staff/admin role.
- */
+// Waits for the session to load first, or a signed-in refresh bounces to /auth.
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/auth/AuthContext";
 import Skeleton, { LoadingRegion } from "../ui/Skeleton";
@@ -13,7 +6,6 @@ import Skeleton, { LoadingRegion } from "../ui/Skeleton";
 const ProtectedRoute = ({ children, requireStaff = false }) => {
   const { user, loading, isStaff } = useAuth();
 
-  // A blank page for the length of a session round trip reads as a broken one.
   if (loading) {
     return (
       <LoadingRegion

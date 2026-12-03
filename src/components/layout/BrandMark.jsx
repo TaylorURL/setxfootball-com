@@ -1,17 +1,4 @@
-/**
- * Renders as a Link when `to` is set, a button when `onClick` is set, and a
- * plain element otherwise, so each surface picks its own interaction without
- * re-implementing the lockup.
- *
- * @param {object} props
- * @param {string} [props.subtitle='Youth Camp · Daisetta TX']
- * @param {'sm'|'md'|'lg'} [props.size='md'] - Lockup scale.
- * @param {'horizontal'|'vertical'} [props.orientation='horizontal']
- * @param {boolean} [props.light=false] - White-on-dark variant for hero overlays.
- * @param {string} [props.to] - Router destination; renders a Link.
- * @param {() => void} [props.onClick] - Click handler; renders a button.
- * @param {string} [props.className]
- */
+// Renders a Link when `to` is set, a button when only `onClick` is set, else a span.
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import logo96 from "../../assets/logo-96w.png";
@@ -19,8 +6,7 @@ import logo192 from "../../assets/logo-192w.png";
 import logoWebp96 from "../../assets/logo-96w.webp";
 import logoWebp192 from "../../assets/logo-192w.webp";
 
-// The mark draws at 28 to 48 CSS pixels, so 96 covers a standard screen and 192
-// a retina one. Anything wider is weight the lockup never renders.
+// The mark draws at 28 to 48px, so 96w and 192w cover standard and retina screens.
 const LOGO_WEBP = `${logoWebp96} 96w, ${logoWebp192} 192w`;
 const LOGO_PNG = `${logo96} 96w, ${logo192} 192w`;
 

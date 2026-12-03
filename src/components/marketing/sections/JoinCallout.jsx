@@ -1,9 +1,4 @@
-/**
- * The closing call to action, shaped like a ticket: the red panel with the
- * copy and the two buttons, and the white stub beside it carrying the price.
- * Takes the shirt price from `constants/camp/CampConstants` so the figure beside the
- * sign-up button is the one the form will charge.
- */
+// The price comes from CampConstants so it matches what the form charges.
 import { Link } from "react-router-dom";
 import Reveal from "../Reveal";
 import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camp/CampConstants";

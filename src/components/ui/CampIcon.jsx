@@ -1,19 +1,5 @@
-/**
- * The camp's icon set: thirty flat marks with a heavy indigo outline, drawn
- * on a 64-unit canvas and transparent behind the drawing, so one sits on a
- * white card, on ice or on the turf without a tile under it.
- *
- * Each is served as its own file rather than inlined, because a page uses a
- * handful and the browser caches the ones it has seen. The mark is decorative
- * everywhere it appears: the label beside it carries the meaning, so the image
- * is hidden from assistive technology.
- *
- * @param {object} props
- * @param {keyof typeof ICONS} props.name
- * @param {number} [props.size=64] - Rendered box in CSS pixels; the file is
- *   vector, so any size stays sharp.
- * @param {string} [props.className]
- */
+// Each icon is its own file, not inlined, so the browser caches the few a page uses.
+// Always decorative: the label beside it carries the meaning.
 import clsx from "clsx";
 import americanFootball from "../../assets/icons/american-football.svg";
 import athlete from "../../assets/icons/athlete.svg";

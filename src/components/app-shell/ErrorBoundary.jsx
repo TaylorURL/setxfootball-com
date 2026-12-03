@@ -1,17 +1,5 @@
-/**
- * The last line of defence: catches a render error anywhere below it and shows
- * a reload prompt instead of a blank page.
- *
- * Mounted at the very top in `src/index.js`, outside the providers, so a failure
- * inside a provider still has somewhere to land.
- *
- * A ChunkLoadError is the special case where the document a visitor is holding
- * points at a bundle the new deploy has replaced. The chunk fetch either
- * returns a 404 or, if the SPA fallback swallows it, the HTML the fallback
- * hands back. Either way the browser cannot execute it. Reloading once picks
- * up the current document, and a sessionStorage flag stops the reload from
- * looping if the problem is not a stale bundle.
- */
+// A chunk error means a deploy replaced the bundle this page points at: reload once
+// for the new page; the sessionStorage flag stops a reload loop.
 import { Component } from "react";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 
@@ -26,9 +14,6 @@ const isChunkLoadError = (error) => {
   );
 };
 
-// Deliberately dependency-free, not even the shared action class, because if
-// the failure reached the top of the tree, anything this screen imports could be
-// the thing that threw. The classes are written out on purpose.
 const DefaultFallback = () => (
   <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 bg-ds-bg px-6 text-center">
     <span className="eyebrow">System Error</span>
@@ -54,14 +39,12 @@ class ErrorBoundary extends Component {
   }
 
   componentDidMount() {
-    // A clean mount means the chunk problem the last reload chased is over, so
-    // the guard resets for a later deploy in the same tab.
+    // A clean mount clears the flag so a later deploy in this tab can reload again.
     if (!this.state.hasError && typeof window !== "undefined") {
       try {
         window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
       } catch {
-        // sessionStorage may be blocked; the flag stays, which only costs the
-        // next chunk error a fallback instead of a reload.
+        // sessionStorage can be blocked; ignore it.
       }
     }
   }
@@ -73,8 +56,7 @@ class ErrorBoundary extends Component {
         alreadyReloaded = window.sessionStorage.getItem(CHUNK_RELOAD_KEY) === "1";
         if (!alreadyReloaded) window.sessionStorage.setItem(CHUNK_RELOAD_KEY, "1");
       } catch {
-        // Private mode blocks sessionStorage. The one-shot reload still helps
-        // the common case, so fall through and take it.
+        // Private mode blocks sessionStorage; reload anyway.
       }
       if (!alreadyReloaded) {
         window.location.reload();

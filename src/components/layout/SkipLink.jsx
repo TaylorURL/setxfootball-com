@@ -1,8 +1,3 @@
-/**
- * The first thing the keyboard reaches on any page. It sits off-screen until it
- * takes focus, then lands on the page's own content instead of making someone
- * tab through the whole navigation to reach it.
- */
 const SkipLink = () => (
   <a
     href="#main"

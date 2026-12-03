@@ -1,11 +1,4 @@
-/**
- * @param {object} props
- * @param {React.ReactNode} props.children - Page body.
- * @param {boolean} [props.padded=true] - Clear the fixed navbar by exactly its
- *   own height, so the first section's surface runs up to the bar rather than
- *   leaving a band of the page ground under it. Set false for full-bleed hero
- *   pages that render under the bar themselves.
- */
+// Set padded={false} on a full-bleed hero page that draws under the fixed navbar itself.
 import SplitRail from "@taylorurl/split-rail";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
