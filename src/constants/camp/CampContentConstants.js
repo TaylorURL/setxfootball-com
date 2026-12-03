@@ -8,59 +8,59 @@
  * between the page that states it and the page that repeats it.
  *
  * The shirt price is the exception, and the one thing to be careful with: it is
- * written out as copy here and defined as `SHIRT_PRICE` in `utils/constants`,
+ * written out as copy here and defined as `SHIRT_PRICE` in `constants/camp/CampConstants`,
  * which is what the form actually charges. Changing one without the other
  * leaves the site advertising a price it does not bill.
  */
-import img1 from "../assets/images/1.JPG";
-import img2 from "../assets/images/2.JPG";
-import img3 from "../assets/images/3.JPG";
-import img4 from "../assets/images/4.JPG";
-import img5 from "../assets/images/5.JPG";
-import img6 from "../assets/images/6.JPG";
-import img7 from "../assets/images/7.JPG";
-import img8 from "../assets/images/8.JPG";
-import img1Jpg400 from "../assets/images/1-400w.jpg";
-import img2Jpg400 from "../assets/images/2-400w.jpg";
-import img3Jpg400 from "../assets/images/3-400w.jpg";
-import img4Jpg400 from "../assets/images/4-400w.jpg";
-import img5Jpg400 from "../assets/images/5-400w.jpg";
-import img6Jpg400 from "../assets/images/6-400w.jpg";
-import img7Jpg400 from "../assets/images/7-400w.jpg";
-import img8Jpg400 from "../assets/images/8-400w.jpg";
-import img1Small from "../assets/images/1-400w.webp";
-import img1Large from "../assets/images/1-800w.webp";
-import img2Small from "../assets/images/2-400w.webp";
-import img2Large from "../assets/images/2-640w.webp";
-import img3Small from "../assets/images/3-400w.webp";
-import img3Large from "../assets/images/3-640w.webp";
-import img4Small from "../assets/images/4-400w.webp";
-import img4Large from "../assets/images/4-800w.webp";
-import img5Small from "../assets/images/5-400w.webp";
-import img5Large from "../assets/images/5-640w.webp";
-import img6Small from "../assets/images/6-400w.webp";
-import img6Large from "../assets/images/6-640w.webp";
-import img7Small from "../assets/images/7-400w.webp";
-import img7Large from "../assets/images/7-640w.webp";
-import img8Small from "../assets/images/8-400w.webp";
-import img8Large from "../assets/images/8-640w.webp";
-import img1Avif400 from "../assets/images/1-400w.avif";
-import img1Avif800 from "../assets/images/1-800w.avif";
-import img2Avif400 from "../assets/images/2-400w.avif";
-import img2Avif640 from "../assets/images/2-640w.avif";
-import img3Avif400 from "../assets/images/3-400w.avif";
-import img3Avif640 from "../assets/images/3-640w.avif";
-import img4Avif400 from "../assets/images/4-400w.avif";
-import img4Avif800 from "../assets/images/4-800w.avif";
-import img5Avif400 from "../assets/images/5-400w.avif";
-import img5Avif640 from "../assets/images/5-640w.avif";
-import img6Avif400 from "../assets/images/6-400w.avif";
-import img6Avif640 from "../assets/images/6-640w.avif";
-import img7Avif400 from "../assets/images/7-400w.avif";
-import img7Avif640 from "../assets/images/7-640w.avif";
-import img8Avif400 from "../assets/images/8-400w.avif";
-import img8Avif640 from "../assets/images/8-640w.avif";
-import { CAMP_SEASON } from "../utils/constants";
+import img1 from "../../assets/images/1.JPG";
+import img2 from "../../assets/images/2.JPG";
+import img3 from "../../assets/images/3.JPG";
+import img4 from "../../assets/images/4.JPG";
+import img5 from "../../assets/images/5.JPG";
+import img6 from "../../assets/images/6.JPG";
+import img7 from "../../assets/images/7.JPG";
+import img8 from "../../assets/images/8.JPG";
+import img1Jpg400 from "../../assets/images/1-400w.jpg";
+import img2Jpg400 from "../../assets/images/2-400w.jpg";
+import img3Jpg400 from "../../assets/images/3-400w.jpg";
+import img4Jpg400 from "../../assets/images/4-400w.jpg";
+import img5Jpg400 from "../../assets/images/5-400w.jpg";
+import img6Jpg400 from "../../assets/images/6-400w.jpg";
+import img7Jpg400 from "../../assets/images/7-400w.jpg";
+import img8Jpg400 from "../../assets/images/8-400w.jpg";
+import img1Small from "../../assets/images/1-400w.webp";
+import img1Large from "../../assets/images/1-800w.webp";
+import img2Small from "../../assets/images/2-400w.webp";
+import img2Large from "../../assets/images/2-640w.webp";
+import img3Small from "../../assets/images/3-400w.webp";
+import img3Large from "../../assets/images/3-640w.webp";
+import img4Small from "../../assets/images/4-400w.webp";
+import img4Large from "../../assets/images/4-800w.webp";
+import img5Small from "../../assets/images/5-400w.webp";
+import img5Large from "../../assets/images/5-640w.webp";
+import img6Small from "../../assets/images/6-400w.webp";
+import img6Large from "../../assets/images/6-640w.webp";
+import img7Small from "../../assets/images/7-400w.webp";
+import img7Large from "../../assets/images/7-640w.webp";
+import img8Small from "../../assets/images/8-400w.webp";
+import img8Large from "../../assets/images/8-640w.webp";
+import img1Avif400 from "../../assets/images/1-400w.avif";
+import img1Avif800 from "../../assets/images/1-800w.avif";
+import img2Avif400 from "../../assets/images/2-400w.avif";
+import img2Avif640 from "../../assets/images/2-640w.avif";
+import img3Avif400 from "../../assets/images/3-400w.avif";
+import img3Avif640 from "../../assets/images/3-640w.avif";
+import img4Avif400 from "../../assets/images/4-400w.avif";
+import img4Avif800 from "../../assets/images/4-800w.avif";
+import img5Avif400 from "../../assets/images/5-400w.avif";
+import img5Avif640 from "../../assets/images/5-640w.avif";
+import img6Avif400 from "../../assets/images/6-400w.avif";
+import img6Avif640 from "../../assets/images/6-640w.avif";
+import img7Avif400 from "../../assets/images/7-400w.avif";
+import img7Avif640 from "../../assets/images/7-640w.avif";
+import img8Avif400 from "../../assets/images/8-400w.avif";
+import img8Avif640 from "../../assets/images/8-640w.avif";
+import { CAMP_SEASON } from "./CampConstants";
 
 // Each photograph at two widths in three formats, ordered the way the browser
 // reads them: AVIF, WebP behind it, and the JPEG the oldest ones fall to. The

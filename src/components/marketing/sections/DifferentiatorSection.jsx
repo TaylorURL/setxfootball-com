@@ -1,5 +1,5 @@
 import Reveal from "../Reveal";
-import { surfaceProps } from "../surface";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { ScrollReveal } from "../../reactbits";
 import CampIcon from "../../ui/CampIcon";
 

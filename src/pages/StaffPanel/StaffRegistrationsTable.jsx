@@ -13,7 +13,7 @@ import {
   TableCell,
   Text,
 } from "@bradley-t-t/sunday-design-system";
-import { formatDate, formatCurrency } from "../../utils/helpers";
+import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
 import Skeleton from "../../components/ui/Skeleton";
 import { GROUP_STATUS, PaymentToggle, ExpandedDetail } from "./parts";
 

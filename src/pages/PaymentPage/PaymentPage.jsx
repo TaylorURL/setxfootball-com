@@ -13,7 +13,7 @@ import { ArrowLeft, CheckCircle2, Copy, Check, DollarSign } from "lucide-react";
 import { Field, Input, Alert } from "@bradley-t-t/sunday-design-system";
 import MarketingPage from "../../components/layout/MarketingPage";
 import RegistrationService from "../../services/RegistrationService";
-import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../utils/constants";
+import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../constants/camp/CampConstants";
 import Seo from "../../components/seo/Seo";
 import { PAGE_SEO } from "../../components/seo/seoContent";
 import { actionClass } from "../../components/ui/actionClass";

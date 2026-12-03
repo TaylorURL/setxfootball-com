@@ -1,5 +1,5 @@
 /**
- * @module shirtOrders
+ * @module ShirtOrderUtility
  * @description Single source of truth for how a multi-shirt order is encoded
  * into, and decoded out of, the `shirt_size` text column.
  *

@@ -1,12 +1,12 @@
 /** The businesses and families funding the camp. */
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { SPONSORS, SPONSOR_NOTES } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { SPONSORS, SPONSOR_NOTES } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
 import Photo from "../../ui/Photo";
 import { actionClass } from "../../ui/actionClass";
-import { CAMP_PHONE } from "../../../utils/constants";
+import { CAMP_PHONE } from "../../../constants/camp/CampConstants";
 
 const SponsorsSection = ({ surface }) => (
   <>

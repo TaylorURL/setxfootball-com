@@ -1,4 +1,7 @@
-import { SESSION_INACTIVITY_MS, SESSION_STORAGE_KEY } from "./constants";
+import {
+  SESSION_INACTIVITY_MS,
+  SESSION_STORAGE_KEY,
+} from "../../constants/analytics/SundayAnalyticsConstants";
 
 function createSessionId() {
   if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();

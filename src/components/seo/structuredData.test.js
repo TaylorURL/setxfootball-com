@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { breadcrumbList, faqPage } from "./structuredData";
 import { PAGE_SEO, SITE_URL } from "./seoContent";
-import { FAQ } from "../../content/campContent";
+import { FAQ } from "../../constants/camp/CampContentConstants";
 
 const ISLAND = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 

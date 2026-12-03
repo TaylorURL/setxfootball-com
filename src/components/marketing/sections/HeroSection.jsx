@@ -6,13 +6,13 @@
  * both as the first white band on the page.
  */
 import { Link } from "react-router-dom";
-import { REGISTER_PATH } from "../../layout/navLinks";
-import { HERO_IMAGE } from "../../../content/campContent";
+import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
+import { HERO_IMAGE } from "../../../constants/camp/CampContentConstants";
 import { actionClass } from "../../ui/actionClass";
 import CampIcon from "../../ui/CampIcon";
 import Photo from "../../ui/Photo";
 import { BlurText } from "../../reactbits";
-import { CAMP_SEASON, SHIRT_PRICE } from "../../../utils/constants";
+import { CAMP_SEASON, SHIRT_PRICE } from "../../../constants/camp/CampConstants";
 
 export const CAMP_FACTS_ID = "camp-facts";
 

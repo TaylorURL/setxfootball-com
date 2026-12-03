@@ -28,7 +28,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
-const CONTENT = path.join(ROOT, "src", "content", "campContent.js");
+const CONTENT = path.join(ROOT, "src", "constants", "camp", "CampContentConstants.js");
 const SECTIONS = path.join(ROOT, "src", "components", "marketing", "sections");
 
 const fail = (why) => {
@@ -92,7 +92,7 @@ function sourcesFor(exportName, content) {
   const largeWidth = args[3].trim();
   const fileFor = (identifier) => {
     const found = content.match(new RegExp(`import ${identifier} from "([^"]+)"`));
-    if (!found) fail(`${identifier} is not imported in campContent.js`);
+    if (!found) fail(`${identifier} is not imported in CampContentConstants.js`);
     return path.basename(found[1]);
   };
   return { small: fileFor(pair[1]), large: fileFor(pair[2]), largeWidth };

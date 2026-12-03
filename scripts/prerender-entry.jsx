@@ -10,8 +10,8 @@
  */
 import { StaticRouter } from "react-router";
 import { prerenderToNodeStream } from "react-dom/static";
-import App from "../src/app/App";
-import Root from "../src/app/Root";
+import App from "../src/App";
+import Root from "../src/components/app-shell/Root";
 
 // React streams a Suspense boundary larger than this budget separately: the
 // fallback goes in the shell and the resolved content follows in a hidden div

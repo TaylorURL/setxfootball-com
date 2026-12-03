@@ -17,12 +17,17 @@
  */
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { REGISTER_PATH } from "./navLinks";
+import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
 import { actionClass } from "../ui/actionClass";
 import CampIcon from "../ui/CampIcon";
-import { CAMP_PHONE, CAMP_EMAIL, CAMP_LOCALITY, CAMP_SEASON } from "../../utils/constants";
+import {
+  CAMP_PHONE,
+  CAMP_EMAIL,
+  CAMP_LOCALITY,
+  CAMP_SEASON,
+} from "../../constants/camp/CampConstants";
 import { SplitText } from "../reactbits";
-import { getCurrentYear } from "../../utils/helpers";
+import { getCurrentYear } from "../../utils/formatting/FormatUtility";
 
 const CONTACTS = [
   { icon: MapPin, label: `${CAMP_LOCALITY}, TX`, href: null },

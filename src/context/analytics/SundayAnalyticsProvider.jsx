@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 
-import { collectPageview } from "./collect";
-import { DEFAULT_API_URL } from "./constants";
-import { SundayAnalyticsContext } from "./context";
-import { subscribeToRouteChanges } from "./history";
-import { sendHit } from "./transport";
+import { collectPageview } from "../../services/analytics/SundayAnalyticsCollectService";
+import { DEFAULT_API_URL } from "../../constants/analytics/SundayAnalyticsConstants";
+import { SundayAnalyticsContext } from "./SundayAnalyticsContext";
+import { subscribeToRouteChanges } from "../../services/analytics/SundayAnalyticsHistoryService";
+import { sendHit } from "../../services/analytics/SundayAnalyticsTransportService";
 
 /**
  * Router-agnostic pageview tracking: mounting is enough, no route hook needed.

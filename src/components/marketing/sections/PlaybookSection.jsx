@@ -1,8 +1,8 @@
 // The playbook sits on navy: a yard line under the heading, and the three steps as white cards with their number and their mark.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { PLAYBOOK } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { PLAYBOOK } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText, CountUp } from "../../reactbits";
 import CampIcon from "../../ui/CampIcon";
 

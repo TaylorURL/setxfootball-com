@@ -1,8 +1,8 @@
 // Shared by both the desktop table and the mobile card list.
 import { Shirt } from "lucide-react";
 import { Card, Button, Badge, Separator, Text, Eyebrow } from "@bradley-t-t/sunday-design-system";
-import { formatDate, formatCurrency } from "../../utils/helpers";
-import { parseShirtOrders } from "../../utils/shirtOrders";
+import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
+import { parseShirtOrders } from "../../utils/registrations/ShirtOrderUtility";
 
 export const GROUP_STATUS = {
   paid: { tone: "positive", label: "All Paid" },

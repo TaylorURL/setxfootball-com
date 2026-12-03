@@ -1,5 +1,5 @@
 /**
- * @module helpers
+ * @module FormatUtility
  * @description Utility functions for formatting and date calculations.
  */
 

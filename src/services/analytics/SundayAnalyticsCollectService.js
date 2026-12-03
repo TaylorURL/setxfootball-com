@@ -1,4 +1,4 @@
-import { resolveSessionId } from "./session";
+import { resolveSessionId } from "./SundayAnalyticsSessionService";
 
 // Empty and absent both become null so the server never stores blank strings.
 function utm(params, key) {

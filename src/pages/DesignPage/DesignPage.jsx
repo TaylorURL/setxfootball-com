@@ -10,7 +10,7 @@ import JoinCallout from "../../components/marketing/sections/JoinCallout";
 import Seo from "../../components/seo/Seo";
 import { PAGE_SEO } from "../../components/seo/seoContent";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
-import { REGISTER_PATH } from "../../components/layout/navLinks";
+import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
 import { actionClass } from "../../components/ui/actionClass";
 import CampIcon, { ICONS } from "../../components/ui/CampIcon";
 

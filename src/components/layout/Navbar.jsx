@@ -12,10 +12,14 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X, User, LogOut, LayoutDashboard, ChevronDown, Phone, Mail } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import BrandMark from "./BrandMark";
-import { PUBLIC_NAV_LINKS, REGISTER_PATH, NAV_PANEL } from "./navLinks";
+import {
+  PUBLIC_NAV_LINKS,
+  REGISTER_PATH,
+  NAV_PANEL,
+} from "../../constants/navigation/NavigationConstants";
 import { actionClass } from "../ui/actionClass";
 import CampIcon from "../ui/CampIcon";
-import { CAMP_PHONE, CAMP_EMAIL } from "../../utils/constants";
+import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
 
 // A plain string className lets React Router add its own `active` class, which
 // is what the red bar keys off.

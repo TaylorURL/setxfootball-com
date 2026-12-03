@@ -1,10 +1,10 @@
 import ReactDOM from "react-dom/client";
 import "@bradley-t-t/sunday-design-system/styles.css";
-import "./index.css";
+import "./styles/index.css";
 import "./components/reactbits/reactbits.css";
-import App, { preloadRoute } from "./app/App";
-import Root from "./app/Root";
-import reportWebVitals from "./library/reportWebVitals";
+import App, { preloadRoute } from "./App";
+import Root from "./components/app-shell/Root";
+import reportWebVitals from "./services/analytics/WebVitalsService";
 
 // The head in index.html answers crawlers that run no JavaScript. React hoists
 // the Seo component's tags in alongside it rather than over it, so the static

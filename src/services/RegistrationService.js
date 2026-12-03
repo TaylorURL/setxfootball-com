@@ -3,9 +3,9 @@
 // Every method resolves to `{ data, error }` and never throws. Rows are stored
 // snake_case; `buildRegistrationRow` is the only place the camelCase form shape
 // is translated.
-import { getSupabase } from "../library/supabaseClient";
-import { SHIRT_PRICE, EDIT_WINDOW_DAYS, PAYMENT_STATUSES } from "../utils/constants";
-import { getDaysSince, getCurrentYear } from "../utils/helpers";
+import { getSupabase } from "./supabase/SupabaseService";
+import { SHIRT_PRICE, EDIT_WINDOW_DAYS, PAYMENT_STATUSES } from "../constants/camp/CampConstants";
+import { getDaysSince, getCurrentYear } from "../utils/formatting/FormatUtility";
 
 const REGISTRATIONS_TABLE = "camp_registrations";
 

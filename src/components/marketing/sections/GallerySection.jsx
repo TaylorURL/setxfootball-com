@@ -6,8 +6,8 @@
  */
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { GALLERY, GALLERY_NOTES } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { GALLERY, GALLERY_NOTES } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import Photo from "../../ui/Photo";
 
 const GallerySection = ({ surface }) => (

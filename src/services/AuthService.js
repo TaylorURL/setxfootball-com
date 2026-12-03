@@ -4,7 +4,7 @@
 // Every method resolves to `{ data, error }` and never throws: Supabase errors
 // come back in `error`, so callers branch rather than try/catch. The two
 // exceptions are marked where they sit.
-import { getSupabase } from "../library/supabaseClient";
+import { getSupabase } from "./supabase/SupabaseService";
 
 const AuthService = {
   async signUp(email, password, fullName) {

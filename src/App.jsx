@@ -19,12 +19,12 @@
  */
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "../context/AuthContext";
-import RouteFocus from "./RouteFocus";
-import SkipLink from "../components/layout/SkipLink";
-import ProtectedRoute from "./ProtectedRoute";
-import Skeleton, { LoadingRegion } from "../components/ui/Skeleton";
-import { ClickSpark } from "../components/reactbits";
+import { AuthProvider } from "./context/AuthContext";
+import RouteFocus from "./components/app-shell/RouteFocus";
+import SkipLink from "./components/layout/SkipLink";
+import ProtectedRoute from "./components/app-shell/ProtectedRoute";
+import Skeleton, { LoadingRegion } from "./components/ui/Skeleton";
+import { ClickSpark } from "./components/reactbits";
 
 /**
  * One page of the table, and the loader the entry can run ahead of it.
@@ -57,20 +57,20 @@ const page = (load) => {
   return Page;
 };
 
-const HomePage = page(() => import("../pages/HomePage/HomePage"));
-const AboutPage = page(() => import("../pages/AboutPage/AboutPage"));
-const GalleryPage = page(() => import("../pages/GalleryPage/GalleryPage"));
-const SponsorsPage = page(() => import("../pages/SponsorsPage/SponsorsPage"));
-const RegisterPage = page(() => import("../pages/RegisterPage/RegisterPage"));
-const AuthPage = page(() => import("../pages/AuthPage/AuthPage"));
-const Dashboard = page(() => import("../pages/Dashboard/Dashboard"));
-const StaffPanel = page(() => import("../pages/StaffPanel/StaffPanel"));
-const PaymentPage = page(() => import("../pages/PaymentPage/PaymentPage"));
-const PrivacyPage = page(() => import("../pages/PrivacyPage/PrivacyPage"));
-const TermsPage = page(() => import("../pages/TermsPage/TermsPage"));
-const ContactPage = page(() => import("../pages/ContactPage/ContactPage"));
-const DesignPage = page(() => import("../pages/DesignPage/DesignPage"));
-const NotFoundPage = page(() => import("../pages/NotFoundPage/NotFoundPage"));
+const HomePage = page(() => import("./pages/HomePage/HomePage"));
+const AboutPage = page(() => import("./pages/AboutPage/AboutPage"));
+const GalleryPage = page(() => import("./pages/GalleryPage/GalleryPage"));
+const SponsorsPage = page(() => import("./pages/SponsorsPage/SponsorsPage"));
+const RegisterPage = page(() => import("./pages/RegisterPage/RegisterPage"));
+const AuthPage = page(() => import("./pages/AuthPage/AuthPage"));
+const Dashboard = page(() => import("./pages/Dashboard/Dashboard"));
+const StaffPanel = page(() => import("./pages/StaffPanel/StaffPanel"));
+const PaymentPage = page(() => import("./pages/PaymentPage/PaymentPage"));
+const PrivacyPage = page(() => import("./pages/PrivacyPage/PrivacyPage"));
+const TermsPage = page(() => import("./pages/TermsPage/TermsPage"));
+const ContactPage = page(() => import("./pages/ContactPage/ContactPage"));
+const DesignPage = page(() => import("./pages/DesignPage/DesignPage"));
+const NotFoundPage = page(() => import("./pages/NotFoundPage/NotFoundPage"));
 
 // The same table as the routes below, read the other way: which page a URL
 // lands on, for the entry to have in hand before it hydrates. A path the table

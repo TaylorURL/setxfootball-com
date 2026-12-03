@@ -1,7 +1,7 @@
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { CAMPER_PERKS } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { CAMPER_PERKS } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
 import CampIcon from "../../ui/CampIcon";
 

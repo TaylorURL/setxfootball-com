@@ -18,7 +18,7 @@ import Seo from "../../components/seo/Seo";
 import { PAGE_SEO } from "../../components/seo/seoContent";
 import { actionClass } from "../../components/ui/actionClass";
 import CampIcon from "../../components/ui/CampIcon";
-import { CAMP_YEAR } from "../../utils/constants";
+import { CAMP_YEAR } from "../../constants/camp/CampConstants";
 
 const FORM_FIELDS = [
   {

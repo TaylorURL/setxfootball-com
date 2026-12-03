@@ -1,5 +1,5 @@
 /**
- * @module constants
+ * @module CampConstants
  * @description Application-wide constants for SETX Football camp registration.
  */
 

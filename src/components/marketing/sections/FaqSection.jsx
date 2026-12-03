@@ -10,8 +10,8 @@
  */
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { FAQ } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { FAQ } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
 import JsonLd from "../../seo/JsonLd";
 import { faqPage } from "../../seo/structuredData";

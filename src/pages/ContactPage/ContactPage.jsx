@@ -9,14 +9,14 @@ import SectionIntro from "../../components/marketing/SectionIntro";
 import Reveal from "../../components/marketing/Reveal";
 import { actionClass } from "../../components/ui/actionClass";
 import CampIcon from "../../components/ui/CampIcon";
-import { REGISTER_PATH } from "../../components/layout/navLinks";
+import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
 import {
   CAMP_PHONE,
   CAMP_EMAIL,
   CAMP_LOCALITY,
   CAMP_SEASON,
   SHIRT_PRICE,
-} from "../../utils/constants";
+} from "../../constants/camp/CampConstants";
 
 const ROUTES = [
   {

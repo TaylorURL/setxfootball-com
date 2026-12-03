@@ -14,7 +14,7 @@
  * and the class names decide what size that box is drawn at.
  *
  * @param {object} props
- * @param {{src: string, avif: ?string, webp: string, jpeg: string, width: number, height: number}} props.image - From campContent.
+ * @param {{src: string, avif: ?string, webp: string, jpeg: string, width: number, height: number}} props.image - From CampContentConstants.
  * @param {string} props.alt - Empty only where the picture repeats adjacent text.
  * @param {string} [props.sizes] - The rendered width, per breakpoint.
  * @param {boolean} [props.priority=false] - True for the one image on the first screen.

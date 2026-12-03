@@ -32,8 +32,8 @@ import {
   Alert,
 } from "@bradley-t-t/sunday-design-system";
 import RegistrationService from "../../services/RegistrationService";
-import { SHIRT_SIZES, SHIRT_PRICE, EMERGENCY_RELATIONS } from "../../utils/constants";
-import { encodeShirtOrders } from "../../utils/shirtOrders";
+import { SHIRT_SIZES, SHIRT_PRICE, EMERGENCY_RELATIONS } from "../../constants/camp/CampConstants";
+import { encodeShirtOrders } from "../../utils/registrations/ShirtOrderUtility";
 import { actionClass } from "../../components/ui/actionClass";
 
 const SHIRT_TYPES = [

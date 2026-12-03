@@ -12,7 +12,7 @@
  */
 import React, { createContext, useContext, useState, useEffect } from "react";
 import AuthService from "../services/AuthService";
-import { hasStoredSession } from "../library/supabaseClient";
+import { hasStoredSession } from "../services/supabase/SupabaseService";
 
 const AuthContext = createContext({});
 

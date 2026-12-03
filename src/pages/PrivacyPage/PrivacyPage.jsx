@@ -4,7 +4,7 @@ import LegalPage from "../../components/layout/LegalPage";
 import Seo from "../../components/seo/Seo";
 import { PAGE_SEO } from "../../components/seo/seoContent";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
-import { CAMP_PHONE, CAMP_EMAIL } from "../../utils/constants";
+import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
 
 const PrivacyPage = () => (
   <MarketingPage>

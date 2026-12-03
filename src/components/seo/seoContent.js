@@ -1,6 +1,6 @@
 // Pages import a keyed entry rather than inlining strings, so titles, sitemap
 // and og previews can't drift apart.
-import { CAMP_SEASON } from "../../utils/constants";
+import { CAMP_SEASON } from "../../constants/camp/CampConstants";
 
 export const SITE_URL = "https://www.setxfootball.org";
 export const SITE_NAME = "SETX Football Camp";

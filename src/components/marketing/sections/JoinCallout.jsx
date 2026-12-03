@@ -1,14 +1,14 @@
 /**
  * The closing call to action, shaped like a ticket: the red panel with the
  * copy and the two buttons, and the white stub beside it carrying the price.
- * Takes the shirt price from `utils/constants` so the figure beside the
+ * Takes the shirt price from `constants/camp/CampConstants` so the figure beside the
  * sign-up button is the one the form will charge.
  */
 import { Link } from "react-router-dom";
 import Reveal from "../Reveal";
-import { SHIRT_PRICE, CAMP_SEASON } from "../../../utils/constants";
-import { REGISTER_PATH } from "../../layout/navLinks";
-import { surfaceProps } from "../surface";
+import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camp/CampConstants";
+import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { actionClass } from "../../ui/actionClass";
 import CampIcon from "../../ui/CampIcon";
 

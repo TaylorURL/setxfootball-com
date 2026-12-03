@@ -1,12 +1,12 @@
 /**
- * @module registrationGrouping
+ * @module RegistrationGroupingUtility
  * @description Domain logic for collapsing multiple shirt orders that belong to
  * the same family + camper into a single combined row for staff views.
  *
  * Pure functions, no React or data-access concerns: a registration in, a
  * grouped structure out.
  */
-import { PAYMENT_STATUSES } from "./constants";
+import { PAYMENT_STATUSES } from "../../constants/camp/CampConstants";
 
 /** Lowercases, trims, and collapses internal whitespace for loose comparison. */
 const normalize = (value) => (value || "").toLowerCase().trim().replace(/\s+/g, " ");

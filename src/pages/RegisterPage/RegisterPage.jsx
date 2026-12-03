@@ -6,7 +6,11 @@ import Reveal from "../../components/marketing/Reveal";
 import SectionIntro from "../../components/marketing/SectionIntro";
 import RegistrationForm from "./RegistrationForm";
 import { Link } from "react-router-dom";
-import { SHIRT_PRICE, CASHAPP_USERNAME, EDIT_WINDOW_DAYS } from "../../utils/constants";
+import {
+  SHIRT_PRICE,
+  CASHAPP_USERNAME,
+  EDIT_WINDOW_DAYS,
+} from "../../constants/camp/CampConstants";
 import Seo from "../../components/seo/Seo";
 import { PAGE_SEO } from "../../components/seo/seoContent";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
