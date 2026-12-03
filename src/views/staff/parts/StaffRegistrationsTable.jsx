@@ -15,7 +15,9 @@ import {
 } from "@bradley-t-t/sunday-design-system";
 import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtility";
 import Skeleton from "../../../components/ui/Skeleton";
-import { GROUP_STATUS, PaymentToggle, ExpandedDetail } from "./StaffRegistrationDetail";
+import { GROUP_STATUS } from "../../../constants/registrations/RegistrationConstants";
+import { PaymentToggle } from "./PaymentToggle";
+import { StaffRegistrationDetail } from "./StaffRegistrationDetail";
 
 // Sticky header needs an opaque background, or rows show through as they scroll under it.
 const HEADER_CELL_CLASS = "sticky top-0 z-base bg-ds-surface-2";
@@ -233,7 +235,7 @@ const StaffRegistrationsTable = ({
                 {isExpanded && (
                   <TableRow>
                     <TableCell colSpan={8} className="p-0">
-                      <ExpandedDetail
+                      <StaffRegistrationDetail
                         group={group}
                         updatingPayment={updatingPayment}
                         onToggle={onTogglePayment}
