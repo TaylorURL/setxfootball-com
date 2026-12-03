@@ -54,8 +54,8 @@ class ErrorBoundary extends Component {
   }
 
   componentDidMount() {
-    // A clean mount means the chunk problem the last reload was chasing is
-    // behind us, so the guard resets for a subsequent deploy in the same tab.
+    // A clean mount means the chunk problem the last reload chased is over, so
+    // the guard resets for a later deploy in the same tab.
     if (!this.state.hasError && typeof window !== "undefined") {
       try {
         window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
