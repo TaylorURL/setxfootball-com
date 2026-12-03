@@ -1,5 +1,3 @@
-// All of StaffPanelView's state and data wiring lives here so the panel component
-// only renders.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import RegistrationService from "../../services/registrations/RegistrationService";
 import { getCurrentYear } from "../../utils/formatting/FormatUtility";
@@ -15,10 +13,8 @@ const matchesSearch = (registration, term) => {
   );
 };
 
-// Computed over every registration for the year, not the filtered set, so the
-// revenue and count figures stay put while a staff member searches or filters
-// the table beneath them. Switching this to the filtered rows would turn the
-// KPI strip into a second readout of the current query.
+// Uses every registration for the year, not the filtered rows, so the totals
+// don't change while staff search or filter.
 const buildStats = (registrations) => {
   const paid = registrations.filter((r) => r.payment_status === PAYMENT_STATUSES.PAID);
   const sumCost = (rows) => rows.reduce((sum, r) => sum + (r.total_cost || 0), 0);
@@ -85,9 +81,7 @@ export const useStaffRegistrations = () => {
             : PAYMENT_STATUSES.PAID;
         const { error } = await RegistrationService.updatePaymentStatus(id, nextStatus);
         if (error) throw error;
-        // Reloading the year rather than patching the row in place: a toggle is
-        // rare, and a refetch keeps the grouped view and the KPI figures
-        // consistent with what the table is showing.
+        // Refetch rather than patch the row, so the groups and totals stay in step.
         await loadRegistrations(selectedYear);
       } catch (error) {
         console.error("Error updating payment:", error);

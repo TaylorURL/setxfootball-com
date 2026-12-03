@@ -6,14 +6,10 @@ import App, { preloadRoute } from "./App";
 import Root from "./components/app-shell/Root";
 import WebVitalsService from "./services/analytics/WebVitalsService";
 
-// The head in index.html answers crawlers that run no JavaScript. React hoists
-// the SEO component's tags in alongside it rather than over it, so the static
-// set is dropped the moment there is a runtime one to replace it: two
-// canonicals on a route is a worse signal than either alone.
+// The static head tags are for crawlers without JavaScript. React adds the SEO tags
+// beside them, not over them, so drop the static ones or a page has two canonicals.
 document.querySelectorAll("[data-seo-fallback]").forEach((tag) => tag.remove());
 
-// The browser chrome takes its colour from the same token as the page, so the
-// two can never disagree.
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 if (themeColorMeta) {
   themeColorMeta.setAttribute(

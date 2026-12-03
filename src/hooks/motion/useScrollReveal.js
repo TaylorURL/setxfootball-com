@@ -1,8 +1,5 @@
-/**
- * Returns `{ ref, visible }`. `visible` latches true on first intersection and
- * never flips back, so elements don't re-animate on scroll-up. Reveal pairs it
- * with the `.scroll-animate` / `.animate-visible` classes in index.css.
- */
+// Returns { ref, visible }. visible stays true after the first time in view, so
+// nothing animates again on scroll-up.
 import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_OPTIONS = { threshold: 0.12, rootMargin: "0px 0px -60px 0px" };

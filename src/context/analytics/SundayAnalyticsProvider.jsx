@@ -6,15 +6,8 @@ import { SundayAnalyticsContext } from "./SundayAnalyticsContext";
 import { subscribeToRouteChanges } from "../../services/analytics/SundayAnalyticsHistoryService";
 import { sendHit } from "../../services/analytics/SundayAnalyticsTransportService";
 
-/**
- * Router-agnostic pageview tracking: mounting is enough, no route hook needed.
- * Cookieless — the session id lives in sessionStorage, never a cookie.
- *
- * @param {object} props
- * @param {string} props.siteKey - public site key from analytics_sites
- * @param {string} [props.apiUrl] - ingest endpoint; defaults to the hosted function
- * @param {import('react').ReactNode} props.children
- */
+// Mounting is enough: it hears route changes through history, with no router hook.
+// No cookies: the session id lives in sessionStorage.
 export function SundayAnalyticsProvider({ siteKey, apiUrl = DEFAULT_API_URL, children }) {
   // Dedupe consecutive hits for the same path — replaceState often fires for
   // in-place state updates that aren't real navigations.
@@ -30,9 +23,7 @@ export function SundayAnalyticsProvider({ siteKey, apiUrl = DEFAULT_API_URL, chi
       sendHit(apiUrl, collectPageview(siteKey));
     };
 
-    // The first hit waits for the main thread to go quiet. A pageview that
-    // arrives a moment later is the same pageview; one sent during load
-    // competes with the reader's first tap.
+    // The first hit waits for idle so it doesn't compete with the page load.
     const idle = window.requestIdleCallback
       ? window.requestIdleCallback(trackPageview, { timeout: 3000 })
       : window.setTimeout(trackPageview, 1200);
@@ -45,9 +36,7 @@ export function SundayAnalyticsProvider({ siteKey, apiUrl = DEFAULT_API_URL, chi
     };
   }, [siteKey, apiUrl]);
 
-  // The ingest pipeline stores pageviews only, so a custom event has nowhere to
-  // go. The context still carries `track` so a call site that makes one is a
-  // discarded event rather than a crash.
+  // A no-op: the ingest stores pageviews only. It exists so a track() call doesn't crash.
   const track = useCallback(() => {}, []);
 
   const api = useMemo(() => ({ track }), [track]);

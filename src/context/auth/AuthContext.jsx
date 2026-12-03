@@ -1,17 +1,11 @@
-/**
- * Session state for the whole app: who is signed in, the profile row that
- * carries their role, and whether either is known yet.
- *
- * The mutating methods throw on failure instead of returning `{ data, error }`.
- * Role flags read false until the profile loads, so gate on `loading`, not `user`.
- */
+// signUp, signIn and signOut throw on failure instead of returning { data, error }.
+// Role flags read false until the profile loads, so gate on `loading`, not `user`.
 import React, { createContext, useContext, useState, useEffect } from "react";
 import AuthService from "../../services/auth/AuthService";
 import { hasStoredSession } from "../../services/supabase/SupabaseService";
 
 const AuthContext = createContext({});
 
-/** @returns {{ user: object|null, userProfile: object|null, loading: boolean, signUp: Function, signIn: Function, signOut: Function, isStaff: Function, isAdmin: Function }} */
 export const useAuth = () => {
   return useContext(AuthContext);
 };
@@ -23,8 +17,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const initAuth = async () => {
-      // With no stored session, skip loading the auth client, the site's
-      // largest chunk, just to learn nobody is signed in.
+      // No stored session: skip loading the auth client, the site's largest chunk.
       if (!hasStoredSession()) {
         setLoading(false);
         return;
@@ -46,8 +39,7 @@ export const AuthProvider = ({ children }) => {
     initAuth();
   }, []);
 
-  // A missing or unreadable profile leaves the role flags false, which is the
-  // safe answer: a user whose role cannot be established is not staff.
+  // A missing profile leaves the role flags false: an unknown role is never staff.
   const loadUserProfile = async () => {
     const { data: profile } = await AuthService.getCurrentProfile();
     setUserProfile(profile);
@@ -77,7 +69,6 @@ export const AuthProvider = ({ children }) => {
     setUserProfile(null);
   };
 
-  // Admins count as staff.
   const isStaff = () => {
     return userProfile?.role === "staff" || userProfile?.role === "admin";
   };

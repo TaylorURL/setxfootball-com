@@ -1,11 +1,4 @@
 import { createContext } from "react";
 
-/**
- * @typedef {object} SundayAnalyticsApi
- * @property {(name: string, props?: Record<string, unknown>) => void} track
- *   Accepts a call and records nothing: the ingest pipeline stores pageviews
- *   only.
- */
-
-/** @type {import('react').Context<SundayAnalyticsApi | null>} */
+// Value is { track }; track records nothing, since the ingest stores pageviews only.
 export const SundayAnalyticsContext = createContext(null);

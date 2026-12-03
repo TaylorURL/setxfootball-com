@@ -1,8 +1,5 @@
-/**
- * ClickSpark sits outside the Router so its full-window canvas isn't rebuilt on every navigation.
- * `/payment` is public: a parent reaches it straight from the form without an account.
- * The router is a prop so the prerender can mount the same table in a static router.
- */
+// `/payment` is public: a parent reaches it from the form without an account.
+// The router is a prop so the prerender can mount the same routes in a static router.
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/auth/AuthContext";
@@ -12,10 +9,8 @@ import ProtectedRoute from "./components/app-shell/ProtectedRoute";
 import Skeleton, { LoadingRegion } from "./components/ui/Skeleton";
 import { ClickSpark } from "./components/reactbits";
 
-/**
- * A loaded page answers with a synchronous thenable: `lazy` would otherwise suspend
- * during hydration, and React would throw away the prerendered markup and redraw it.
- */
+// A loaded page resolves synchronously, or `lazy` suspends during hydration and React
+// throws away the prerendered markup.
 const page = (load) => {
   let held = null;
   const loader = () => {
@@ -45,9 +40,7 @@ const ContactView = page(() => import("./views/camp/ContactView"));
 const DesignView = page(() => import("./views/camp/DesignView"));
 const NotFoundView = page(() => import("./views/errors/NotFoundView"));
 
-// The same table as the routes below, read the other way: which page a URL
-// lands on, for the entry to have in hand before it hydrates. A path the table
-// has no route for renders the catch-all, which is the page 404.html carries.
+// Must match the <Route> list below; preloadRoute reads it before hydrating.
 const PAGE_FOR_PATH = {
   "/": HomeView,
   "/about": AboutView,
@@ -64,15 +57,8 @@ const PAGE_FOR_PATH = {
   "/design": DesignView,
 };
 
-/**
- * Loads the page a path renders, so the render that adopts the document does
- * not suspend on it. It settles either way: a chunk that never arrives leaves a
- * page React draws the ordinary way, which is worse than adopting one and far
- * better than a page that never hydrates at all.
- *
- * @param {string} pathname - The path being loaded, as the browser reports it.
- * @returns {Promise<void>}
- */
+// Loads the page chunk for a path so hydration doesn't suspend. Never rejects: if the
+// chunk fails, the app still hydrates and React redraws the page.
 export const preloadRoute = (pathname) => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const Page = PAGE_FOR_PATH[path] || NotFoundView;
@@ -82,10 +68,7 @@ export const preloadRoute = (pathname) => {
   );
 };
 
-/**
- * The page frame, held at the height of a full screen so nothing below it moves
- * when the chunk lands. The header band matches the fixed bar's own height.
- */
+// Full screen height so nothing below moves when the page chunk arrives.
 const RouteFallback = () => (
   <div className="flex min-h-[100dvh] flex-col bg-ds-bg">
     <Skeleton className="h-[var(--header-height)] w-full rounded-none" />
@@ -100,11 +83,7 @@ const RouteFallback = () => (
   </div>
 );
 
-/**
- * @param {object} props
- * @param {React.ElementType} [props.router=BrowserRouter] - The router the table sits in.
- * @param {object} [props.routerProps] - Props for that router.
- */
+// ClickSpark sits outside the router so its canvas isn't rebuilt on every navigation.
 function App({ router: RouteHost = Router, routerProps }) {
   return (
     <AuthProvider>
