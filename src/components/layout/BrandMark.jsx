@@ -1,10 +1,10 @@
 // Renders a Link when `to` is set, a button when only `onClick` is set, else a span.
 import { Link } from "react-router-dom";
 import clsx from "clsx";
-import logo96 from "../../assets/logo-96w.png";
-import logo192 from "../../assets/logo-192w.png";
-import logoWebp96 from "../../assets/logo-96w.webp";
-import logoWebp192 from "../../assets/logo-192w.webp";
+import logo96 from "./logo-96w.png";
+import logo192 from "./logo-192w.png";
+import logoWebp96 from "./logo-96w.webp";
+import logoWebp192 from "./logo-192w.webp";
 
 // The mark draws at 28 to 48px, so 96w and 192w cover standard and retina screens.
 const LOGO_WEBP = `${logoWebp96} 96w, ${logoWebp192} 192w`;
