@@ -6,9 +6,8 @@ Disallow: /payment
 Disallow: /dashboard
 Disallow: /staff
 
-# Crawlers that collect pages for model training are declined. The fetchers
-# that retrieve a page to answer someone's question are not: a parent asking
-# an assistant about youth football in Liberty County should still reach us.
+# Crawlers that collect pages for model training are declined. Fetchers that pull a page
+# to answer someone's question are allowed.
 User-agent: GPTBot
 Disallow: /
 

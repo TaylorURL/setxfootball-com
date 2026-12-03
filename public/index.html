@@ -4,17 +4,12 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Left empty on purpose: src/index.js fills it from the resolved --ds-bg
-         token, so the browser chrome follows the surface the reader is on
-         rather than a colour copied out of the palette by hand. -->
+    <!-- Left empty on purpose: src/index.js fills it from the --ds-bg token, so the browser
+         chrome matches the surface the reader is on. -->
     <meta name="theme-color" />
 
-    <!-- The fallback head, for crawlers that run no JavaScript. React hoists
-         the SEO component's tags into this head rather than replacing what is
-         already here, so src/index.js drops everything marked
-         data-seo-fallback as it boots. Without that, every route outside `/`
-         serves two canonicals pointing different ways and search engines get
-         to pick. -->
+    <!-- Fallback head for crawlers that run no JavaScript. src/index.js drops every data-seo-fallback
+         tag on boot; otherwise inner routes serve two canonicals pointing different ways. -->
     <title data-seo-fallback>SETX Football Camp: Youth Football in Southeast Texas</title>
     <meta
       name="description"
@@ -65,9 +60,8 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <!-- The three faces the first screen sets type in, fetched alongside the
-         stylesheet rather than after it. The mono face is asked for further down
-         a page and is left to the @font-face rule. -->
+    <!-- The three faces the first screen uses, fetched alongside the stylesheet. The mono face
+         appears further down and is left to its @font-face rule. -->
     <link
       rel="preload"
       as="font"
@@ -91,18 +85,11 @@
       crossorigin
     />
 
-    <!-- The face declarations sit here rather than in the stylesheet so the
-         browser finds them in the first bytes of the document, and so the file
-         names stay stable enough for the preloads above to name them. -->
+    <!-- Declared here, not in the stylesheet, so the browser finds them in the first bytes and the
+         file names stay fixed for the preloads above. -->
     <style>
-      /* Every face is served from this origin, so the first paint waits on one
-         connection rather than several. Each is a variable file covering every
-         weight the site uses, and renders in its fallback while it arrives. Geist
-         is the exception to the one-file rule and ships in two subsets, because the
-         extended range carries the accented characters a camper's name can need.
-
-         The `-fallback` families beside them are the system face rescaled to the
-         metrics of the web face, so the swap moves no line and shifts no layout. */
+      /* All faces come from this origin, so first paint waits on one connection. Each `-fallback`
+         family is a system face sized to the web face's metrics, so the swap shifts no layout. */
       @font-face {
         font-family: "Archivo";
         font-style: normal;
@@ -115,9 +102,8 @@
           U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
 
-      /* Geist is the design system's body face. It ships in two subsets rather
-         than one because the extended range carries the accented characters a
-         camper's name can need. */
+      /* Geist ships in two subsets: the extended one holds the accented letters a camper's
+         name can need. */
       @font-face {
         font-family: "Geist";
         font-style: normal;
@@ -365,10 +351,8 @@
         var endpoint = "https://sunday.tail1f78d7.ts.net/report";
         var site = "SETX Football";
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Each error is reported first and swallowed second, so the report is made even if the
+        // suppression fails. Only the browser's own network errors still reach the console.
         var loud = false;
         var held = [];
         try {
@@ -378,11 +362,8 @@
             localStorage.removeItem("reporter-console");
           loud = localStorage.getItem("reporter-console") === "1";
         } catch (ignored) {}
-        // A crawler's headless renderer aborts its render on its own schedule,
-        // and every asset the page had queued fires an error event on the way
-        // down. The reports describe the crawler's timing rather than anything
-        // a visitor could see, and they arrive several at a time per crawl.
-        // A known bot is held for the page's own replay and not forwarded.
+        // A crawler's renderer aborts on its own schedule and every queued asset fires an error.
+        // Known bots are held for the page's replay, not forwarded: no visitor saw those errors.
         var bot = false;
         try {
           bot =
@@ -390,10 +371,8 @@
               navigator.userAgent || "",
             );
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // Extensions inject scripts into the page. A stack naming only extension scripts is the
+        // visitor's browser; one with a single site frame is the site's.
         function extensionOnly(stack) {
           var schemes = String(stack || "").match(/[a-z][a-z0-9+.-]*:\/\//gi);
           if (!schemes) return false;
@@ -403,10 +382,8 @@
           }
           return true;
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // A failed fetch from the page logs to the console; the same request from a worker does not,
+        // so reports go through a worker while the page is alive.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -453,15 +430,13 @@
           replay: function () {
             return held.slice();
           },
-          // A mark the page lost and could not get back, named by the URL the
-          // document asked for. The recovery code below is what calls this,
-          // once, after every ask it has is spent.
+          // Reports a mark that never came back, by the URL the document asked for. The recovery
+          // code below calls this once, after every retry is used up.
           lost: function (url) {
             report("resource", "Failed to load img: " + String(url || ""));
           },
-          // The stylesheet the page asked for and never got, named by the URL
-          // the document carried rather than by whichever retry URL was last
-          // tried. Called once, after every ask is spent.
+          // Reports the stylesheet by the URL the document carried, not the last retry URL.
+          // Called once, after every retry is used up.
           lostStyle: function (url) {
             report("resource", "Failed to load link: " + String(url || ""));
           },
@@ -511,30 +486,8 @@
               if (event.target && event.target !== window && event.target.tagName) {
                 var tag = event.target.tagName.toLowerCase();
                 var asked = event.target.src || event.target.href || "";
-                // One ask for an image that failed is not a defect yet. The
-                // page asks again for a mark it loses, and nearly always gets
-                // it back inside a second - so reporting the first failure
-                // outright files a defect for an outage the site has already
-                // recovered from, and reporting each further ask files the
-                // recovery itself. Both are held for the page's own replay and
-                // neither is forwarded; the recovery code reports the mark once
-                // if it is still missing when every ask is spent.
-                // The same reasoning covers the stylesheet. The page now
-                // asks for a lost stylesheet again on a ladder, so the first
-                // failure is an outage the site recovers from inside a second
-                // nearly every time, and forwarding each ask would file the
-                // recovery rather than the fault. Both are held for the page's
-                // own replay, and the recovery code reports the stylesheet
-                // once if it is still missing when every ask is spent.
-                // The hero photograph is also named in a preload hint at the
-                // top of the document. A hint is a head start and nothing the
-                // reader sees: when its fetch is lost the picture drawn from
-                // the same file asks again on its own ladder, and that
-                // recovery reports the photograph once if it is still missing
-                // when every ask is spent. Forwarding the hint's failure as
-                // well files a defect for a request the page has already
-                // answered, and it files under the 400w name whichever
-                // derivative the browser fetched.
+                // A failed image, stylesheet or hero preload is held, not forwarded: the recovery code retries
+                // it and reports once only if it is still missing after every retry.
                 var answered =
                   (tag === "img" && window.__imageRecovery) ||
                   (tag === "link" && event.target.rel === "stylesheet" && window.__styleRecovery) ||
@@ -568,9 +521,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library messages here are meant for the site's maintainer, not the reader, so they go
+        // to the Pi instead of the console.
         ["error", "warn", "trace"].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
@@ -611,24 +563,12 @@
       })();
     </script>
 
-    <!-- The stylesheet carries the whole of the page's appearance, and the
-         markup prerendered into this document opens at opacity 0 waiting to be
-         revealed, so a stylesheet that never arrives leaves a blank white page
-         rather than an unstyled one - every word is in the document and none of
-         it is drawn. A connection dropped in the first moments of a page load is
-         enough to do that, and the file answers normally again by the time
-         anyone goes looking for it.
-
-         One retry answers the dropped connection, which is what most of these
-         are. Where the second attempt fails too, the opening state is lifted so
-         the page reads unstyled instead of empty: an author !important rule
-         outranks a normal inline declaration, so it holds however often the app
-         re-renders those elements. -->
+    <!-- The prerendered markup starts at opacity 0, so a lost stylesheet means a blank page. Retry
+         once; if that fails, an !important rule lifts the opacity so the page reads unstyled. -->
     <script>
       (function () {
-        // The reporter above holds an image's failed ask instead of forwarding
-        // it, because this code is here to answer it. Set before any image in
-        // the document has been parsed, so no ask can fail ahead of it.
+        // Tells the reporter above to hold failed image requests, since this code retries them.
+        // Set before any image is parsed, so none can fail first.
         window.__imageRecovery = true;
         window.__styleRecovery = true;
         function readable() {
@@ -640,25 +580,8 @@
             "{opacity:1!important;filter:none!important;transform:none!important}";
           (document.head || document.documentElement).appendChild(rule);
         }
-        // A <picture> commits to the first format the browser understands, and
-        // the commitment is final: a fetch lost after it draws a broken frame
-        // rather than falling through to the WebP and the JPEG sitting right
-        // behind it in the same element. Emptying the source that failed takes
-        // that format out of the running, and the choice is made again over
-        // what is left. This lives in the document rather than in the component
-        // that writes the markup because the first screen's photograph is
-        // prerendered into the page and fails while the app is still arriving,
-        // when no handler of its own is attached yet.
-        //
-        // Stepping down is the second answer rather than the first. The picture
-        // the browser gave up on is nearly always one it asked for from the
-        // head, as a preload, before the markup naming it was parsed - and a
-        // preload that loses its connection is not retried: the img that wants
-        // the same file is handed the failure the preload already took, so a
-        // single dropped packet costs the format outright. One more ask settles
-        // that, on a URL of its own so the second attempt cannot be answered out
-        // of whatever the first one failed against, and only a second failure
-        // takes the format out of the running.
+        // A <picture> won't fall back to the next format on its own, so a failed source is retried once
+        // on a fresh URL (a lost preload is never retried), then emptied so the browser picks again.
 
         /** The candidate URLs of a srcset, without their width descriptors. */
         function candidates(list) {
@@ -692,9 +615,8 @@
           }
           return false;
         }
-        // The element that named the file that failed: the <source> whose srcset
-        // offers it, or the img itself where the img's own candidates were what
-        // the browser chose from.
+        // The element that named the failed file: the <source> whose srcset offers it, or the img
+        // itself when the browser chose from the img's own candidates.
         function chosenBy(image, picture, chosen) {
           var sources = picture.getElementsByTagName("source");
           for (var i = 0; i < sources.length; i += 1) {
@@ -712,89 +634,27 @@
           }
           return true;
         }
-        // An <img> standing on its own has neither of those answers behind it.
-        // There is no sibling format to fall back to, and nothing above reaches
-        // it, so a mark the page loses is a blank space for as long as the
-        // reader is on the page - the element keeps the box its width and
-        // height reserve and never draws anything in it.
-        //
-        // That is the whole of the camp's icon set: one small file each, drawn
-        // by a plain img, and asked for in the opening bytes of the document
-        // alongside every other mark on the page. A connection lost in that
-        // moment is not one missing mark, it is all of them.
-        //
-        // So they get asked for again, on a URL of their own so the next
-        // attempt cannot be answered out of whatever the last one failed
-        // against - and after a wait, which is the part that decides whether
-        // asking again is worth anything at all.
-        //
-        // The thing that loses a mark is a connection dropped while the
-        // document's opening bytes are still arriving, and a connection comes
-        // back on a timescale of hundreds of milliseconds to seconds. An ask
-        // made in the same instant as the failure is made against the same
-        // dead connection and fails the same way, so a single immediate retry
-        // buys nothing in exactly the case it exists for: both asks land
-        // inside the one outage, and the mark is then an empty box for the
-        // rest of the reader's visit. Waiting first is what lets the second
-        // ask find a connection that has recovered.
-        //
-        // Three asks spread over about four seconds, so a mark survives an
-        // outage of a few seconds and a file that is genuinely gone stops
-        // being asked for. Each wait is the one before it roughly tripled:
-        // short enough that a mark is back before a reader has read the
-        // heading beside it, long enough that the asks are not all spent
-        // inside the same blip.
+        // A lone <img> (the icon set) has no fallback format, so it retries on a fresh URL after a
+        // wait: three tries over about four seconds, each wait about triple the last.
         var WAITS = [400, 1200, 3000];
-        // The ladder covers an outage of about five seconds and then stops,
-        // which is right for a file that has gone and wrong for every file
-        // here. A mark is named by its content hash, served immutable and kept
-        // for a year, so it does not stop existing while a reader is on the
-        // page: the only thing that takes one away is the connection, and a
-        // connection lost to a wifi handover, a cell switch or a tunnel comes
-        // back after ten or twenty seconds rather than four. The ladder is
-        // spent by then, the count that gates it is never given back, and the
-        // mark is an empty box for the rest of the visit even though the
-        // network recovered a moment later. Widening the ladder does not answer
-        // that - there is no number of seconds that is both soon enough to be
-        // worth anything and long enough to outlast an outage - so what
-        // follows waits for the two moments the browser can actually tell us
-        // the connection is worth using again, and gives the asks back then.
-        //
-        // The marks whose ladders are spent and which still have not drawn.
+        // Marks whose three retries are used up and still haven't drawn; they get fresh retries when
+        // the connection comes back (see below), since a lost mark otherwise stays blank all visit.
         var missing = [];
-        // Every ask in the page's life gets a number of its own, so a revived
-        // ladder cannot be answered out of the cache entry a spent one failed
-        // against.
+        // Every retry gets its own number, so it can't be answered from the cache entry
+        // an earlier one failed against.
         var asks = 0;
         // A ceiling, because a file that truly cannot be fetched should stop
         // being asked for rather than follow the reader around the site.
         var REVIVALS = 5;
         var revivals = 0;
-        // Both of those signals come from outside the page, and the ordinary
-        // version of this fault raises neither of them. `navigator.onLine`
-        // flips - and the `online` event fires - only when the machine loses
-        // its link altogether; a connection reset, a stream dropped mid
-        // response, a 502 or 503 from a CDN edge, a name that fails to resolve
-        // for a moment, or a few seconds of loss on a link that never goes
-        // down take every ask without the browser ever believing it was
-        // offline. And a reader who stays on one page reading it never leaves
-        // the tab, so returning to it never happens either. With neither
-        // signal the asks are never given back and the mark is an empty box
-        // for the rest of the visit - which is exactly the behaviour giving
-        // them back was added to end.
-        //
-        // So recovery does not wait to be told. A mark whose ladder is spent
-        // keeps asking on its own, on a backoff that grows from seconds into
-        // minutes, and the signals above stay as the fast path on top of it.
+        // `online` only fires when the link drops completely, and a reader may never leave the tab,
+        // so a used-up mark also keeps retrying on its own backoff, growing from seconds to minutes.
         var KEEP = [8000, 20000, 45000, 90000, 180000];
-        // Every ask any of the three paths makes counts against one ceiling
-        // per mark, so a file that genuinely cannot be fetched stops being
-        // chased and no combination of waits and signals can turn into
-        // runaway traffic.
+        // All three retry paths share one cap per mark, so a file that truly can't be fetched
+        // stops being requested.
         var MOST_ASKS = 12;
-        // What the document originally named for a mark, kept before any path
-        // below rewrites it, so every later ask is built from the real URLs
-        // rather than from the last ask's rewrite of them.
+        // The URLs the document first named for a mark, saved before any retry rewrites them,
+        // so every retry is built from the real URLs.
         function remember(image) {
           if (!image.getAttribute("data-src-origin") && image.getAttribute("src")) {
             image.setAttribute("data-src-origin", image.getAttribute("src"));
@@ -803,10 +663,8 @@
             image.setAttribute("data-srcset-origin", image.getAttribute("srcset") || "");
           }
         }
-        // Every ask is spent and the mark is still not here. This is the only
-        // place an image failure is reported, and it reports the file the
-        // document asked for rather than whichever retry URL happened to be
-        // the last one tried.
+        // Every retry is used up and the mark is still missing. This is the only place an image
+        // failure is reported, by the URL the document asked for, not the last retry URL.
         function giveUp(image) {
           if (image.getAttribute("data-reported") === "1") return;
           if (image.complete && image.naturalWidth > 0) return;
@@ -824,13 +682,8 @@
           image.setAttribute("data-ask-total", String(made + 1));
           asks += 1;
           var mark = "retry=" + asks;
-          // An img that carries a srcset picks what it fetches from the
-          // candidate list, not from `src`, so freshening `src` alone changes
-          // nothing on the wire: the ask repeats the exact URL the one before
-          // it failed against, which is the one thing every wait here exists
-          // to avoid. The candidates are freshened from the list the document
-          // named, so a mark asked for eight times does not carry eight
-          // queries by the end of it.
+          // An img with a srcset fetches from the candidate list, not `src`, so the candidates get the
+          // fresh query too. They are rebuilt from the original list so queries don't pile up.
           var list = image.getAttribute("data-srcset-origin");
           if (list === null) {
             list = image.getAttribute("srcset") || "";
@@ -864,10 +717,8 @@
             if (image.getAttribute("data-src-origin") !== origin) return;
             if (image.complete && image.naturalWidth > 0) return;
             askNow(image, origin);
-            // The step after this one is not scheduled here. An ask that fails
-            // raises `error` again, which arrives back at a spent ladder and
-            // arms the next wait; an ask that draws raises nothing, so the
-            // chain ends the moment the mark arrives.
+            // The next step isn't scheduled here: a failed retry fires `error` again, which arms the next
+            // wait, and a retry that draws fires nothing, so the chain stops.
           }, wait);
         }
         function waitingOn(image) {
@@ -897,22 +748,19 @@
           }
           image.setAttribute("data-asks", String(asked + 1));
           window.setTimeout(function () {
-            // Nothing to do if the element was taken off the page, or if a
-            // later render handed it a different file, or if it has since
-            // drawn: a mark that arrived does not get asked for again.
+            // Skip it if the element was removed, was given a different file, or has drawn
+            // since then.
             if (!image.parentNode) return;
             if (image.getAttribute("data-src-origin") !== origin) return;
             if (image.complete && image.naturalWidth > 0) return;
             askNow(image, origin);
           }, WAITS[asked]);
         }
-        // A fresh ladder for everything still waiting. The count goes back to
-        // zero, which is the part that matters: the first ask arrives 400ms
-        // from here and the mark is drawn before the reader looks up.
+        // Fresh retries for everything still waiting: the count resets to zero, so the first
+        // retry comes 400ms from here.
         function askAgainForEverything() {
-          // `onLine` is false only when the browser is certain there is no
-          // network, and that certainty is worth honouring - an ask made into
-          // it is one of the three spent for nothing.
+          // `onLine` is false only when the browser is sure there is no network; a retry then
+          // would waste one of the three.
           if (navigator.onLine === false) return;
           askAgainForStyle();
           if (!missing.length) return;
@@ -928,11 +776,8 @@
             askForItAgain(image);
           }
         }
-        // The connection coming back is the signal this exists for. Returning
-        // to the tab is the one behind it, because `onLine` stays true through
-        // a captive portal and through a gateway that accepts a connection and
-        // answers nothing, so an outage the browser never noticed ends when
-        // the reader comes back and looks.
+        // The connection coming back is the main signal. Returning to the tab is the backup, since
+        // `onLine` stays true behind a captive portal or a gateway that never answers.
         window.addEventListener("online", askAgainForEverything);
         document.addEventListener("visibilitychange", function () {
           if (!document.hidden) askAgainForEverything();
@@ -950,31 +795,12 @@
               return;
             }
           }
-          // Every format has been stepped down and the picture is on the last
-          // candidate the img itself names, so there is nothing further to give
-          // way to. An outage long enough to take all of them leaves the
-          // photograph exactly where it leaves a mark - an empty box with
-          // nobody asking again - so it waits and asks like one.
+          // Every format has been tried and the picture is on the img's own last candidate,
+          // so it waits and retries like a mark.
           askForItAgain(image);
         }
-        // The stylesheet is asked for again the same way a mark is, and for
-        // the same reason. One immediate retry was what stood here, and it
-        // answers only the narrowest version of this fault: both asks land
-        // inside the same outage - the second one arrives about fifty
-        // milliseconds after the first fails - so a connection lost for two
-        // seconds takes them both, and the page then reads unstyled for the
-        // rest of the visit even though the file answers normally a moment
-        // later. Nothing gave the asks back: no wait, no backoff, and neither
-        // of the two signals that tell a page the connection is worth using
-        // again. A lost mark had all three and a lost stylesheet had none of
-        // them, and the stylesheet is the one that costs the reader the whole
-        // appearance of the page rather than one small picture.
-        //
-        // So it climbs the same ladder: WAITS first, then KEEP, jittered, to
-        // the same ceiling of asks, with `online` and returning to the tab as
-        // the fast path on top. Each ask carries a number of its own, so it
-        // cannot be answered out of the cache entry a previous one failed
-        // against.
+        // The stylesheet uses the same retry ladder as a mark (WAITS, then KEEP, with jitter, same cap),
+        // with `online` and tab return as the fast path. Each retry gets its own number.
         var styleOrigin = "";
         var styleAsks = 0;
         var styleStep = 0;
@@ -1004,9 +830,8 @@
           var again = document.createElement("link");
           again.rel = "stylesheet";
           again.href = styleOrigin + (styleOrigin.indexOf("?") > -1 ? "&" : "?") + "retry=" + asks;
-          // A link that loads raises nothing the capture listener can read, so
-          // the arrival is taken from the element itself. A link that fails
-          // raises `error`, which arrives back below and arms the next wait.
+          // A link that loads fires nothing the capture listener can see, so arrival is read from the
+          // element itself. A failed link fires `error`, which arms the next wait below.
           again.onload = styleHasArrived;
           (document.head || document.documentElement).appendChild(again);
         }
@@ -1035,12 +860,8 @@
           if (!styleOrigin) {
             styleOrigin = String(href || "").split("?")[0];
             if (!styleOrigin) return;
-            // The reader is not made to wait on the ladder to be able to read.
-            // The first ask usually lands inside half a second and the page is
-            // then drawn properly, so lifting the opening state at once would
-            // show an unstyled page and restyle it under the reader. A second
-            // and a half covers the common recovery and still puts the words
-            // in front of a reader the ladder is going to lose.
+            // After 1.5 s, show the page unstyled instead of making the reader wait. The first retry
+            // usually lands in half a second, so lifting at once would flash an unstyled page.
             window.setTimeout(function () {
               if (!styleHere) readable();
             }, 1500);
@@ -1076,9 +897,8 @@
         );
       })();
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. Deferred, so nothing on the page waits for it. -->
+    <!-- Traffic analytics. The site key is public by design; the collector accepts it only from
+         this site's origins. Deferred, so nothing waits for it. -->
     <script
       src="https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker"
       data-site="sa_8ab80eead8d6ccdf704cc9193851da97"
