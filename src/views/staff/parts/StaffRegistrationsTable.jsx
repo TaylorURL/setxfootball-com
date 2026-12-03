@@ -13,9 +13,9 @@ import {
   TableCell,
   Text,
 } from "@bradley-t-t/sunday-design-system";
-import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
-import Skeleton from "../../components/ui/Skeleton";
-import { GROUP_STATUS, PaymentToggle, ExpandedDetail } from "./parts";
+import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtility";
+import Skeleton from "../../../components/ui/Skeleton";
+import { GROUP_STATUS, PaymentToggle, ExpandedDetail } from "./StaffRegistrationDetail";
 
 // The head stays put while the body scrolls, so a roster past one screen keeps
 // its columns labelled. It needs an opaque surface, because a translucent one lets the

@@ -1,8 +1,8 @@
 // Mobile counterpart to StaffRegistrationsTable; keep the two in step.
 import { ChevronRight, ChevronDown, Shirt, Phone, Mail } from "lucide-react";
 import { Card, Badge, Separator, Text, Eyebrow } from "@bradley-t-t/sunday-design-system";
-import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
-import { GROUP_STATUS, PaymentToggle, OrderLine } from "./parts";
+import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtility";
+import { GROUP_STATUS, PaymentToggle, OrderLine } from "./StaffRegistrationDetail";
 
 const StaffRegistrationCards = ({
   groups,

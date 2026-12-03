@@ -64,13 +64,13 @@ const SponsorsPage = page(() => import("./views/camp/SponsorsView"));
 const RegisterPage = page(() => import("./views/registrations/RegisterView"));
 const AuthPage = page(() => import("./views/auth/AuthView"));
 const Dashboard = page(() => import("./views/registrations/DashboardView"));
-const StaffPanel = page(() => import("./pages/StaffPanel/StaffPanel"));
+const StaffPanel = page(() => import("./views/staff/StaffPanelView"));
 const PaymentPage = page(() => import("./views/registrations/PaymentView"));
 const PrivacyPage = page(() => import("./views/legal/PrivacyView"));
 const TermsPage = page(() => import("./views/legal/TermsView"));
 const ContactPage = page(() => import("./views/camp/ContactView"));
 const DesignPage = page(() => import("./views/camp/DesignView"));
-const NotFoundPage = page(() => import("./pages/NotFoundPage/NotFoundPage"));
+const NotFoundPage = page(() => import("./views/errors/NotFoundView"));
 
 // The same table as the routes below, read the other way: which page a URL
 // lands on, for the entry to have in hand before it hydrates. A path the table
