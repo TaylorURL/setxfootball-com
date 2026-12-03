@@ -1,29 +1,13 @@
-/**
- * @module ShirtOrderUtility
- * @description Single source of truth for how a multi-shirt order is encoded
- * into, and decoded out of, the `shirt_size` text column.
- *
- * The registration form collects structured per-shirt entries (size, recipient,
- * type); the database stores them as one compact string; staff views decode
- * them back into structure. Keeping both directions here prevents the producer
- * and consumer formats from silently drifting apart.
- */
-
-/** @enum {string} Who a shirt is for, as stored in the encoded string. */
+// The shirt_size column holds every shirt in one string. Encode and decode stay
+// side by side here so the two formats can't drift apart.
 const SHIRT_RECIPIENT_TYPES = { CAMPER: "Camper", FAMILY: "Family" };
 
-/** Normalizes a recipient-type token (form value or stored label) to its label. */
 const toRecipientTypeLabel = (type) =>
   String(type).toLowerCase() === "family"
     ? SHIRT_RECIPIENT_TYPES.FAMILY
     : SHIRT_RECIPIENT_TYPES.CAMPER;
 
-/**
- * Encodes structured shirt entries into the stored `shirt_size` string.
- * @param {Array<{size: string, recipient: string, type: string}>} shirts
- * @param {string} fallbackRecipient - Used when a shirt has no recipient name.
- * @returns {string} e.g. "Youth M (John - Camper), Adult L (Mom - Family)"
- */
+// Gives e.g. "Youth M (John - Camper), Adult L (Mom - Family)".
 export const encodeShirtOrders = (shirts, fallbackRecipient) =>
   shirts
     .map((shirt) => {
@@ -34,12 +18,7 @@ export const encodeShirtOrders = (shirts, fallbackRecipient) =>
 
 const SHIRT_ENTRY_PATTERN = /^(.+?)\s*\((.+?)\s*-\s*(Camper|Family)\)$/i;
 
-/**
- * Decodes a stored `shirt_size` string into structured entries. Tolerates plain
- * "Youth M" values that predate recipient encoding.
- * @param {string} shirtSize
- * @returns {Array<{size: string, recipient: string|null, type: string|null}>}
- */
+// Older rows hold a bare size like "Youth M"; those get a null recipient and type.
 export const parseShirtOrders = (shirtSize) => {
   if (!shirtSize) return [];
   return shirtSize.split(",").map((part) => {

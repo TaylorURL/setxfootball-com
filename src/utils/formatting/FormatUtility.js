@@ -2,11 +2,6 @@
 // would otherwise be filed under next year's camp.
 const ZONE = "America/Chicago";
 
-/**
- * Formats a date string as a long US date (e.g. "January 1, 2025").
- * @param {string} dateString
- * @returns {string}
- */
 export const formatDate = (dateString) => {
   if (!dateString) return "";
   const date = new Date(dateString);
@@ -18,11 +13,6 @@ export const formatDate = (dateString) => {
   });
 };
 
-/**
- * Formats a number as US currency (e.g. "$5.00").
- * @param {number} amount
- * @returns {string}
- */
 export const formatCurrency = (amount) => {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -30,25 +20,14 @@ export const formatCurrency = (amount) => {
   }).format(amount);
 };
 
-/**
- * Returns the current four-digit year.
- * @returns {number}
- */
 export const getCurrentYear = () => {
   return Number(
     new Intl.DateTimeFormat("en-CA", { timeZone: ZONE, year: "numeric" }).format(new Date()),
   );
 };
 
-/**
- * Returns the number of days elapsed since the given date string.
- *
- * Rounds up (today counts as one day) and uses the absolute difference, so a
- * future date reads as elapsed. The edit window is measured with this.
- *
- * @param {string} dateString
- * @returns {number|null} Number of days, or null if no date provided.
- */
+// Rounds up, so today counts as one day; a future date counts as past. Null with no date.
+// The edit window is measured with this.
 export const getDaysSince = (dateString) => {
   if (!dateString) return null;
   const date = new Date(dateString);
