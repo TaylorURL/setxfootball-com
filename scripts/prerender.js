@@ -1,39 +1,8 @@
 /**
- * Writes the first screen into the document, one file per route.
- *
- * A client-rendered build ships a document with an empty root, so nothing can
- * be drawn until main.js has downloaded, parsed, executed and rendered. That
- * whole chain sits in front of the largest paint. This runs the same components
- * at build time and puts their markup in the file the visitor is served, so the
- * page is on screen from the first response and React adopts it on load rather
- * than drawing it again.
- *
- * The routes are split three ways:
- *
- *   - Rendered. The public pages, whose first screen is a pure function of the
- *     source. Their markup goes into the document.
- *   - Shell. `/auth`, `/dashboard`, `/staff` and `/payment` depend on a session
- *     or on router state that only exists in the browser, so rendering them
- *     ahead of time would bake in a loading skeleton nobody can clear. They get
- *     a copy of the empty shell, which is what they are served today.
- *   - The catch-all, written to 404.html, which vercel.json points unmatched
- *     paths at. Every route in the table has a file of its own, so that rewrite
- *     is only ever reached by a URL the app does not have a page for.
- *
- * Node cannot run the source directly: the route chunks are `import()` calls
- * that webpack compiles to browser-only chunk loads, and the components import
- * CSS and images. So esbuild bundles a Node copy first, resolving each image to
- * the hashed URL webpack already emitted for it, which is what keeps the two
- * renders agreeing on every `src`.
- *
- * The page's head tags are the one part of the markup that does not belong in
- * the root. React hoists a title, a meta or a link to the document head when it
- * renders one, but a render of a fragment has no head to hoist into, so they
- * come back at the front of the markup instead. Written into the root as they
- * stand, they are a title and a description inside a div: React adopts them
- * where they are when it hydrates and the head never gets them, so the page
- * serves no description at all. They are lifted into the head here, which is
- * where React would have put them and where a reader of the document looks.
+ * Writes each public route's first screen into its HTML file at build time, so
+ * the page paints before main.js runs. Session-bound routes get the empty shell.
+ * esbuild bundles a Node copy because the source imports CSS, images and
+ * webpack chunks; images resolve to webpack's hashed URLs so both renders match.
  */
 const fs = require("fs");
 const path = require("path");
@@ -132,13 +101,8 @@ function liftHead(markup) {
   return { head: tags.join(""), body: rest };
 }
 
-// The stand-in head in public/index.html answers a crawler that runs no
-// JavaScript, and the routes that ship as an empty shell still need it. A route
-// rendered here does not: it carries the real title, description and canonical
-// in the file itself. So the stand-in comes out rather than sitting beside
-// them, because two titles and two canonicals in one document is a worse answer
-// than either of them alone. src/index.js drops the same set at boot, which is
-// what the shell routes still rely on.
+// A rendered route carries its own title and canonical, so the stand-in head
+// from public/index.html comes out; two of each is worse than either alone.
 const FALLBACK_TITLE = /<title\b[^>]*\bdata-seo-fallback\b[^>]*>[\s\S]*?<\/title>/;
 const FALLBACK_TAG = /<(?:meta|link)\b[^>]*\bdata-seo-fallback\b[^>]*>/g;
 
@@ -165,12 +129,8 @@ function bodyWords(html) {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-// The hero preload is written into the shell every route is stamped from, so
-// each of them asks for the first screen's photograph in its opening bytes at
-// the highest priority the browser has. Only the home page draws it. Everywhere
-// else it is a large file fetched ahead of the content the reader came for and
-// then dropped unused - and one more request per route that can lose its
-// connection and report a photograph nothing on the page was going to show.
+// Only the home page draws the hero photo; elsewhere its preload is a large
+// wasted fetch ahead of the real content.
 const HERO_PRELOAD = /<link rel="preload" as="image" type="image\/avif"[^>]*>/;
 
 function withoutUnusedHeroPreload(html) {
@@ -185,21 +145,9 @@ function withoutUnusedHeroPreload(html) {
   return html.replace(HERO_PRELOAD, "");
 }
 
-// React's server renderer hoists a preload for every image it draws, so each
-// document opens by asking for every mark on the page at the browser's highest
-// priority - fifteen of them on the home page, ahead of the stylesheet and the
-// bundle that the reader is actually waiting on. The marks are decorative and
-// a few kilobytes each: the <img> that draws one asks for it anyway, a moment
-// later, at the priority it deserves, so the hint buys the reader nothing.
-//
-// What it costs is a burst. Every one of those requests goes on the wire in the
-// opening bytes together, and a connection lost in that moment takes all of
-// them that are in flight rather than one - which is a page of empty boxes off
-// a single dropped packet, and the icons have no second ask behind them.
-//
-// Only the hoisted hints go. The hero photograph's preload is deliberate: it
-// is written by scripts/preload-hero-image.js, which names a format and a
-// candidate set, and it is the largest paint on the page.
+// React hoists a high-priority preload for every image, which puts small
+// decorative icons ahead of the CSS and bundle. Only those hoisted hints go;
+// the hero preload from scripts/preload-hero-image.js stays.
 const ICON_PRELOAD = /<link rel="preload" as="image" href="[^"]+\.svg"\s*\/?>/g;
 
 function withoutIconPreloads(html) {
@@ -234,20 +182,16 @@ async function main() {
     const { renderRoute } = require(outfile);
     for (const route of [...RENDERED, NOT_FOUND_ROUTE]) {
       const markup = await renderRoute(route);
-      // A boundary that emitted its fallback leaves the page in a hidden div for
-      // a script at the end of the document to reveal. The footer check below
-      // cannot see that, because the footer is inside the hidden div: what the
-      // visitor paints is the skeleton, and the hero cannot be a largest-paint
-      // candidate until the whole document has been parsed.
+      // An emitted Suspense fallback hides the page in a div until parse ends,
+      // which the footer check below cannot detect.
       if (markup.includes('<template id="B:') || markup.includes("<!--$?-->")) {
         console.error(
           `${route} rendered with an unresolved Suspense boundary - the page is in a hidden div, not the shell`,
         );
         process.exit(1);
       }
-      // The page frame stands in for a route chunk that has not arrived. Seeing
-      // it here means the render emitted before the chunk resolved, and shipping
-      // it would put a skeleton in the document for good.
+      // The page frame means the route chunk had not resolved; shipping it
+      // would bake a skeleton into the file.
       if (!markup.includes("<footer")) {
         console.error(`${route} rendered without its page - the route chunk did not resolve`);
         process.exit(1);

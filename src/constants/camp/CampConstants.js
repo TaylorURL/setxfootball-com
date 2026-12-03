@@ -1,8 +1,3 @@
-/**
- * @module CampConstants
- * @description Application-wide constants for SETX Football camp registration.
- */
-
 /** @type {string[]} Available shirt sizes. */
 export const SHIRT_SIZES = [
   "Youth XS",
@@ -37,10 +32,7 @@ export const CAMP_EMAIL = "hanksclayton81@gmail.com";
 export const CAMP_LOCALITY = "Daisetta";
 
 /**
- * @type {string} The season the camp runs, as every page writes it. Held here
- * rather than in each page, because the year appeared in nine places and a
- * season rolled in eight of them leaves the ninth advertising a date that has
- * already passed.
+ * @type {string} The season the camp runs, as every page writes it.
  */
 export const CAMP_SEASON = "July 2027";
 

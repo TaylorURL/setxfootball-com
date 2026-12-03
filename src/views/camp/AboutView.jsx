@@ -1,5 +1,3 @@
-// Surface rhythm: paper story, navy coaches, recessed differentiator, paper
-// FAQ, recessed join.
 import MarketingPage from "../../components/layout/MarketingPage";
 import StorySection from "../../components/marketing/sections/StorySection";
 import CoachesSection from "../../components/marketing/sections/CoachesSection";

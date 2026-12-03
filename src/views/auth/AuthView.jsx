@@ -1,13 +1,4 @@
-/**
- * One screen for both signing in and creating an account, switched by `isLogin`.
- *
- * The two modes share `FORM_FIELDS`; entries marked `signUpOnly` are dropped in
- * the sign-in case. They differ in what success means: signing in navigates to
- * the dashboard, while creating an account leaves the visitor here with a
- * message, because the address has to be verified before a session exists.
- *
- * The screen is split: the welcome on navy, the form card on paper.
- */
+// Sign-up stays on this screen with a message: the address must be verified before a session exists.
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Mail, Lock, User, ArrowLeft, ShieldCheck, ArrowRight, Eye, EyeOff } from "lucide-react";

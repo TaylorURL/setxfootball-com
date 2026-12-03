@@ -1,21 +1,7 @@
 /**
- * The route table, and the providers every route sits inside.
- *
- * Every page is behind `lazy`, so a visitor downloads the one they asked for
- * rather than every route in the table before anything is drawn.
- * `RouteFallback` holds the page frame while a chunk arrives.
- *
- * ClickSpark is mounted outside the Router on purpose: it paints to a fixed
- * full-window canvas and listens on the window, so remounting it per route
- * would tear down and rebuild that canvas on every navigation.
- *
- * `/dashboard` and `/staff` are the only gated routes. Everything else is
- * public, including `/payment`, which a parent reaches straight from the form
- * without an account.
- *
- * The router is a prop so the build-time prerender can mount the same table in
- * the static router. Which router holds the table is the only difference
- * between the markup the build writes and the markup the browser produces.
+ * ClickSpark sits outside the Router so its full-window canvas isn't rebuilt on every navigation.
+ * `/payment` is public: a parent reaches it straight from the form without an account.
+ * The router is a prop so the prerender can mount the same table in a static router.
  */
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
@@ -27,21 +13,8 @@ import Skeleton, { LoadingRegion } from "./components/ui/Skeleton";
 import { ClickSpark } from "./components/reactbits";
 
 /**
- * One page of the table, and the loader the entry can run ahead of it.
- *
- * `lazy` suspends the first time a page renders even when its chunk is already
- * in memory, because the initializer only learns the module arrived on the
- * microtask after it asked for it. On a navigation that costs a frame of the
- * fallback nobody sees. During hydration it costs the page: the build writes
- * the whole first screen inside the boundary below, and React answers a
- * boundary that suspends while it is being adopted by throwing that markup away
- * and drawing the page again - which restarts every entrance animation on the
- * screen the reader is already looking at, and hands the largest paint a second
- * candidate seconds after the first one.
- *
- * So a loader that already holds its module answers in the same tick, which is
- * what a synchronous thenable is for, and `preloadRoute` is what puts the module
- * in its hands before the entry hydrates.
+ * A loaded page answers with a synchronous thenable: `lazy` would otherwise suspend
+ * during hydration, and React would throw away the prerendered markup and redraw it.
  */
 const page = (load) => {
   let held = null;

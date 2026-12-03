@@ -29,18 +29,8 @@ const tree = (
   </Root>
 );
 
-// The build writes the first screen into the document for the routes it can
-// render ahead of time, and those pages are adopted rather than drawn a second
-// time. The gated routes ship as an empty shell and the dev server serves one
-// too, so both paths have to work.
-//
-// Adopting the markup only works while nothing suspends part way through it. A
-// boundary that suspends mid-hydration is discarded and drawn again from
-// nothing, which wipes the screen the reader is already looking at, replays
-// every entrance animation on it, and offers the largest paint a second
-// candidate whole seconds after the first. The route's own page module is the
-// one thing in the tree that would suspend, so it is fetched first and the
-// adoption starts with it in hand.
+// Prerendered routes hydrate; gated routes and the dev server render from empty.
+// The route module loads first so hydration never suspends and redraws the page.
 if (container.firstElementChild) {
   preloadRoute(window.location.pathname).then(() => {
     ReactDOM.hydrateRoot(container, tree);

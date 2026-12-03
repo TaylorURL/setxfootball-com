@@ -1,27 +1,7 @@
 #!/usr/bin/env node
-// Starts the chunk every route needs at the same time as the bundle that asks
-// for it.
-//
-// Each route is behind React.lazy, which webpack compiles to a Promise.all of
-// chunk requests inside main.js. The browser cannot know about any of them until
-// main.js has downloaded and run, so the request goes out one round trip late -
-// measured on this build, main.js finished at 12ms and the chunks it asked for
-// started at 18ms, on a local server with no latency at all. Over a phone
-// connection that gap is the round trip, not six milliseconds.
-//
-// Only a chunk every route waits for is worth naming, because one document is
-// stamped for all of them. A chunk a majority of the routes need is still a
-// whole download handed to the rest, and the rest are where a stranger arrives:
-// the two chunks a majority share on this build are the animation runtime and
-// the component library, and the landing page renders neither. So the test is
-// every group rather than most of them. A build where nothing clears it
-// preloads nothing, which is the honest answer when the document cannot know
-// which route it is about to serve.
-//
-// The hint is `preload as=script` rather than `modulepreload` because the build
-// emits classic scripts - the webpack runtime appends a plain <script> for each
-// chunk. modulepreload is defined for module scripts and would fetch under
-// different credentials and parsing rules than the request it is meant to warm.
+// Preloads only chunks every route needs, since one document serves all routes
+// and the landing page would pay for chunks it never uses.
+// `preload as=script`, not `modulepreload`: the build emits classic scripts.
 
 const fs = require("fs");
 const path = require("path");

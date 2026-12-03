@@ -263,11 +263,7 @@ body {
   color: var(--white);
 }
 
-/* Controls */
-
-/* Every control answers the pointer, the finger, and the keyboard the same way.
-   Declaring it once here is what stops a new button from shipping with the half
-   of the contract whoever wrote it happened to remember. */
+/* Declared once so every control answers pointer, touch and keyboard alike. */
 a,
 button,
 summary,
@@ -418,8 +414,6 @@ select:-webkit-autofill:active {
   transition: background-color 9999s linear 0s;
 }
 
-/* Typography */
-
 /* Headlines. Archivo at its heaviest, set in caps and tight, the way the
    lettering on a stadium wall or the back of a jersey is set: one weight, no
    decoration. `overflow-wrap` and `min-width` keep a long compound word inside
@@ -487,8 +481,6 @@ select:-webkit-autofill:active {
   font-size: 11px;
   line-height: 1.5;
 }
-
-/* Surfaces */
 
 /* The card: white face, a one-pixel grey rule, a tight corner, nothing cast
    under it. On navy the rule steps back to the surface steps so the card
@@ -590,8 +582,6 @@ select:-webkit-autofill:active {
   user-select: none;
 }
 
-/* Placeholders */
-
 /* One placeholder primitive. Anything that waits on data renders this at the
    shape of the thing that replaces it, so the box is filled and sized from
    first paint and nothing moves when the content lands. It is deliberately
@@ -601,8 +591,6 @@ select:-webkit-autofill:active {
   background-color: var(--ds-surface-2);
   border-radius: var(--ds-radius-sm);
 }
-
-/* Motion */
 
 /* Page-level reveals only. Component motion belongs to the design system.
    The rise carries no fade: an element first painted at nothing is never

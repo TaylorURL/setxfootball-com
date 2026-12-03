@@ -1,4 +1,3 @@
-// Long-form legal copy, at reading measure, in one ruled panel.
 import MarketingPage from "../../components/layout/MarketingPage";
 import LegalPage from "../../components/layout/LegalPage";
 import SEO from "../../components/seo/SEO";

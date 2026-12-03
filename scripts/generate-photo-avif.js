@@ -1,26 +1,7 @@
 #!/usr/bin/env node
-// Writes the AVIF copy of every photograph derivative the site ships.
-//
-// The derivatives are committed rather than built. There is no image pipeline
-// in front of the bundler, the photographs change once a season, and a build
-// that shelled out to an encoder would need one installed on every machine and
-// in CI. So this is run by hand when a photograph is added or replaced, and
-// what it produces is checked in beside the WebP it sits in front of.
-//
-// The WebP set is the specification. Every `<name>.webp` in the image directory
-// gets a `<name>.avif` at the same pixel dimensions, because `Photo` offers the
-// two from one `srcSet` and a browser that picks the AVIF branch and finds a
-// file missing draws a broken image rather than falling back.
-//
-// Each one is encoded from the full-size JPEG rather than from the WebP beside
-// it. Both are lossy, and re-encoding one into the other compounds what each
-// threw away.
-//
-// The quality is set against the WebP it replaces, judged where the page
-// actually draws it: the hero is rendered at 370 by 380 points and desaturated
-// by `photo-mute`, so chroma error is invisible and the only thing to protect
-// is luma detail. At this rate the hero is a third smaller than its WebP and
-// the two are indistinguishable at three times the pixels a phone draws.
+// Writes a same-size `<name>.avif` beside every `<name>.webp`; run by hand when a
+// photo changes and commit the output. A missing AVIF shows a broken image.
+// Encodes from the full-size JPEG, since re-encoding the lossy WebP compounds loss.
 
 const fs = require("fs");
 const path = require("path");

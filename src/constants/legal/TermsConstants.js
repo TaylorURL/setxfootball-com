@@ -1,11 +1,6 @@
 /**
  * The terms of service, clause by clause.
- *
- * The copy sits here rather than in the page for the same reason the camp copy
- * does: a clause is a fact about the agreement, and holding it beside the other
- * content keeps one wording rather than one per place it is quoted. The page
- * renders the array; the contact clause stays in the page because it carries
- * live links.
+ * The contact clause lives in the page because it carries links.
  */
 export const TERMS_UPDATED = "March 2026";
 

@@ -1,9 +1,3 @@
-/**
- * @module CSVUtility
- * @description Small, reusable helpers for building and downloading CSV files
- * on the client, with formula-injection hardening.
- */
-
 const FORMULA_TRIGGER_PATTERN = /^[=+\-@\t\r]/;
 
 /**

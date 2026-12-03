@@ -1,16 +1,7 @@
 /**
- * Every fact and line of copy the marketing pages render.
+ * Every fact and line of copy the marketing pages render. An `icon` is a name drawn by CampIcon.
  *
- * An `icon` here is a name from the camp's own icon set, drawn by CampIcon.
- *
- * The sections import from here rather than holding their own strings, so the
- * camp's details are changed in one file and the same wording cannot drift
- * between the page that states it and the page that repeats it.
- *
- * The shirt price is the exception, and the one thing to be careful with: it is
- * written out as copy here and defined as `SHIRT_PRICE` in `constants/camp/CampConstants`,
- * which is what the form actually charges. Changing one without the other
- * leaves the site advertising a price it does not bill.
+ * The shirt price written here must match `SHIRT_PRICE` in CampConstants, which is what the form charges.
  */
 import img1 from "../../assets/images/1.JPG";
 import img2 from "../../assets/images/2.JPG";
@@ -62,25 +53,16 @@ import img8Avif400 from "../../assets/images/8-400w.avif";
 import img8Avif640 from "../../assets/images/8-640w.avif";
 import { CAMP_SEASON } from "./CampConstants";
 
-// Each photograph at two widths in three formats, ordered the way the browser
-// reads them: AVIF, WebP behind it, and the JPEG the oldest ones fall to. The
-// intrinsic pixels reserve the box before any of them arrives. A phone asking
-// for a narrow column gets the narrow file whichever branch it lands on, so
-// each format is passed as its own [small, large] pair.
-//
-// The width the small file is offered at is read out of its own name rather
-// than restated here, because the two sets are cut to different widths and a
-// derivative described at a width it is not is picked for the wrong column.
-// The large one is offered at the intrinsic width it was cut to.
+// The small file's width is read from its name, since the sets are cut to
+// different widths and a wrong width makes the browser pick the wrong file.
 const smallWidth = (file) => {
   const named = /-(\d+)w\./.exec(file);
   if (!named) throw new Error(`photo: ${file} does not name the width it was cut to`);
   return named[1];
 };
 
-// A format the set does not carry is passed as null and simply not offered. A
-// source that is picked and then 404s draws a broken image rather than falling
-// through to the next one, so an absent format has to be absent from the markup.
+// A missing format must be left out of the markup: a picked source that 404s
+// shows a broken image instead of falling back.
 const srcSet = (pair, largeWidth) =>
   pair ? `${pair[0]} ${smallWidth(pair[0])}w, ${pair[1]} ${largeWidth}w` : null;
 

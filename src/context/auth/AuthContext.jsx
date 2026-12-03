@@ -2,13 +2,8 @@
  * Session state for the whole app: who is signed in, the profile row that
  * carries their role, and whether either is known yet.
  *
- * Two things are worth knowing before calling into it. The mutating methods
- * throw on failure rather than returning the `{ data, error }` pair the service
- * layer uses, because a form has somewhere to show a caught error and a context
- * does not. And `user` and `userProfile` arrive separately: the role flags read
- * the profile, so they answer false during the window where a user is known but
- * their profile is still loading. Anything gating on a role must wait for
- * `loading` to clear rather than for `user` to appear.
+ * The mutating methods throw on failure instead of returning `{ data, error }`.
+ * Role flags read false until the profile loads, so gate on `loading`, not `user`.
  */
 import React, { createContext, useContext, useState, useEffect } from "react";
 import AuthService from "../../services/auth/AuthService";
@@ -28,12 +23,8 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const initAuth = async () => {
-      // Asking the auth server who this is means downloading the client to ask
-      // with, and the client is the largest chunk the site has. A browser
-      // holding nothing that could become a session has already answered the
-      // question, and that is every visitor who came to read about the camp,
-      // so the download is skipped rather than spent to be told nobody is
-      // signed in. Anyone who might be still goes the long way round.
+      // With no stored session, skip loading the auth client, the site's
+      // largest chunk, just to learn nobody is signed in.
       if (!hasStoredSession()) {
         setLoading(false);
         return;
@@ -62,9 +53,7 @@ export const AuthProvider = ({ children }) => {
     setUserProfile(profile);
   };
 
-  // Deliberately does not set the user. Sign-up sends a verification email, so
-  // the account exists but no session does until the address is confirmed and
-  // the parent signs in.
+  // Does not set the user: no session exists until the email is confirmed.
   const signUp = async (email, password, fullName) => {
     const { data, error } = await AuthService.signUp(email, password, fullName);
     if (error) throw error;

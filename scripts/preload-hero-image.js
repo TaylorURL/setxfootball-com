@@ -1,19 +1,6 @@
 #!/usr/bin/env node
-// Puts the first screen's photograph in the document, as a preload.
-//
-// The hero is rendered by React, so its URL is inside the bundle. The browser
-// therefore cannot see it until main.js has downloaded, parsed and run, which is
-// the whole reason the largest paint lands around 3.7s while the first paint
-// lands at 1.6s. A preload link in the head moves that discovery to the opening
-// bytes of the document, where it costs nothing to find.
-//
-// Nothing about the page changes. The link names the same srcset and sizes the
-// img already carries, so the browser picks the same file it would have picked
-// and simply starts earlier.
-//
-// The hero is resolved rather than named here. A preload pointing at last
-// season's photograph would fetch a file the page never draws and slow down the
-// one it does, so this reads the chain the application itself reads:
+// Preloads the hero photo, whose URL is otherwise hidden inside the bundle. The
+// hero is found by following the same chain the app reads, so it never goes stale:
 //
 //   the Photo element marked `priority`  ->  its image expression and sizes
 //   HERO_IMAGE = PHOTOS.<key>            ->  the photo() call for that key

@@ -1,14 +1,5 @@
 /**
- * The site footer: the end-zone stripe, a closing line, the three camp facts
- * with their marks, the ways to reach the camp, and the legal links. It is
- * the one ink band every page ends on.
- *
- * The page index lives in the bar's directory panel rather than here, so the
- * footer closes the page instead of repeating the navigation.
- *
- * The phone and email are real `tel:` and `mailto:` links rather than plain
- * text, because on a phone this is the fastest way for a parent to reach the
- * camp.
+ * The page index lives in the navbar's directory panel, so the footer does not repeat it.
  *
  * @param {object} props
  * @param {React.ReactNode} [props.children] - The closing band, rendered as the

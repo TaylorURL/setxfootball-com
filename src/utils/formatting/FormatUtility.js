@@ -1,16 +1,5 @@
-/**
- * @module FormatUtility
- * @description Utility functions for formatting and date calculations.
- */
-
-/**
- * The league's zone.
- *
- * A registration belongs to the camp year the league is in, and a date belongs
- * to the day the league is on. Read off the parent's own browser instead, a
- * form submitted on a December evening from a later zone is filed under next
- * year's camp and vanishes from the staff panel's default filter.
- */
+// The league's zone, not the browser's: a late-December form from a later zone
+// would otherwise be filed under next year's camp.
 const ZONE = "America/Chicago";
 
 /**
@@ -54,12 +43,8 @@ export const getCurrentYear = () => {
 /**
  * Returns the number of days elapsed since the given date string.
  *
- * Rounds up, so a registration created any time today counts as one day old
- * rather than zero. The edit window is measured with this, which means a parent
- * gets `EDIT_WINDOW_DAYS` calendar days rather than a rolling window to the
- * hour. The absolute difference also means a future date reads as elapsed
- * rather than negative; no caller passes one, and the callers that gate on this
- * would treat a negative as an expired window if it did.
+ * Rounds up (today counts as one day) and uses the absolute difference, so a
+ * future date reads as elapsed. The edit window is measured with this.
  *
  * @param {string} dateString
  * @returns {number|null} Number of days, or null if no date provided.
