@@ -11,7 +11,7 @@
  */
 import { Link } from "react-router-dom";
 import { breadcrumbList } from "../../utils/seo/StructuredDataUtility";
-import JsonLd from "./JSONLD";
+import JSONLD from "./JSONLD";
 
 const HOME_CRUMB = { label: "Home", to: "/" };
 
@@ -20,7 +20,7 @@ const Breadcrumbs = ({ label, to }) => {
 
   return (
     <>
-      <JsonLd data={markup} />
+      <JSONLD data={markup} />
       <nav aria-label="Breadcrumb" className="bg-ds-bg-recessed">
         <div className="mx-auto w-full max-w-[1160px] px-5 py-3 sm:px-8 lg:px-10">
           <ol className="label-caps flex flex-wrap items-center gap-3 text-ds-text-muted">

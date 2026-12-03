@@ -2,15 +2,15 @@
 // like the camp and offers a way back.
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import { PUBLIC_NAV_LINKS, REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
 import CampIcon from "../../components/ui/CampIcon";
 
-const NotFoundPage = () => (
+const NotFoundView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.notfound} />
+    <SEO {...PAGE_SEO.notfound} />
     <section data-surface="navy" className="bg-ds-bg py-24 text-ds-text sm:py-32 lg:py-40">
       <div className="mx-auto w-full max-w-3xl px-5 text-center sm:px-8 lg:px-10">
         <CampIcon name="referee" size={72} className="mx-auto" />
@@ -52,4 +52,4 @@ const NotFoundPage = () => (
   </MarketingPage>
 );
 
-export default NotFoundPage;
+export default NotFoundView;

@@ -13,14 +13,14 @@ import SectionIntro from "../SectionIntro";
 import { FAQ } from "../../../constants/camp/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
-import JsonLd from "../../seo/JSONLD";
+import JSONLD from "../../seo/JSONLD";
 import { faqPage } from "../../../utils/seo/StructuredDataUtility";
 
 const FAQ_MARKUP = faqPage(FAQ);
 
-const FaqSection = ({ surface }) => (
+const FAQSection = ({ surface }) => (
   <section {...surfaceProps(surface)} className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">
-    <JsonLd data={FAQ_MARKUP} />
+    <JSONLD data={FAQ_MARKUP} />
     <div className="mx-auto w-full max-w-[1160px] px-6 sm:px-10 lg:px-16">
       <Reveal>
         <SectionIntro
@@ -68,4 +68,4 @@ const FaqSection = ({ surface }) => (
   </section>
 );
 
-export default FaqSection;
+export default FAQSection;

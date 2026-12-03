@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { Field, Input, Select } from "@bradley-t-t/sunday-design-system";
 import DashboardShell from "../../components/layout/DashboardShell";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { useStaffRegistrations } from "../../hooks/registrations/useStaffRegistrations";
 import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
@@ -89,7 +89,7 @@ const StatCard = ({ icon: Icon, label, value }) => (
   </div>
 );
 
-const StaffPanel = () => {
+const StaffPanelView = () => {
   const {
     filtered,
     grouped,
@@ -129,7 +129,7 @@ const StaffPanel = () => {
 
   return (
     <DashboardShell active="staff">
-      <Seo {...PAGE_SEO.staff} />
+      <SEO {...PAGE_SEO.staff} />
       <div className="mx-auto w-full max-w-[1160px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -230,4 +230,4 @@ const StaffPanel = () => {
   );
 };
 
-export default StaffPanel;
+export default StaffPanelView;

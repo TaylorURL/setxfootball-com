@@ -1,4 +1,4 @@
-// All of StaffPanel's state and data wiring lives here so the panel component
+// All of StaffPanelView's state and data wiring lives here so the panel component
 // only renders.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import RegistrationService from "../../services/registrations/RegistrationService";

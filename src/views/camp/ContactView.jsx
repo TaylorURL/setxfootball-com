@@ -2,7 +2,7 @@
 // cards with their marks, the short answers under them, and the sign-up nudge.
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
 import SectionIntro from "../../components/marketing/SectionIntro";
@@ -72,9 +72,9 @@ const ANSWERS = [
   },
 ];
 
-const ContactPage = () => (
+const ContactView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.contact} />
+    <SEO {...PAGE_SEO.contact} />
     <Breadcrumbs label="Contact" to="/contact" />
 
     <section className="bg-ds-bg py-16 sm:py-20 lg:py-24">
@@ -163,4 +163,4 @@ const ContactPage = () => (
   </MarketingPage>
 );
 
-export default ContactPage;
+export default ContactView;

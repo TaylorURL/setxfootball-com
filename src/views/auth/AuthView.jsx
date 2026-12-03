@@ -14,7 +14,7 @@ import { Mail, Lock, User, ArrowLeft, ShieldCheck, ArrowRight, Eye, EyeOff } fro
 import { Field, Input, IconButton, Alert } from "@bradley-t-t/sunday-design-system";
 import { useAuth } from "../../context/auth/AuthContext";
 import BrandMark from "../../components/layout/BrandMark";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../../components/ui/CampIcon";
@@ -48,7 +48,7 @@ const FORM_FIELDS = [
   },
 ];
 
-const AuthPage = () => {
+const AuthView = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [formValues, setFormValues] = useState({ fullName: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
@@ -94,7 +94,7 @@ const AuthPage = () => {
 
   return (
     <>
-      <Seo {...PAGE_SEO.auth} title={isLogin ? "Sign In" : "Create Account"} />
+      <SEO {...PAGE_SEO.auth} title={isLogin ? "Sign In" : "Create Account"} />
       <div className="grid min-h-[100dvh] grid-cols-1 bg-ds-bg text-ds-text lg:grid-cols-2">
         <aside
           data-surface="navy"
@@ -220,4 +220,4 @@ const AuthPage = () => {
   );
 };
 
-export default AuthPage;
+export default AuthView;

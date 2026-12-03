@@ -1,14 +1,14 @@
 // Long-form legal copy, at reading measure, in one ruled panel.
 import MarketingPage from "../../components/layout/MarketingPage";
 import LegalPage from "../../components/layout/LegalPage";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
 import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
 
-const PrivacyPage = () => (
+const PrivacyView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.privacy} />
+    <SEO {...PAGE_SEO.privacy} />
     <Breadcrumbs label="Privacy Policy" to="/privacy" />
     <LegalPage eyebrow="Legal · Privacy" title="Privacy Policy." updated="March 2026">
       <section>
@@ -101,4 +101,4 @@ const PrivacyPage = () => (
   </MarketingPage>
 );
 
-export default PrivacyPage;
+export default PrivacyView;

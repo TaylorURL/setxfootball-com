@@ -39,7 +39,7 @@ import {
   Button,
 } from "@bradley-t-t/sunday-design-system";
 import DashboardShell from "../../components/layout/DashboardShell";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { useAuth } from "../../context/auth/AuthContext";
 import RegistrationService from "../../services/registrations/RegistrationService";
@@ -459,7 +459,7 @@ const EmptyDashboard = () => (
   </div>
 );
 
-const Dashboard = () => {
+const DashboardView = () => {
   const { user } = useAuth();
   const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -561,7 +561,7 @@ const Dashboard = () => {
 
   return (
     <DashboardShell active="dashboard">
-      <Seo {...PAGE_SEO.dashboard} />
+      <SEO {...PAGE_SEO.dashboard} />
       <div className="mx-auto w-full max-w-[1160px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
         <DashboardHeader />
 
@@ -632,4 +632,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default DashboardView;

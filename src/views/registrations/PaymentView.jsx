@@ -14,7 +14,7 @@ import { Field, Input, Alert } from "@bradley-t-t/sunday-design-system";
 import MarketingPage from "../../components/layout/MarketingPage";
 import RegistrationService from "../../services/registrations/RegistrationService";
 import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../constants/camp/CampConstants";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import Skeleton, { LoadingRegion } from "../../components/ui/Skeleton";
@@ -37,7 +37,7 @@ const SummaryRow = ({ label, value }) => (
   </div>
 );
 
-const PaymentPage = () => {
+const PaymentView = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [registration, setRegistration] = useState(null);
@@ -128,7 +128,7 @@ const PaymentPage = () => {
 
   return (
     <MarketingPage>
-      <Seo {...PAGE_SEO.payment} />
+      <SEO {...PAGE_SEO.payment} />
       <div className="py-16 sm:py-20">
         <div className="mx-auto w-full max-w-4xl px-5 sm:px-8 lg:px-10">
           <Link
@@ -265,4 +265,4 @@ const PaymentPage = () => {
   );
 };
 
-export default PaymentPage;
+export default PaymentView;

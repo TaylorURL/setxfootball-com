@@ -57,38 +57,38 @@ const page = (load) => {
   return Page;
 };
 
-const HomePage = page(() => import("./views/home/HomeView"));
-const AboutPage = page(() => import("./views/camp/AboutView"));
-const GalleryPage = page(() => import("./views/camp/GalleryView"));
-const SponsorsPage = page(() => import("./views/camp/SponsorsView"));
-const RegisterPage = page(() => import("./views/registrations/RegisterView"));
-const AuthPage = page(() => import("./views/auth/AuthView"));
-const Dashboard = page(() => import("./views/registrations/DashboardView"));
-const StaffPanel = page(() => import("./views/staff/StaffPanelView"));
-const PaymentPage = page(() => import("./views/registrations/PaymentView"));
-const PrivacyPage = page(() => import("./views/legal/PrivacyView"));
-const TermsPage = page(() => import("./views/legal/TermsView"));
-const ContactPage = page(() => import("./views/camp/ContactView"));
-const DesignPage = page(() => import("./views/camp/DesignView"));
-const NotFoundPage = page(() => import("./views/errors/NotFoundView"));
+const HomeView = page(() => import("./views/home/HomeView"));
+const AboutView = page(() => import("./views/camp/AboutView"));
+const GalleryView = page(() => import("./views/camp/GalleryView"));
+const SponsorsView = page(() => import("./views/camp/SponsorsView"));
+const RegisterView = page(() => import("./views/registrations/RegisterView"));
+const AuthView = page(() => import("./views/auth/AuthView"));
+const DashboardView = page(() => import("./views/registrations/DashboardView"));
+const StaffPanelView = page(() => import("./views/staff/StaffPanelView"));
+const PaymentView = page(() => import("./views/registrations/PaymentView"));
+const PrivacyView = page(() => import("./views/legal/PrivacyView"));
+const TermsView = page(() => import("./views/legal/TermsView"));
+const ContactView = page(() => import("./views/camp/ContactView"));
+const DesignView = page(() => import("./views/camp/DesignView"));
+const NotFoundView = page(() => import("./views/errors/NotFoundView"));
 
 // The same table as the routes below, read the other way: which page a URL
 // lands on, for the entry to have in hand before it hydrates. A path the table
 // has no route for renders the catch-all, which is the page 404.html carries.
 const PAGE_FOR_PATH = {
-  "/": HomePage,
-  "/about": AboutPage,
-  "/gallery": GalleryPage,
-  "/sponsors": SponsorsPage,
-  "/register": RegisterPage,
-  "/auth": AuthPage,
-  "/dashboard": Dashboard,
-  "/staff": StaffPanel,
-  "/payment": PaymentPage,
-  "/privacy": PrivacyPage,
-  "/terms": TermsPage,
-  "/contact": ContactPage,
-  "/design": DesignPage,
+  "/": HomeView,
+  "/about": AboutView,
+  "/gallery": GalleryView,
+  "/sponsors": SponsorsView,
+  "/register": RegisterView,
+  "/auth": AuthView,
+  "/dashboard": DashboardView,
+  "/staff": StaffPanelView,
+  "/payment": PaymentView,
+  "/privacy": PrivacyView,
+  "/terms": TermsView,
+  "/contact": ContactView,
+  "/design": DesignView,
 };
 
 /**
@@ -102,7 +102,7 @@ const PAGE_FOR_PATH = {
  */
 export const preloadRoute = (pathname) => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  const Page = PAGE_FOR_PATH[path] || NotFoundPage;
+  const Page = PAGE_FOR_PATH[path] || NotFoundView;
   return Promise.resolve(Page.load()).then(
     () => undefined,
     () => undefined,
@@ -141,17 +141,17 @@ function App({ router: RouteHost = Router, routerProps }) {
         <RouteFocus />
         <Suspense fallback={<RouteFallback />}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/sponsors" element={<SponsorsPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/" element={<HomeView />} />
+            <Route path="/about" element={<AboutView />} />
+            <Route path="/gallery" element={<GalleryView />} />
+            <Route path="/sponsors" element={<SponsorsView />} />
+            <Route path="/register" element={<RegisterView />} />
+            <Route path="/auth" element={<AuthView />} />
             <Route
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <Dashboard />
+                  <DashboardView />
                 </ProtectedRoute>
               }
             />
@@ -159,16 +159,16 @@ function App({ router: RouteHost = Router, routerProps }) {
               path="/staff"
               element={
                 <ProtectedRoute requireStaff>
-                  <StaffPanel />
+                  <StaffPanelView />
                 </ProtectedRoute>
               }
             />
-            <Route path="/payment" element={<PaymentPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/terms" element={<TermsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/design" element={<DesignPage />} />
-            <Route path="*" element={<NotFoundPage />} />
+            <Route path="/payment" element={<PaymentView />} />
+            <Route path="/privacy" element={<PrivacyView />} />
+            <Route path="/terms" element={<TermsView />} />
+            <Route path="/contact" element={<ContactView />} />
+            <Route path="/design" element={<DesignView />} />
+            <Route path="*" element={<NotFoundView />} />
           </Routes>
         </Suspense>
       </RouteHost>

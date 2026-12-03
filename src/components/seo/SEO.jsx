@@ -20,7 +20,7 @@ const buildCanonicalUrl = (path = "/") => {
   return `${SITE_URL}${trimmed === "/" ? "" : trimmed}`;
 };
 
-const Seo = ({
+const SEO = ({
   title,
   description,
   path = "/",
@@ -56,4 +56,4 @@ const Seo = ({
   );
 };
 
-export default Seo;
+export default SEO;

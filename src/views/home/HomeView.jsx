@@ -5,12 +5,12 @@ import HeroSection from "../../components/marketing/sections/HeroSection";
 import PerksSection from "../../components/marketing/sections/PerksSection";
 import PlaybookSection from "../../components/marketing/sections/PlaybookSection";
 import JoinCallout from "../../components/marketing/sections/JoinCallout";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 
-const HomePage = () => (
+const HomeView = () => (
   <MarketingPage padded={false}>
-    <Seo {...PAGE_SEO.home} />
+    <SEO {...PAGE_SEO.home} />
     <HeroSection />
     <PerksSection />
     <PlaybookSection surface="navy" />
@@ -18,4 +18,4 @@ const HomePage = () => (
   </MarketingPage>
 );
 
-export default HomePage;
+export default HomeView;

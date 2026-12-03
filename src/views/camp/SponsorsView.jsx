@@ -2,17 +2,17 @@
 import MarketingPage from "../../components/layout/MarketingPage";
 import SponsorsSection from "../../components/marketing/sections/SponsorsSection";
 import JoinCallout from "../../components/marketing/sections/JoinCallout";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
 
-const SponsorsPage = () => (
+const SponsorsView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.sponsors} />
+    <SEO {...PAGE_SEO.sponsors} />
     <Breadcrumbs label="Sponsors" to="/sponsors" />
     <SponsorsSection />
     <JoinCallout />
   </MarketingPage>
 );
 
-export default SponsorsPage;
+export default SponsorsView;

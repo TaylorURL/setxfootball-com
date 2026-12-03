@@ -1,5 +1,5 @@
 /**
- * Shared by the player Dashboard and the StaffPanel, so chrome changes belong
+ * Shared by DashboardView and StaffPanelView, so chrome changes belong
  * here, not in either page.
  *
  * The sidebar is the console's one navy surface; the working area stays on

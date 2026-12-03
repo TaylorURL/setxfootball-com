@@ -7,7 +7,7 @@ import MarketingPage from "../../components/layout/MarketingPage";
 import Reveal from "../../components/marketing/Reveal";
 import SectionIntro from "../../components/marketing/SectionIntro";
 import JoinCallout from "../../components/marketing/sections/JoinCallout";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
 import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
@@ -174,9 +174,9 @@ const Section = ({ surface, recessed, children }) => (
   </section>
 );
 
-const DesignPage = () => (
+const DesignView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.design} />
+    <SEO {...PAGE_SEO.design} />
     <Breadcrumbs label="Design" to="/design" />
 
     <section data-surface="navy" className="relative overflow-hidden bg-ds-bg py-20 sm:py-24">
@@ -300,4 +300,4 @@ const DesignPage = () => (
   </MarketingPage>
 );
 
-export default DesignPage;
+export default DesignView;

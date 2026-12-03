@@ -4,10 +4,10 @@ import "./styles/index.css";
 import "./components/reactbits/reactbits.css";
 import App, { preloadRoute } from "./App";
 import Root from "./components/app-shell/Root";
-import reportWebVitals from "./services/analytics/WebVitalsService";
+import WebVitalsService from "./services/analytics/WebVitalsService";
 
 // The head in index.html answers crawlers that run no JavaScript. React hoists
-// the Seo component's tags in alongside it rather than over it, so the static
+// the SEO component's tags in alongside it rather than over it, so the static
 // set is dropped the moment there is a runtime one to replace it: two
 // canonicals on a route is a worse signal than either alone.
 document.querySelectorAll("[data-seo-fallback]").forEach((tag) => tag.remove());
@@ -49,4 +49,4 @@ if (container.firstElementChild) {
   ReactDOM.createRoot(container).render(tree);
 }
 
-reportWebVitals();
+WebVitalsService();

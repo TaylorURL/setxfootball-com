@@ -11,14 +11,14 @@ import {
   CASHAPP_USERNAME,
   EDIT_WINDOW_DAYS,
 } from "../../constants/camp/CampConstants";
-import Seo from "../../components/seo/SEO";
+import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
 import { SplitText } from "../../components/reactbits";
 
-const RegisterPage = () => (
+const RegisterView = () => (
   <MarketingPage>
-    <Seo {...PAGE_SEO.register} />
+    <SEO {...PAGE_SEO.register} />
     <Breadcrumbs label="Sign Up" to="/register" />
     <section className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1160px] px-6 sm:px-10 lg:px-16">
@@ -72,4 +72,4 @@ const RegisterPage = () => (
   </MarketingPage>
 );
 
-export default RegisterPage;
+export default RegisterView;
