@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import ErrorBoundary from "./ErrorBoundary";
-import { SundayAnalyticsProvider } from "../../context/analytics/SundayAnalyticsProvider";
+import { SundayAnalyticsProvider } from "../../context/analytics/SundayAnalyticsContext";
 
 const CAMP_THEME = "gray";
 

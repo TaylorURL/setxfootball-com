@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { createContext, useCallback, useEffect, useMemo, useRef } from "react";
 
 import { collectPageview } from "../../services/analytics/SundayAnalyticsCollectService";
 import { DEFAULT_API_URL } from "../../constants/analytics/SundayAnalyticsConstants";
-import { SundayAnalyticsContext } from "./SundayAnalyticsContext";
 import { subscribeToRouteChanges } from "../../services/analytics/SundayAnalyticsHistoryService";
 import { sendHit } from "../../services/analytics/SundayAnalyticsTransportService";
+
+// Value is { track }; track records nothing, since the ingest stores pageviews only.
+export const SundayAnalyticsContext = createContext(null);
 
 // Mounting is enough: it hears route changes through history, with no router hook.
 // No cookies: the session id lives in sessionStorage.
@@ -44,4 +46,4 @@ export function SundayAnalyticsProvider({ siteKey, apiUrl = DEFAULT_API_URL, chi
   return <SundayAnalyticsContext.Provider value={api}>{children}</SundayAnalyticsContext.Provider>;
 }
 
-export default SundayAnalyticsProvider;
+export default SundayAnalyticsContext;
