@@ -1,25 +1,8 @@
-/**
- * The design-system preset supplies every `ds-*` scale bound to the active
- * `data-theme`. The `primary` (navy ramp) and `accent` (red) scales below
- * exist only for the ambient treatments that sit outside the token system.
- * Reach for `ds-*` everywhere else.
- */
+// Use ds-* colours; primary and accent exist only for the preset's gradient utilities.
 const dsPreset = require("@bradley-t-t/sunday-design-system/tailwind-preset");
 
-/**
- * Tailwind cannot put an opacity modifier on a colour declared as a bare
- * `var(--ds-*)`, which is how the vendored preset declares every `ds-*` scale:
- * `bg-ds-bg/85` compiles to a declaration the browser drops, so a translucent
- * surface paints nothing at all. Redeclaring the same names as functions lets
- * the modifier through as a `color-mix`, and leaves the unmodified case
- * byte-for-byte what the preset gives.
- *
- * The `startsWith` guard is what keeps that safe. For an unmodified utility
- * Tailwind passes its own `var(--tw-*-opacity)` placeholder in place of a
- * number, and arithmetic on that string yields `NaN%`: another declaration the
- * browser throws away, this time falling the colour silently back to
- * `inherit`.
- */
+// The preset's bare var() colours break opacity modifiers like bg-ds-bg/85, so these
+// use color-mix. The var(--tw- guard keeps unmodified colours from becoming NaN%.
 const DS_COLOR_NAMES = [
   "bg",
   "bg-recessed",
@@ -123,10 +106,8 @@ module.exports = {
           900: "var(--accent-900)",
         },
       },
-      // The preset names dropdown through tooltip. These are the layers this
-      // site adds: `base` and `raised` for in-page stacking, `sticky-nav` for
-      // the fixed bar that has to clear in-page stickies, and `spark` for the
-      // click effect, which is drawn over everything including a modal.
+      // The preset sets dropdown through tooltip; spark must stay above every
+      // one of them, modals included.
       zIndex: {
         base: "1",
         raised: "10",
@@ -139,8 +120,7 @@ module.exports = {
         numeral: ["Oswald", "Oswald Fallback", "Arial Narrow", "ui-sans-serif", "sans-serif"],
         mono: ["JetBrains Mono", "JetBrains Mono Fallback", "ui-monospace", "monospace"],
       },
-      // Nothing on the site casts a shadow. The names stay so a call site
-      // that asks for one gets nothing rather than an unknown class.
+      // The site has no shadows; these names stay so existing classes still resolve.
       boxShadow: {
         "hard-sm": "none",
         hard: "none",
@@ -157,9 +137,7 @@ module.exports = {
       height: {
         control: "var(--control-h)",
       },
-      // The design system already names the curve and the three motion steps.
-      // Mapping Tailwind's own `ease-out` onto it is what stops the site running
-      // two nearly identical easings side by side.
+      // Tailwind's ease-out points at the design system's curve so there is only one.
       transitionTimingFunction: {
         out: "var(--ease-out)",
       },

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Writes a same-size `<name>.avif` beside every `<name>.webp`; run by hand when a
-// photo changes and commit the output. A missing AVIF shows a broken image.
-// Encodes from the full-size JPEG, since re-encoding the lossy WebP compounds loss.
+// Run by hand when a photo changes and commit the output: a missing AVIF shows a
+// broken image. Encodes from the JPEG, since re-encoding the WebP loses quality twice.
 
 const fs = require("fs");
 const path = require("path");
@@ -25,7 +24,6 @@ try {
   fail(`${FFMPEG} is not on PATH - set FFMPEG to the binary to use`);
 }
 
-/** The pixel width of an image file, read from the file rather than its name. */
 function widthOf(file) {
   const probe = FFMPEG.replace(/ffmpeg$/, "ffprobe");
   const out = execFileSync(probe, [
@@ -53,8 +51,7 @@ if (derivatives.length === 0) fail(`no .webp derivatives in ${IMAGES}`);
 
 let written = 0;
 for (const derivative of derivatives) {
-  // `1-400w.webp` and `1-800w.webp` are both cut from `1.JPG`, which is the
-  // only file in the set that has not been through a second encoder.
+  // `1-400w.webp` and `1-800w.webp` both come from `1.JPG`.
   const stem = derivative.replace(/-\d+w\.webp$/, "").replace(/\.webp$/, "");
   const source = path.join(IMAGES, `${stem}.JPG`);
   if (!fs.existsSync(source)) fail(`${derivative} has no ${stem}.JPG to encode from`);
@@ -69,8 +66,7 @@ for (const derivative of derivatives) {
     "error",
     "-i",
     source,
-    // -2 keeps the height even and on the source's aspect ratio, which is what
-    // the width and height attributes on the img already promise.
+    // -2 keeps the aspect ratio the img's width and height attributes promise.
     "-vf",
     `scale=${width}:-2:flags=lanczos`,
     "-c:v",

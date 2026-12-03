@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Preloads only chunks every route needs, since one document serves all routes
-// and the landing page would pay for chunks it never uses.
-// `preload as=script`, not `modulepreload`: the build emits classic scripts.
+// Only chunks every route needs: one document serves all routes. `preload as=script`,
+// not `modulepreload`, because the build emits classic scripts.
 
 const fs = require("fs");
 const path = require("path");
@@ -23,13 +22,11 @@ if (!entry) fail("the asset manifest names no JavaScript entrypoint");
 
 const entrySource = fs.readFileSync(path.join(BUILD, entry), "utf8");
 
-// One group per lazy import: the chunks that import needs, all requested together.
 const groups = (entrySource.match(/Promise\.all\(\[[^\]]*\]\)/g) || [])
   .map((group) => (group.match(/\.e\((\d+)\)/g) || []).map((call) => call.match(/\d+/)[0]))
   .filter((ids) => ids.length > 0);
 
 if (groups.length === 0) {
-  // A build with no split routes has nothing waiting on a second round trip.
   console.log("the entry declares no lazy chunk groups, so there is nothing to preload");
   process.exit(0);
 }

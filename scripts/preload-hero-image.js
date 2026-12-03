@@ -1,14 +1,6 @@
 #!/usr/bin/env node
-// Preloads the hero photo, whose URL is otherwise hidden inside the bundle. The
-// hero is found by following the same chain the app reads, so it never goes stale:
-//
-//   the Photo element marked `priority`  ->  its image expression and sizes
-//   HERO_IMAGE = PHOTOS.<key>            ->  the photo() call for that key
-//   photo([small, large], ...)           ->  the two import identifiers
-//   import small from "../assets/..."    ->  the source basenames
-//   asset-manifest.json                  ->  the hashed files in the build
-//
-// Any break in that chain exits non-zero instead of guessing.
+// Finds the hero by reading the source the way the app does (priority Photo, then
+// HERO_IMAGE, photo(), its imports, the manifest) and fails rather than guess.
 
 const fs = require("fs");
 const path = require("path");
@@ -23,9 +15,7 @@ const fail = (why) => {
   process.exit(1);
 };
 
-// The one Photo the project marks `priority`, and the sizes it renders at. Both
-// have to come from the same element: a preload whose sizes disagree with the
-// img's is a second, unused download rather than a head start.
+// Image and sizes come from the same element: a preload with different sizes is a wasted download.
 function priorityPhoto() {
   for (const name of fs.readdirSync(SECTIONS)) {
     const text = fs.readFileSync(path.join(SECTIONS, name), "utf8");
@@ -40,7 +30,6 @@ function priorityPhoto() {
   return null;
 }
 
-/** The arguments of a call, split at the commas that are not inside a bracket. */
 function argumentsOf(content, openIndex) {
   let depth = 0;
   const args = [];
@@ -62,10 +51,7 @@ function argumentsOf(content, openIndex) {
   return null;
 }
 
-// HERO_IMAGE -> PHOTOS.<key> -> photo([avifSmall, avifLarge], ..., largeWidth)
-// -> the two AVIF import identifiers and the width the large one is offered at.
-// The AVIF branch is the one to name: it is the first source the picture
-// offers, so it is the file every browser that can decode it will ask for.
+// Preloads the AVIF pair: it is the picture's first source, so browsers that can decode it fetch it.
 function sourcesFor(exportName, content) {
   const alias = content.match(new RegExp(`export const ${exportName}\\s*=\\s*PHOTOS\\.(\\w+)`));
   if (!alias) fail(`${exportName} is not an alias of a PHOTOS entry`);
@@ -85,8 +71,6 @@ function sourcesFor(exportName, content) {
   return { small: fileFor(pair[1]), large: fileFor(pair[2]), largeWidth };
 }
 
-// The hashed name the build gave a source file. The manifest keys are the paths
-// the bundler emitted, so the basename is matched up to the hash it inserted.
 function built(manifest, sourceName) {
   const stem = sourceName.replace(/\.[^.]+$/, "");
   const extension = path.extname(sourceName);
@@ -103,7 +87,6 @@ if (!fs.existsSync(indexPath)) fail("no build/index.html to read - run the build
 
 const chosen = priorityPhoto();
 if (!chosen) {
-  // A first screen with no photograph on it is a valid state, not a failure.
   console.log("no Photo is marked priority, so there is no hero to preload");
   process.exit(0);
 }
@@ -126,8 +109,7 @@ if (html.includes(smallUrl) && html.includes('rel="preload" as="image"')) {
   console.log("the hero preload is already in the document");
   process.exit(0);
 }
-// Directly after the viewport meta, so the preload scanner reaches it in the
-// opening bytes rather than behind every stylesheet and font in the head.
+// Right after the viewport meta so the browser sees it before the stylesheets and fonts.
 const VIEWPORT = /(<meta name="viewport"[^>]*>)/;
 if (VIEWPORT.test(html)) {
   html = html.replace(VIEWPORT, `$1${link}`);

@@ -4,8 +4,8 @@ import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";
 import Root from "../src/components/app-shell/Root";
 
-// Above this size React streams a boundary's content into a hidden div to swap
-// in later, which in a static file only delays first paint. Every page exceeds the 12800-byte default.
+// Every page is over React's 12800-byte default, above which content goes into a
+// hidden div to swap in later; in a static file that only delays first paint.
 const NEVER_STREAM_SEPARATELY = Number.MAX_SAFE_INTEGER;
 
 const read = (stream) =>
@@ -18,10 +18,7 @@ const read = (stream) =>
     stream.on("error", reject);
   });
 
-/**
- * @param {string} route - The path to render, as the browser would request it.
- * @returns {Promise<string>} The markup for that route's `#root`.
- */
+// Returns the markup for the route's #root; throws the first render error.
 export async function renderRoute(route) {
   const errors = [];
   const { prelude } = await prerenderToNodeStream(

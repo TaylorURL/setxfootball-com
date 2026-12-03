@@ -1,9 +1,5 @@
-/**
- * Writes each public route's first screen into its HTML file at build time, so
- * the page paints before main.js runs. Session-bound routes get the empty shell.
- * esbuild bundles a Node copy because the source imports CSS, images and
- * webpack chunks; images resolve to webpack's hashed URLs so both renders match.
- */
+// esbuild bundles a Node copy because the source imports CSS and images; images
+// resolve to webpack's hashed URLs so the prerender matches the browser render.
 const fs = require("fs");
 const path = require("path");
 const esbuild = require("esbuild");
@@ -14,8 +10,7 @@ const indexPath = path.join(buildDir, "index.html");
 const manifestPath = path.join(buildDir, "asset-manifest.json");
 const ROOT_DIV = '<div id="root"></div>';
 
-// The public pages. Each one's first screen is decided by the source alone: no
-// request, no session, no router state carried in from another page.
+// Only pages that need no session or router state to render.
 const RENDERED = [
   "/",
   "/about",
@@ -31,13 +26,11 @@ const RENDERED = [
 // Behind a sign-in or reachable only with router state from the previous page.
 const SHELL = ["/auth", "/dashboard", "/staff", "/payment"];
 
-// Any path the table does not have a route for lands on the catch-all, which
-// renders the same page whatever the path was.
+// Any unknown path renders the catch-all, so one render covers 404.html.
 const NOT_FOUND_ROUTE = "/404";
 
 const ASSET = /\.(webp|png|jpe?g|JPG|JPEG|PNG|gif|svg|avif|ico)$/;
 
-/** Resolves an image import to the hashed URL the webpack build emitted for it. */
 const assetUrls = (manifest) => ({
   name: "asset-urls",
   setup(build) {
@@ -66,14 +59,11 @@ async function bundle(manifest, outfile) {
     target: "node22",
     jsx: "automatic",
     logLevel: "silent",
-    // React resolves from node_modules so the bundle and react-dom/static share
-    // one copy of it. Two would not see each other's hooks.
+    // React stays external so there is one copy; two copies break hooks.
     external: ["react", "react/jsx-runtime", "react-dom", "react-dom/*"],
     loader: {
       ".js": "jsx",
       ".jsx": "jsx",
-      // The stylesheet is already built and linked in the document; the render
-      // only needs the markup.
       ".css": "empty",
       ".woff": "empty",
       ".woff2": "empty",
@@ -83,12 +73,9 @@ async function bundle(manifest, outfile) {
   });
 }
 
-// A title, a meta or a link at the very front of the markup is a tag React
-// hoisted. Only the opening run counts: the same elements further in belong to
-// the page and stay where the page put them.
+// Only tags at the very start are ones React hoisted; the same tags later belong to the page.
 const HOISTED = /^\s*(?:<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*>|<link\b[^>]*>)/;
 
-/** Splits the head tags React hoisted off the front of a route's markup. */
 function liftHead(markup) {
   const tags = [];
   let rest = markup;
@@ -101,12 +88,10 @@ function liftHead(markup) {
   return { head: tags.join(""), body: rest };
 }
 
-// A rendered route carries its own title and canonical, so the stand-in head
-// from public/index.html comes out; two of each is worse than either alone.
+// The fallback head tags from public/index.html come out, or the page has two titles and canonicals.
 const FALLBACK_TITLE = /<title\b[^>]*\bdata-seo-fallback\b[^>]*>[\s\S]*?<\/title>/;
 const FALLBACK_TAG = /<(?:meta|link)\b[^>]*\bdata-seo-fallback\b[^>]*>/g;
 
-/** Puts a route's own head tags where the stand-in set is, and drops the rest of it. */
 function withHead(shell, head) {
   const first = shell.search(FALLBACK_TITLE);
   if (first === -1) {
@@ -119,7 +104,6 @@ function withHead(shell, head) {
   return shell.replace(FALLBACK_TITLE, head).replace(FALLBACK_TAG, "");
 }
 
-/** The number of words a reader would find in the body, which is what RND-01 counts. */
 function bodyWords(html) {
   const body = html.slice(html.indexOf("<body"));
   const text = body
@@ -145,9 +129,8 @@ function withoutUnusedHeroPreload(html) {
   return html.replace(HERO_PRELOAD, "");
 }
 
-// React hoists a high-priority preload for every image, which puts small
-// decorative icons ahead of the CSS and bundle. Only those hoisted hints go;
-// the hero preload from scripts/preload-hero-image.js stays.
+// React preloads every image, putting small icons ahead of the CSS and bundle.
+// Only those go; the hero preload stays.
 const ICON_PRELOAD = /<link rel="preload" as="image" href="[^"]+\.svg"\s*\/?>/g;
 
 function withoutIconPreloads(html) {
@@ -182,23 +165,19 @@ async function main() {
     const { renderRoute } = require(outfile);
     for (const route of [...RENDERED, NOT_FOUND_ROUTE]) {
       const markup = await renderRoute(route);
-      // An emitted Suspense fallback hides the page in a div until parse ends,
-      // which the footer check below cannot detect.
+      // A Suspense fallback hides the page in a hidden div; the footer check can't catch it.
       if (markup.includes('<template id="B:') || markup.includes("<!--$?-->")) {
         console.error(
           `${route} rendered with an unresolved Suspense boundary - the page is in a hidden div, not the shell`,
         );
         process.exit(1);
       }
-      // The page frame means the route chunk had not resolved; shipping it
-      // would bake a skeleton into the file.
+      // No footer means the page chunk didn't load and the file would hold a skeleton.
       if (!markup.includes("<footer")) {
         console.error(`${route} rendered without its page - the route chunk did not resolve`);
         process.exit(1);
       }
       const { head, body } = liftHead(markup);
-      // A rendered route with no head tags would ship with no title and no
-      // description, which is worse than not prerendering it at all.
       if (!head) {
         console.error(`${route} rendered no head tags - the page sets no Seo`);
         process.exit(1);

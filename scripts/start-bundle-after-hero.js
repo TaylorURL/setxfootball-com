@@ -28,16 +28,13 @@ if (html.includes("data-bundle-start")) {
   process.exit(0);
 }
 
-// The entry is matched by the URL the manifest gives rather than by position,
-// so a second script in the document is left where it is.
 const ENTRY_TAG = new RegExp(
   `<script[^>]*\\bsrc="${entryUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*>\\s*</script>`,
 );
 if (!ENTRY_TAG.test(html)) fail(`build/index.html does not load ${entryUrl}`);
 html = html.replace(ENTRY_TAG, "");
 
-// Whatever preload-shared-chunks left behind, taken in document order so the
-// bootstrap re-issues them the way the head had them.
+// The links preload-shared-chunks added, moved into the bootstrap in the same order.
 const CHUNK_LINK = /<link rel="preload" as="script" href="([^"]+)">/g;
 const chunks = [...html.matchAll(CHUNK_LINK)].map((match) => match[1]);
 html = html.replace(CHUNK_LINK, "");
@@ -45,13 +42,11 @@ html = html.replace(CHUNK_LINK, "");
 const bootstrap =
   `<script data-bundle-start>(function(){` +
   `var chunks=${JSON.stringify(chunks)},started=false,tried=0;` +
-  // A document held open across a deploy names an entry that is gone, and
-  // ErrorBoundary lives inside that bundle, so recovery has to happen here.
+  // After a deploy the old entry is gone, and ErrorBoundary is inside it, so recover here.
   `function recover(){` +
   `try{if(sessionStorage.getItem("chunk-reload-attempted")==="1")return;` +
   `sessionStorage.setItem("chunk-reload-attempted","1")}catch(e){return}` +
-  // Reload once for the current document. If storage can't hold the guard, skip
-  // the reload, since a guard that can't be written can't stop a loop.
+  // Reload once. With no storage for the guard, don't reload: nothing could stop a loop.
   `location.reload()}` +
   `function load(){` +
   `var script=document.createElement("script");` +
@@ -66,13 +61,12 @@ const bootstrap =
   `link.rel="preload";link.as="script";link.href=chunks[i];` +
   `document.head.appendChild(link)}` +
   `load()}` +
-  // Fallback timer so a stuck hero (or a background tab, which gets no animation
-  // frames) never leaves the page uninteractive. start() is idempotent.
+  // Fallback so a stuck hero or a background tab (no animation frames) still starts.
   `setTimeout(start,3000);` +
   `var hero=document.querySelector('#root img[loading="eager"]');` +
   `if(!hero){start();return}` +
-  // Two frames so the request lands after the frame the photo is drawn in. Always
-  // wait, even if already decoded, so request order is the same on every connection.
+  // Two frames, so the request goes out after the photo is drawn. Wait even when
+  // it's already loaded, so the order is the same on every connection.
   `function settled(){requestAnimationFrame(function(){requestAnimationFrame(start)})}` +
   `if(hero.complete){settled();return}` +
   `hero.addEventListener("load",settled);` +

@@ -7,10 +7,8 @@ const path = require("path");
 
 const CSS_DIR = path.join(__dirname, "..", "build", "static", "css");
 
-// The rule is matched up to its semicolon and then tested, rather than matched
-// in one expression. The minifier writes it as `@import url(...)` unquoted where
-// the source has `@import "..."`, and a pattern that pins the quoting silently
-// stops matching the day that changes.
+// Match any @import, then test the host: the minifier may change the quoting,
+// and a pattern tied to it would quietly stop matching.
 const ANY_IMPORT = /@import[^;]*;/g;
 const REMOTE_HOST = /fonts\.googleapis\.com/;
 
@@ -31,6 +29,5 @@ for (const name of fs.readdirSync(CSS_DIR)) {
   console.log(`dropped the remote font import from ${name}`);
 }
 
-// A build whose stylesheet never carried the rule is the expected state once the
-// design system stops shipping it, so finding nothing is not a failure.
+// Not a failure: the design system may stop shipping the import.
 if (removed === 0) console.log("no remote font import in the built stylesheets");
