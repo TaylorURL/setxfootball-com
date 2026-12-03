@@ -8,8 +8,8 @@
          chrome matches the surface the reader is on. -->
     <meta name="theme-color" />
 
-    <!-- Fallback head for crawlers that run no JavaScript. src/index.js drops every data-seo-fallback
-         tag on boot; otherwise inner routes serve two canonicals pointing different ways. -->
+    <!-- Fallback head for crawlers without JavaScript. src/index.js drops data-seo-fallback tags on
+         boot, or inner routes get two canonicals. -->
     <title data-seo-fallback>SETX Football Camp: Youth Football in Southeast Texas</title>
     <meta
       name="description"
@@ -382,8 +382,8 @@
           }
           return true;
         }
-        // A failed fetch from the page logs to the console; the same request from a worker does not,
-        // so reports go through a worker while the page is alive.
+        // A failed fetch from the page logs to the console; the same request from a worker does
+        // not, so reports go through a worker while the page is alive.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -486,8 +486,8 @@
               if (event.target && event.target !== window && event.target.tagName) {
                 var tag = event.target.tagName.toLowerCase();
                 var asked = event.target.src || event.target.href || "";
-                // A failed image, stylesheet or hero preload is held, not forwarded: the recovery code retries
-                // it and reports once only if it is still missing after every retry.
+                // A failed image, stylesheet or hero preload is held, not forwarded: the recovery
+                // code retries it and reports once only if it is still missing after every retry.
                 var answered =
                   (tag === "img" && window.__imageRecovery) ||
                   (tag === "link" && event.target.rel === "stylesheet" && window.__styleRecovery) ||
@@ -580,8 +580,8 @@
             "{opacity:1!important;filter:none!important;transform:none!important}";
           (document.head || document.documentElement).appendChild(rule);
         }
-        // A <picture> won't fall back to the next format on its own, so a failed source is retried once
-        // on a fresh URL (a lost preload is never retried), then emptied so the browser picks again.
+        // A <picture> won't fall back to the next format by itself, so a failed source is retried
+        // once on a fresh URL, then emptied so the browser picks again.
 
         /** The candidate URLs of a srcset, without their width descriptors. */
         function candidates(list) {
@@ -637,8 +637,8 @@
         // A lone <img> (the icon set) has no fallback format, so it retries on a fresh URL after a
         // wait: three tries over about four seconds, each wait about triple the last.
         var WAITS = [400, 1200, 3000];
-        // Marks whose three retries are used up and still haven't drawn; they get fresh retries when
-        // the connection comes back (see below), since a lost mark otherwise stays blank all visit.
+        // Marks whose three retries are used up and still haven't drawn; they get fresh retries
+        // when the connection comes back (see below).
         var missing = [];
         // Every retry gets its own number, so it can't be answered from the cache entry
         // an earlier one failed against.
@@ -647,8 +647,8 @@
         // being asked for rather than follow the reader around the site.
         var REVIVALS = 5;
         var revivals = 0;
-        // `online` only fires when the link drops completely, and a reader may never leave the tab,
-        // so a used-up mark also keeps retrying on its own backoff, growing from seconds to minutes.
+        // `online` fires only when the link drops completely, so a used-up mark also keeps retrying
+        // on its own backoff, from seconds up to minutes.
         var KEEP = [8000, 20000, 45000, 90000, 180000];
         // All three retry paths share one cap per mark, so a file that truly can't be fetched
         // stops being requested.
@@ -682,8 +682,8 @@
           image.setAttribute("data-ask-total", String(made + 1));
           asks += 1;
           var mark = "retry=" + asks;
-          // An img with a srcset fetches from the candidate list, not `src`, so the candidates get the
-          // fresh query too. They are rebuilt from the original list so queries don't pile up.
+          // An img with a srcset fetches from the candidate list, not `src`, so the candidates get
+          // the fresh query too. They are rebuilt from the original list so queries don't pile up.
           var list = image.getAttribute("data-srcset-origin");
           if (list === null) {
             list = image.getAttribute("srcset") || "";
@@ -717,8 +717,8 @@
             if (image.getAttribute("data-src-origin") !== origin) return;
             if (image.complete && image.naturalWidth > 0) return;
             askNow(image, origin);
-            // The next step isn't scheduled here: a failed retry fires `error` again, which arms the next
-            // wait, and a retry that draws fires nothing, so the chain stops.
+            // The next step isn't scheduled here: a failed retry fires `error` again, which arms
+            // the next wait, and a retry that draws fires nothing, so the chain stops.
           }, wait);
         }
         function waitingOn(image) {
@@ -799,8 +799,8 @@
           // so it waits and retries like a mark.
           askForItAgain(image);
         }
-        // The stylesheet uses the same retry ladder as a mark (WAITS, then KEEP, with jitter, same cap),
-        // with `online` and tab return as the fast path. Each retry gets its own number.
+        // The stylesheet uses the same retry ladder as a mark (WAITS, then KEEP, with jitter, same
+        // cap), with `online` and tab return as the fast path. Each retry gets its own number.
         var styleOrigin = "";
         var styleAsks = 0;
         var styleStep = 0;
@@ -830,8 +830,8 @@
           var again = document.createElement("link");
           again.rel = "stylesheet";
           again.href = styleOrigin + (styleOrigin.indexOf("?") > -1 ? "&" : "?") + "retry=" + asks;
-          // A link that loads fires nothing the capture listener can see, so arrival is read from the
-          // element itself. A failed link fires `error`, which arms the next wait below.
+          // A link that loads fires nothing the capture listener can see, so arrival is read from
+          // the element itself. A failed link fires `error`, which arms the next wait below.
           again.onload = styleHasArrived;
           (document.head || document.documentElement).appendChild(again);
         }
@@ -860,8 +860,8 @@
           if (!styleOrigin) {
             styleOrigin = String(href || "").split("?")[0];
             if (!styleOrigin) return;
-            // After 1.5 s, show the page unstyled instead of making the reader wait. The first retry
-            // usually lands in half a second, so lifting at once would flash an unstyled page.
+            // After 1.5 s, show the page unstyled instead of making the reader wait; lifting at
+            // once would flash an unstyled page.
             window.setTimeout(function () {
               if (!styleHere) readable();
             }, 1500);
