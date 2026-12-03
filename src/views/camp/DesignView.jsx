@@ -1,6 +1,3 @@
-// The look-book: the palette, the three faces, the icon set, the gear, and
-// the rules behind them. Palette and type on ice, gear on navy, principles
-// on ice.
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
@@ -41,7 +38,6 @@ const BRAND_COLORS = [
   },
 ];
 
-/** Turns a computed `rgb(...)` into the hex a reader expects to copy. */
 const toHex = (value) => {
   const channels = value.match(/\d+/g);
   if (!channels || channels.length < 3) return value;

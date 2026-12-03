@@ -1,13 +1,5 @@
-/**
- * A parent's own sign-ups: what they registered, what they owe, and whether the
- * camp has marked it paid.
- *
- * Registrations are found by the signed-in address rather than by user id, so a
- * parent who registered without an account still sees their sign-up once they
- * create one with the same email. Editing is open for `EDIT_WINDOW_DAYS` after
- * a sign-up is created; `RegistrationService.canEdit` decides that, so this page
- * shows or hides the controls and does not measure the window itself.
- */
+// Found by email, not user id, so a sign-up made before the account still shows.
+// RegistrationService.canEdit decides the edit window; this page doesn't measure it.
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -59,9 +51,7 @@ const RELATION_OPTIONS = EMERGENCY_RELATIONS.map((relation) => ({
   label: relation,
 }));
 
-// A card whose values have not arrived. The shape is the same either way, which
-// is the point: the reader is looking at the card that is about to fill in
-// rather than at a stand-in for one.
+// Stands in for a registration while loading, so the real card renders with empty values.
 const AWAITED = {};
 
 const InfoGroup = ({ icon: Icon, title, children }) => (
@@ -74,10 +64,7 @@ const InfoGroup = ({ icon: Icon, title, children }) => (
   </div>
 );
 
-/**
- * One row of the card. The label is known before the request answers, so only
- * the value waits, inside the same line box, so nothing moves when it lands.
- */
+// Only the value waits, in the same line, so nothing moves when it arrives.
 const ReadRow = ({ label, value, loading, width = "w-24" }) => (
   <p className="text-sm text-ds-text-muted">
     <span className="text-ds-text-faint">{label}: </span>
@@ -186,15 +173,7 @@ const CardHeader = ({
   </div>
 );
 
-/**
- * The registration card in every state it has: waiting, read, and being edited.
- * One component rather than three, so the waiting card is the read card with its
- * values not in yet.
- *
- * @param {object} props
- * @param {object} props.reg - The registration, or `AWAITED` while it loads.
- * @param {boolean} [props.loading=false] - Render the card with its values pending.
- */
+// One card for loading, reading and editing; pass reg={AWAITED} with loading while it loads.
 const RegistrationCard = ({
   reg,
   loading = false,
@@ -226,8 +205,7 @@ const RegistrationCard = ({
         onDelete={onDelete}
       />
 
-      {/* One alert shape across all three states, icon included, so the block
-          below it does not move once the window is known. */}
+      {/* Same alert in every state so the content below doesn't move. */}
       <div className="px-6 pt-5">
         <Alert
           tone={loading || canEdit ? "warning" : "neutral"}
@@ -472,8 +450,7 @@ const DashboardView = () => {
 
   useEffect(() => {
     loadRegistrations();
-    // loadRegistrations is redeclared every render, so listing it as a dep would
-    // refetch on every render. This load is meant to happen once, at mount.
+    // Load once at mount: loadRegistrations is new each render, so listing it refetches forever.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

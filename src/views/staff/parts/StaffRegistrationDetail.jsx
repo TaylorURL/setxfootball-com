@@ -1,4 +1,3 @@
-// Shared by both the desktop table and the mobile card list.
 import { Shirt } from "lucide-react";
 import { Card, Button, Badge, Separator, Text, Eyebrow } from "@bradley-t-t/sunday-design-system";
 import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtility";

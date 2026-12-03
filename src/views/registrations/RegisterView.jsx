@@ -1,6 +1,3 @@
-// Presentation only: RegistrationForm owns submission and shirt-order logic.
-// The form takes the wide column; the running total and the notes on what
-// happens next sit beside it and stay put while the form scrolls.
 import MarketingPage from "../../components/layout/MarketingPage";
 import Reveal from "../../components/marketing/Reveal";
 import SectionIntro from "../../components/marketing/SectionIntro";

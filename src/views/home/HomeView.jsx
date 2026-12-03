@@ -1,5 +1,3 @@
-// Surface rhythm: ice hero, white trust strip, white perks, the playbook on
-// navy, the red ticket on ice, ink footer.
 import MarketingPage from "../../components/layout/MarketingPage";
 import HeroSection from "../../components/marketing/sections/HeroSection";
 import PerksSection from "../../components/marketing/sections/PerksSection";

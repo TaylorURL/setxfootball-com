@@ -17,13 +17,10 @@ import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtil
 import Skeleton from "../../../components/ui/Skeleton";
 import { GROUP_STATUS, PaymentToggle, ExpandedDetail } from "./StaffRegistrationDetail";
 
-// The head stays put while the body scrolls, so a roster past one screen keeps
-// its columns labelled. It needs an opaque surface, because a translucent one lets the
-// rows read through it.
+// Sticky header needs an opaque background, or rows show through as they scroll under it.
 const HEADER_CELL_CLASS = "sticky top-0 z-base bg-ds-surface-2";
 
-// The waiting roster is the roster with its values not in yet: the same cells,
-// the same two-line stacks, the same line boxes. Six rows is a screen's worth.
+// Six placeholder rows fill about one screen.
 const WAITING_ROWS = [0, 1, 2, 3, 4, 5];
 
 const Bar = ({ width }) => (

@@ -1,14 +1,5 @@
-/**
- * The sign-up form: camper, shirt orders, parent, emergency contact, payment.
- *
- * No account is required. The form writes the registration and forwards to the
- * payment page with the new row in router state.
- *
- * Shirt rows are the one part the browser cannot validate on its own: a size is
- * chosen through the design system's Select rather than a required `select`
- * element, so an unsized shirt is caught on submit, reported next to the field
- * it belongs to, and given focus.
- */
+// No account needed; the new row goes to the payment page in router state. Shirt size
+// uses a custom Select the browser can't validate, so it is checked on submit.
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -131,8 +122,7 @@ const RegistrationForm = () => {
           .filter(Boolean)
           .join(", ")} before signing up.`,
       });
-      // Scrolling to the field is not the same as landing on it: without the
-      // focus move a keyboard is still parked on the submit button.
+      // Focus too, not just scroll, or the keyboard stays on the submit button.
       const firstUnsized = shirtRefs.current[unsized[0]];
       if (firstUnsized) {
         firstUnsized.scrollIntoView({ behavior: "smooth", block: "center" });

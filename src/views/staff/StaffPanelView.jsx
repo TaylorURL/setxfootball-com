@@ -1,11 +1,5 @@
-/**
- * The roster, for staff and admins only.
- *
- * All the state and data wiring lives in `useStaffRegistrations`; this file
- * renders it. The same rows are shown two ways, as a table from `lg` up and as
- * cards below it, and the two are kept in step by hand rather than generated
- * from one description, so a column added to one belongs in the other.
- */
+// The table (lg and up) and the cards (below lg) are kept in step by hand: a field
+// added to one belongs in the other.
 import { useState } from "react";
 import {
   ShieldCheck,

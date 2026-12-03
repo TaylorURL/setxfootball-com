@@ -1,4 +1,3 @@
-// The photographs sit on paper; the callout closes the page on navy.
 import MarketingPage from "../../components/layout/MarketingPage";
 import GallerySection from "../../components/marketing/sections/GallerySection";
 import JoinCallout from "../../components/marketing/sections/JoinCallout";

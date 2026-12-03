@@ -1,4 +1,3 @@
-// Logos on paper, the sponsor callout on navy, then the join callout on paper.
 import MarketingPage from "../../components/layout/MarketingPage";
 import SponsorsSection from "../../components/marketing/sections/SponsorsSection";
 import JoinCallout from "../../components/marketing/sections/JoinCallout";

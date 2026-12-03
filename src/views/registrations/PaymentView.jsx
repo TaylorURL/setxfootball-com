@@ -1,12 +1,5 @@
-/**
- * Where a parent lands after the registration form: what they owe, the CashApp
- * handle to send it to, and a field to record the username they paid from.
- *
- * The registration arrives through router state. Reaching this page directly,
- * with no state to read, is an ordinary case rather than an error, so it sends
- * the visitor to the home page rather than reporting a failure. Nothing here
- * marks a payment as received; only a staff member can do that.
- */
+// The registration comes in router state; opened directly, the page sends the visitor home.
+// Nothing here marks a payment received: only staff can.
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, Copy, Check, DollarSign } from "lucide-react";
@@ -48,9 +41,7 @@ const PaymentView = () => {
   const [copied, setCopied] = useState(false);
   const copyResetRef = useRef(null);
 
-  // The copy confirmation is on a timer, and a visitor who leaves within its two
-  // seconds takes the component with them. Holding the handle is what lets the
-  // pending reset be cancelled rather than firing into an unmounted tree.
+  // Kept so the 2-second reset can be cancelled if the page closes first.
   useEffect(() => () => clearTimeout(copyResetRef.current), []);
 
   useEffect(() => {

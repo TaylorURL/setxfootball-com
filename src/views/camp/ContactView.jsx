@@ -1,5 +1,3 @@
-// A page a parent reads a phone number off: the three routes to the camp as
-// cards with their marks, the short answers under them, and the sign-up nudge.
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
 import SEO from "../../components/seo/SEO";
@@ -93,8 +91,7 @@ const ContactView = () => (
             <div className="card card-lift flex w-full flex-col bg-ds-bg p-7 sm:p-8">
               <CampIcon name={icon} size={56} />
               <span className="label-caps mt-5 text-ds-text-muted">{label}</span>
-              {/* `break-all`, because an email address has no space to wrap
-                  at and would otherwise push the card wider than its column. */}
+              {/* `break-all`: an email has no space to wrap at and would widen the card. */}
               <a
                 href={href}
                 target={external ? "_blank" : undefined}

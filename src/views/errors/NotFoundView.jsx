@@ -1,5 +1,3 @@
-// The site's own chrome, so a mistyped URL still lands somewhere that looks
-// like the camp and offers a way back.
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
 import SEO from "../../components/seo/SEO";
