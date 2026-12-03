@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, User, LogOut, LayoutDashboard, ChevronDown, Phone, Mail } from "lucide-react";
-import { useAuth } from "../../context/auth/AuthContext";
+import { useAuth } from "../../hooks/auth/useAuth";
 import BrandMark from "./BrandMark";
 import {
   PUBLIC_NAV_LINKS,
@@ -10,7 +10,7 @@ import {
 } from "../../constants/navigation/NavigationConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../ui/CampIcon";
-import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
+import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camps/CampConstants";
 
 // Keep this a string, not a function: React Router then adds the `active` class the red bar needs.
 const BAR_LINK_CLASS =

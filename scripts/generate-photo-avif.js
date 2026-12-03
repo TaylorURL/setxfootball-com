@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
-const IMAGES = path.join(__dirname, "..", "src", "constants", "camp");
+const IMAGES = path.join(__dirname, "..", "src", "constants", "camps");
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const CRF = "30";
 const PRESET = "3";

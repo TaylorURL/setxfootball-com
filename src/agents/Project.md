@@ -14,7 +14,7 @@ Create React App runs a `postbuild` chain in `scripts/`:
 
 - `prerender.js` writes each public route's first screen into its own HTML through `prerender-entry.jsx`, which imports `src/App.jsx` and `src/components/app-shell/Root.jsx`. A wrong path there fails the build. `/auth`, `/dashboard`, `/staff` and `/payment` get the empty shell because they need a session; unmatched paths go to `404.html`. Without it, crawlers and first paint see an empty page.
 - `drop-remote-font-import.js` removes the design system's Google Fonts `@import`; Geist comes from two local subset files, the first preloaded. Without it, the page waits on a remote font.
-- `preload-hero-image.js` adds a hero photo preload with the same srcset and sizes as the img; it reads `src/constants/camp/CampContentConstants.js`. If the sizes disagree, the preload is a second, wasted download.
+- `preload-hero-image.js` adds a hero photo preload with the same srcset and sizes as the img; it reads `src/constants/camps/CampContentConstants.js`. If the sizes disagree, the preload is a second, wasted download.
 - `preload-shared-chunks.js` preloads the chunk every route needs so it starts alongside `main.js`. Without it, that chunk loads late.
 - `start-bundle-after-hero.js` holds the bundle until the hero photo paints. Without it, the bundle competes with the hero.
 

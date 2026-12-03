@@ -1,4 +1,4 @@
-import { CAMP_SEASON } from "../camp/CampConstants";
+import { CAMP_SEASON } from "../camps/CampConstants";
 
 export const SITE_URL = "https://www.setxfootball.org";
 export const SITE_NAME = "SETX Football Camp";

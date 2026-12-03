@@ -1,6 +1,6 @@
 // Waits for the session to load first, or a signed-in refresh bounces to /auth.
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../../context/auth/AuthContext";
+import { useAuth } from "../../hooks/auth/useAuth";
 import Skeleton, { LoadingRegion } from "../ui/Skeleton";
 
 const ProtectedRoute = ({ children, requireStaff = false }) => {

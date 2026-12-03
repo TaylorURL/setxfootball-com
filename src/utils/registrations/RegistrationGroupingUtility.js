@@ -1,4 +1,4 @@
-import { PAYMENT_STATUSES } from "../../constants/camp/CampConstants";
+import { PAYMENT_STATUSES } from "../../constants/camps/CampConstants";
 
 const normalize = (value) => (value || "").toLowerCase().trim().replace(/\s+/g, " ");
 

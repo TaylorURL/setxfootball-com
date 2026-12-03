@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import RegistrationService from "../../services/registrations/RegistrationService";
 import { getCurrentYear } from "../../utils/formatting/FormatUtility";
 import { groupOrders } from "../../utils/registrations/RegistrationGroupingUtility";
-import { PAYMENT_STATUSES } from "../../constants/camp/CampConstants";
+import { PAYMENT_STATUSES } from "../../constants/camps/CampConstants";
 
 const matchesSearch = (registration, term) => {
   const needle = term.toLowerCase();

@@ -1,6 +1,6 @@
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { PLAYBOOK } from "../../../constants/camp/CampContentConstants";
+import { PLAYBOOK } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText, CountUp } from "../../reactbits";
 import CampIcon from "../../ui/CampIcon";

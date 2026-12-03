@@ -2,7 +2,9 @@
 import { ChevronRight, ChevronDown, Shirt, Phone, Mail } from "lucide-react";
 import { Card, Badge, Separator, Text, Eyebrow } from "@bradley-t-t/sunday-design-system";
 import { formatDate, formatCurrency } from "../../../utils/formatting/FormatUtility";
-import { GROUP_STATUS, PaymentToggle, OrderLine } from "./StaffRegistrationDetail";
+import { GROUP_STATUS } from "../../../constants/registrations/RegistrationConstants";
+import { PaymentToggle } from "./PaymentToggle";
+import { OrderLine } from "./OrderLine";
 
 const StaffRegistrationCards = ({
   groups,

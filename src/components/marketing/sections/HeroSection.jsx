@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
-import { HERO_IMAGE } from "../../../constants/camp/CampContentConstants";
+import { HERO_IMAGE } from "../../../constants/camps/CampContentConstants";
 import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import CampIcon from "../../ui/CampIcon";
 import Photo from "../../ui/Photo";
 import { BlurText } from "../../reactbits";
-import { CAMP_SEASON, SHIRT_PRICE } from "../../../constants/camp/CampConstants";
+import { CAMP_SEASON, SHIRT_PRICE } from "../../../constants/camps/CampConstants";
 
 export const CAMP_FACTS_ID = "camp-facts";
 

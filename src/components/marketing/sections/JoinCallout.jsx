@@ -1,7 +1,7 @@
 // The price comes from CampConstants so it matches what the form charges.
 import { Link } from "react-router-dom";
 import Reveal from "../Reveal";
-import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camp/CampConstants";
+import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camps/CampConstants";
 import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { actionClass } from "../../../utils/ui/ActionClassUtility";

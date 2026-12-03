@@ -1,14 +1,10 @@
 // signUp, signIn and signOut throw on failure instead of returning { data, error }.
 // Role flags read false until the profile loads, so gate on `loading`, not `user`.
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import AuthService from "../../services/auth/AuthService";
 import { hasStoredSession } from "../../services/supabase/SupabaseService";
 
 const AuthContext = createContext({});
-
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);

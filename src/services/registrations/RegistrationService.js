@@ -4,7 +4,7 @@ import {
   SHIRT_PRICE,
   EDIT_WINDOW_DAYS,
   PAYMENT_STATUSES,
-} from "../../constants/camp/CampConstants";
+} from "../../constants/camps/CampConstants";
 import { getDaysSince, getCurrentYear } from "../../utils/formatting/FormatUtility";
 
 const REGISTRATIONS_TABLE = "camp_registrations";

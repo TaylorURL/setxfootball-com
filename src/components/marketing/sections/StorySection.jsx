@@ -1,6 +1,6 @@
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { STORY_IMAGE, STORY_PILLARS } from "../../../constants/camp/CampContentConstants";
+import { STORY_IMAGE, STORY_PILLARS } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import Photo from "../../ui/Photo";
 import CampIcon from "../../ui/CampIcon";

@@ -14,7 +14,7 @@ import {
   CAMP_LOCALITY,
   CAMP_SEASON,
   SHIRT_PRICE,
-} from "../../constants/camp/CampConstants";
+} from "../../constants/camps/CampConstants";
 
 const ROUTES = [
   {

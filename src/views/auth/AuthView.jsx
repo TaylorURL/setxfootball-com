@@ -3,13 +3,13 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Mail, Lock, User, ArrowLeft, ShieldCheck, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Field, Input, IconButton, Alert } from "@bradley-t-t/sunday-design-system";
-import { useAuth } from "../../context/auth/AuthContext";
+import { useAuth } from "../../hooks/auth/useAuth";
 import BrandMark from "../../components/layout/BrandMark";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../../components/ui/CampIcon";
-import { CAMP_YEAR } from "../../constants/camp/CampConstants";
+import { CAMP_YEAR } from "../../constants/camps/CampConstants";
 
 const FORM_FIELDS = [
   {
