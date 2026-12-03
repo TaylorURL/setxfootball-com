@@ -1,8 +1,4 @@
-/**
- * Hosted ingest endpoint. The subdomain is a fixed Supabase project ref, so
- * anyone running their own ingest function overrides it via the provider's
- * `apiUrl` prop rather than editing this literal.
- */
+// To use another ingest, pass the provider's apiUrl prop instead of editing this.
 export const DEFAULT_API_URL =
   "https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-ingest";
 

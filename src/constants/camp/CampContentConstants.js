@@ -1,8 +1,5 @@
-/**
- * Every fact and line of copy the marketing pages render. An `icon` is a name drawn by CampIcon.
- *
- * The shirt price written here must match `SHIRT_PRICE` in CampConstants, which is what the form charges.
- */
+// Any shirt price written here must match SHIRT_PRICE in CampConstants, which the form charges.
+// An `icon` is a CampIcon name.
 import img1 from "../../assets/images/1.JPG";
 import img2 from "../../assets/images/2.JPG";
 import img3 from "../../assets/images/3.JPG";
@@ -61,8 +58,6 @@ const smallWidth = (file) => {
   return named[1];
 };
 
-// A missing format must be left out of the markup: a picked source that 404s
-// shows a broken image instead of falling back.
 const srcSet = (pair, largeWidth) =>
   pair ? `${pair[0]} ${smallWidth(pair[0])}w, ${pair[1]} ${largeWidth}w` : null;
 
@@ -248,13 +243,8 @@ export const GALLERY = [
   { image: PHOTOS.waterBreak, span: "col-span-2 row-span-1", caption: "Water break" },
 ];
 
-// Sponsor logos, named so the alt text can say whose mark it is rather than
-// numbering them.
-//
-// These are served from public/sponsors rather than imported through the
-// bundler, because a sponsor comes and goes between seasons and dropping a file
-// in a directory is the whole job. They carry WebP and JPEG and no AVIF, so the
-// AVIF pair is null and the browser starts at WebP.
+// Served from public/sponsors, not imported, so a sponsor change is just a file drop.
+// They have no AVIF, so that pair is null.
 export const SPONSORS = [
   {
     name: "Coastal Field Services",
@@ -291,10 +281,7 @@ export const SPONSORS = [
   },
 ];
 
-// The questions a parent asks before signing a kid up, answered in the words
-// the rest of the site already uses. Rendered on the About page and emitted as
-// FAQPage markup from the same array, so the page and the search result cannot
-// answer the same question two ways.
+// Also emitted as FAQPage markup, so the page and search results always match.
 export const FAQ = [
   {
     question: "What ages is the camp for?",
@@ -332,9 +319,7 @@ export const FAQ = [
   },
 ];
 
-// The copy under the photo grid and the sponsor wall. A page whose whole body
-// is a heading and a set of tiles carries nothing a reader or a search engine
-// can weigh, so each of those two says in words what its pictures show.
+// Text under the photo grid and sponsor wall: a page of only images gives search engines nothing to read.
 export const GALLERY_NOTES = [
   {
     title: "What a camp day looks like",

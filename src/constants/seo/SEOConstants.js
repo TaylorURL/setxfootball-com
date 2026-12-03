@@ -1,13 +1,10 @@
-// Pages import a keyed entry rather than inlining strings, so titles, sitemap
-// and og previews can't drift apart.
 import { CAMP_SEASON } from "../camp/CampConstants";
 
 export const SITE_URL = "https://www.setxfootball.org";
 export const SITE_NAME = "SETX Football Camp";
 export const TWITTER_HANDLE = "@SETXFootball";
 
-// The app icon, not a 1200x630 card, so a share preview crops it square rather
-// than filling the wide frame a summary_large_image slot reserves.
+// A square icon, not a 1200x630 card, so share previews show it square, not wide.
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/android-chrome-512x512.png`;
 
 export const PAGE_SEO = {

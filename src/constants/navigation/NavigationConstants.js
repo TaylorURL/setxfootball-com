@@ -1,5 +1,4 @@
-// Navbar and Footer both render from this, so the route map lives in one place.
-// Registration is deliberately kept out; it renders as a button, not a link.
+// Register is left out: it shows as a button, not a link.
 export const PUBLIC_NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
@@ -10,11 +9,6 @@ export const PUBLIC_NAV_LINKS = [
 
 export const REGISTER_PATH = "/register";
 
-/**
- * The panel behind the bar's one trigger. Each destination carries its mark
- * from the icon set and the line the panel shows beneath it, so a parent choosing between Gallery and Sponsors
- * reads what each holds rather than guessing from one word.
- */
 export const NAV_PANEL = [
   {
     heading: "The Camp",

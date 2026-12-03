@@ -1,7 +1,4 @@
-/**
- * The terms of service, clause by clause.
- * The contact clause lives in the page because it carries links.
- */
+// The contact clause lives in TermsView because it has links.
 export const TERMS_UPDATED = "March 2026";
 
 export const TERMS = [
