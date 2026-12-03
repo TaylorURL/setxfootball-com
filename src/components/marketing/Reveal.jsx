@@ -8,7 +8,7 @@
  * @param {React.ElementType} [props.as='div'] - Rendered element/tag.
  */
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
 const VARIANT_CLASS = {
   up: "",

@@ -12,7 +12,7 @@
 import { useNavigate } from "react-router-dom";
 import { Home, LayoutDashboard, ShieldCheck, LogOut } from "lucide-react";
 import { AppShell, Sidebar, SidebarItem, Button, Text } from "@bradley-t-t/sunday-design-system";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/auth/AuthContext";
 import BrandMark from "./BrandMark";
 
 const Brand = () => <BrandMark size="sm" subtitle="Camp Console" to="/" />;

@@ -13,7 +13,7 @@
  * looping if the problem is not a stale bundle.
  */
 import { Component } from "react";
-import { actionClass } from "../ui/actionClass";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 
 const CHUNK_RELOAD_KEY = "chunk-reload-attempted";
 

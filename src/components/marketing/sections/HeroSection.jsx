@@ -8,7 +8,7 @@
 import { Link } from "react-router-dom";
 import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
 import { HERO_IMAGE } from "../../../constants/camp/CampContentConstants";
-import { actionClass } from "../../ui/actionClass";
+import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import CampIcon from "../../ui/CampIcon";
 import Photo from "../../ui/Photo";
 import { BlurText } from "../../reactbits";

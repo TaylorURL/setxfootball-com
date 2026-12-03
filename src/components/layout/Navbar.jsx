@@ -10,14 +10,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, User, LogOut, LayoutDashboard, ChevronDown, Phone, Mail } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/auth/AuthContext";
 import BrandMark from "./BrandMark";
 import {
   PUBLIC_NAV_LINKS,
   REGISTER_PATH,
   NAV_PANEL,
 } from "../../constants/navigation/NavigationConstants";
-import { actionClass } from "../ui/actionClass";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../ui/CampIcon";
 import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
 

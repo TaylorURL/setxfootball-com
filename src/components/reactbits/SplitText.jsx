@@ -26,7 +26,7 @@
  */
 import { useMemo } from "react";
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
 // A line starts when a third of it is on screen, measured against the viewport
 // itself: a heading is short enough that the shared reveal's early margin would

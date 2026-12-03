@@ -18,7 +18,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
-import { actionClass } from "../ui/actionClass";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../ui/CampIcon";
 import {
   CAMP_PHONE,

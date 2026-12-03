@@ -9,7 +9,7 @@
  */
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
 // The count starts against the viewport itself, with none of the shared
 // reveal's early margin: a figure that has finished counting before the reader

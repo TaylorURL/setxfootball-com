@@ -19,7 +19,7 @@
  */
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/auth/AuthContext";
 import RouteFocus from "./components/app-shell/RouteFocus";
 import SkipLink from "./components/layout/SkipLink";
 import ProtectedRoute from "./components/app-shell/ProtectedRoute";
@@ -57,19 +57,19 @@ const page = (load) => {
   return Page;
 };
 
-const HomePage = page(() => import("./pages/HomePage/HomePage"));
-const AboutPage = page(() => import("./pages/AboutPage/AboutPage"));
-const GalleryPage = page(() => import("./pages/GalleryPage/GalleryPage"));
-const SponsorsPage = page(() => import("./pages/SponsorsPage/SponsorsPage"));
-const RegisterPage = page(() => import("./pages/RegisterPage/RegisterPage"));
-const AuthPage = page(() => import("./pages/AuthPage/AuthPage"));
-const Dashboard = page(() => import("./pages/Dashboard/Dashboard"));
+const HomePage = page(() => import("./views/home/HomeView"));
+const AboutPage = page(() => import("./views/camp/AboutView"));
+const GalleryPage = page(() => import("./views/camp/GalleryView"));
+const SponsorsPage = page(() => import("./views/camp/SponsorsView"));
+const RegisterPage = page(() => import("./views/registrations/RegisterView"));
+const AuthPage = page(() => import("./views/auth/AuthView"));
+const Dashboard = page(() => import("./views/registrations/DashboardView"));
 const StaffPanel = page(() => import("./pages/StaffPanel/StaffPanel"));
-const PaymentPage = page(() => import("./pages/PaymentPage/PaymentPage"));
-const PrivacyPage = page(() => import("./pages/PrivacyPage/PrivacyPage"));
-const TermsPage = page(() => import("./pages/TermsPage/TermsPage"));
-const ContactPage = page(() => import("./pages/ContactPage/ContactPage"));
-const DesignPage = page(() => import("./pages/DesignPage/DesignPage"));
+const PaymentPage = page(() => import("./views/registrations/PaymentView"));
+const PrivacyPage = page(() => import("./views/legal/PrivacyView"));
+const TermsPage = page(() => import("./views/legal/TermsView"));
+const ContactPage = page(() => import("./views/camp/ContactView"));
+const DesignPage = page(() => import("./views/camp/DesignView"));
 const NotFoundPage = page(() => import("./pages/NotFoundPage/NotFoundPage"));
 
 // The same table as the routes below, read the other way: which page a URL

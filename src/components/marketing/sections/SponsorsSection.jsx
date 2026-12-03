@@ -5,7 +5,7 @@ import { SPONSORS, SPONSOR_NOTES } from "../../../constants/camp/CampContentCons
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
 import Photo from "../../ui/Photo";
-import { actionClass } from "../../ui/actionClass";
+import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import { CAMP_PHONE } from "../../../constants/camp/CampConstants";
 
 const SponsorsSection = ({ surface }) => (

@@ -9,7 +9,7 @@ import Reveal from "../Reveal";
 import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camp/CampConstants";
 import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { actionClass } from "../../ui/actionClass";
+import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import CampIcon from "../../ui/CampIcon";
 
 const JoinCallout = ({ surface }) => (

@@ -2,9 +2,9 @@
 // like the camp and offers a way back.
 import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
-import Seo from "../../components/seo/Seo";
-import { PAGE_SEO } from "../../components/seo/seoContent";
-import { actionClass } from "../../components/ui/actionClass";
+import Seo from "../../components/seo/SEO";
+import { PAGE_SEO } from "../../constants/seo/SEOConstants";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import { PUBLIC_NAV_LINKS, REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
 import CampIcon from "../../components/ui/CampIcon";
 

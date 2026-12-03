@@ -7,7 +7,7 @@
  * @param {boolean} [props.requireStaff=false] - Require staff/admin role.
  */
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/auth/AuthContext";
 import Skeleton, { LoadingRegion } from "../ui/Skeleton";
 
 const ProtectedRoute = ({ children, requireStaff = false }) => {

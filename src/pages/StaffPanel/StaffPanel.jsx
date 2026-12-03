@@ -19,14 +19,14 @@ import {
 } from "lucide-react";
 import { Field, Input, Select } from "@bradley-t-t/sunday-design-system";
 import DashboardShell from "../../components/layout/DashboardShell";
-import Seo from "../../components/seo/Seo";
-import { PAGE_SEO } from "../../components/seo/seoContent";
-import { useStaffRegistrations } from "../../hooks/useStaffRegistrations";
+import Seo from "../../components/seo/SEO";
+import { PAGE_SEO } from "../../constants/seo/SEOConstants";
+import { useStaffRegistrations } from "../../hooks/registrations/useStaffRegistrations";
 import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
 import { toCsv, downloadTextFile } from "../../utils/exports/CSVUtility";
 import StaffRegistrationsTable from "./StaffRegistrationsTable";
 import StaffRegistrationCards from "./StaffRegistrationCards";
-import { actionClass } from "../../components/ui/actionClass";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import { LoadingRegion } from "../../components/ui/Skeleton";
 import { SplitText, CountUp } from "../../components/reactbits";
 

@@ -10,8 +10,8 @@
  * moving through the page by keyboard or screen reader.
  */
 import { Link } from "react-router-dom";
-import { breadcrumbList } from "./structuredData";
-import JsonLd from "./JsonLd";
+import { breadcrumbList } from "../../utils/seo/StructuredDataUtility";
+import JsonLd from "./JSONLD";
 
 const HOME_CRUMB = { label: "Home", to: "/" };
 
