@@ -1,18 +1,5 @@
-/**
- * A short burst of lines at the pointer on every press, drawn to a fixed
- * full-window canvas that sits above the page and takes no pointer events.
- *
- * Mounted once at the app root, outside the router, because the canvas is sized
- * to the window and listens on it: remounting per route would rebuild both on
- * every navigation. Children are passed through so it can wrap a tree rather
- * than needing a place of its own in one.
- *
- * @param {object} props
- * @param {string} [props.sparkColor='var(--ds-accent-bright)'] - Spark stroke colour.
- * @param {number} [props.sparkCount=8] - Lines per burst.
- * @param {number} [props.sparkRadius=18] - Max reach of each line in pixels.
- * @param {number} [props.duration=420] - Burst lifetime in milliseconds.
- */
+// Mount once at the app root, outside the router: per route it would rebuild the
+// window-sized canvas and its listeners on every navigation. duration is in ms.
 import { useEffect, useRef } from "react";
 
 const ClickSpark = ({
@@ -30,8 +17,7 @@ const ClickSpark = ({
     if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Canvas cannot resolve a CSS variable, so the token is resolved once off
-    // the canvas itself, which inherits the document's register.
+    // Canvas can't read a CSS variable, so the colour is resolved once through the element.
     canvas.style.color = sparkColor;
     const stroke = getComputedStyle(canvas).color;
 
@@ -45,9 +31,7 @@ const ClickSpark = ({
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     let raf = null;
 
-    // Clearing the whole viewport would repaint every pixel of a full-screen
-    // layer for a burst that covers a few hundred. The live sparks all sit
-    // within sparkRadius of their origin, so only that band is cleared.
+    // Clears only around live sparks; clearing the whole window repaints every pixel.
     const clearLive = () => {
       const reach = sparkRadius * 1.6 + 4;
       for (const spark of sparksRef.current) {
@@ -86,10 +70,8 @@ const ClickSpark = ({
       }
     };
 
-    // Bound to the press, not to the click. A click event only arrives after
-    // the button is released, and on a link it lands in the same task as the
-    // route change, so the first frame of the burst queues behind a full
-    // re-render and the effect reads as late.
+    // pointerdown, not click: on a link, click shares a task with the route change
+    // and the burst would wait behind the re-render.
     const handlePress = (event) => {
       if (reduced || event.button > 0) return;
       const now = performance.now();

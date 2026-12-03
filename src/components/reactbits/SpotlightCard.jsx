@@ -1,9 +1,3 @@
-/**
- * @param {object} props
- * @param {string} [props.spotlightColor='var(--ds-accent-soft)'] - Wash colour.
- * @param {number} [props.size=320] - Spotlight diameter in pixels.
- * @param {React.ElementType} [props.as='div'] - Rendered element.
- */
 import { useRef, useState } from "react";
 import clsx from "clsx";
 
@@ -19,9 +13,7 @@ const SpotlightCard = ({
   const glowRef = useRef(null);
   const [opacity, setOpacity] = useState(0);
 
-  // The pointer position is written straight onto the element as two custom
-  // properties. Holding it in state would re-render this subtree on every
-  // mousemove, which is a render per frame for a value only the gradient reads.
+  // Written to CSS properties, not state, so mousemove doesn't re-render every frame.
   const handleMove = (event) => {
     const rect = ref.current?.getBoundingClientRect();
     const glow = glowRef.current;

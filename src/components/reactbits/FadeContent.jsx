@@ -1,10 +1,4 @@
-/**
- * @param {object} props
- * @param {number} [props.delay=0] - Entrance delay in seconds.
- * @param {number} [props.duration=0.9] - Entrance duration in seconds.
- * @param {boolean} [props.blur=false] - Also lift a soft blur on entrance.
- * @param {React.ElementType} [props.as='div'] - Rendered element.
- */
+// delay and duration are in seconds.
 import { motion } from "framer-motion";
 
 const FadeContent = ({
