@@ -9,7 +9,7 @@ import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../../components/ui/CampIcon";
-import { CAMP_YEAR } from "../../constants/camp/CampConstants";
+import { CAMP_YEAR } from "../../constants/camps/CampConstants";
 
 const FORM_FIELDS = [
   {

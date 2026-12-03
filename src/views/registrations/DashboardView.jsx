@@ -36,7 +36,7 @@ import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { useAuth } from "../../context/auth/AuthContext";
 import RegistrationService from "../../services/registrations/RegistrationService";
 import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
-import { SHIRT_SIZES, SHIRT_PRICE, EMERGENCY_RELATIONS } from "../../constants/camp/CampConstants";
+import { SHIRT_SIZES, SHIRT_PRICE, EMERGENCY_RELATIONS } from "../../constants/camps/CampConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import Skeleton, { LoadingRegion } from "../../components/ui/Skeleton";
 import { SplitText, SpotlightCard } from "../../components/reactbits";

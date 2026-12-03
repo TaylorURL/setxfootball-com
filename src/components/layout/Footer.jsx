@@ -9,7 +9,7 @@ import {
   CAMP_EMAIL,
   CAMP_LOCALITY,
   CAMP_SEASON,
-} from "../../constants/camp/CampConstants";
+} from "../../constants/camps/CampConstants";
 import { SplitText } from "../reactbits";
 import { getCurrentYear } from "../../utils/formatting/FormatUtility";
 

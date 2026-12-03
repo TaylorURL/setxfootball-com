@@ -3,7 +3,7 @@ import LegalPage from "../../components/layout/LegalPage";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";
-import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
+import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camps/CampConstants";
 
 const PrivacyView = () => (
   <MarketingPage>

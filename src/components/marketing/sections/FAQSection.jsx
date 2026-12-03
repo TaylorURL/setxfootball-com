@@ -2,7 +2,7 @@
 // Native <details>: works without JavaScript, and find-in-page and crawlers see closed answers.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { FAQ } from "../../../constants/camp/CampContentConstants";
+import { FAQ } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import { SplitText } from "../../reactbits";
 import JSONLD from "../../seo/JSONLD";

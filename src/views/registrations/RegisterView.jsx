@@ -7,7 +7,7 @@ import {
   SHIRT_PRICE,
   CASHAPP_USERNAME,
   EDIT_WINDOW_DAYS,
-} from "../../constants/camp/CampConstants";
+} from "../../constants/camps/CampConstants";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";

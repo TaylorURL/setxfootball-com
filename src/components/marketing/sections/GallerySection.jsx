@@ -1,7 +1,7 @@
 // Captions always show, not on hover: phones have no hover.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { GALLERY, GALLERY_NOTES } from "../../../constants/camp/CampContentConstants";
+import { GALLERY, GALLERY_NOTES } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import Photo from "../../ui/Photo";
 

@@ -1,6 +1,6 @@
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { COACHES } from "../../../constants/camp/CampContentConstants";
+import { COACHES } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import CampIcon from "../../ui/CampIcon";
 

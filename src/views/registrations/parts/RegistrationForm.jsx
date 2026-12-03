@@ -27,7 +27,7 @@ import {
   SHIRT_SIZES,
   SHIRT_PRICE,
   EMERGENCY_RELATIONS,
-} from "../../../constants/camp/CampConstants";
+} from "../../../constants/camps/CampConstants";
 import { encodeShirtOrders } from "../../../utils/registrations/ShirtOrderUtility";
 import { actionClass } from "../../../utils/ui/ActionClassUtility";
 

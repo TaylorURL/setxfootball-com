@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, Copy, Check, DollarSign } from "lucide-react";
 import { Field, Input, Alert } from "@bradley-t-t/sunday-design-system";
 import MarketingPage from "../../components/layout/MarketingPage";
 import RegistrationService from "../../services/registrations/RegistrationService";
-import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../constants/camp/CampConstants";
+import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../constants/camps/CampConstants";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";

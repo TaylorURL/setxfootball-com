@@ -26,9 +26,9 @@ const page = (load) => {
 };
 
 const HomeView = page(() => import("./views/home/HomeView"));
-const AboutView = page(() => import("./views/camp/AboutView"));
-const GalleryView = page(() => import("./views/camp/GalleryView"));
-const SponsorsView = page(() => import("./views/camp/SponsorsView"));
+const AboutView = page(() => import("./views/camps/AboutView"));
+const GalleryView = page(() => import("./views/camps/GalleryView"));
+const SponsorsView = page(() => import("./views/camps/SponsorsView"));
 const RegisterView = page(() => import("./views/registrations/RegisterView"));
 const AuthView = page(() => import("./views/auth/AuthView"));
 const DashboardView = page(() => import("./views/registrations/DashboardView"));
@@ -36,8 +36,8 @@ const StaffPanelView = page(() => import("./views/staff/StaffPanelView"));
 const PaymentView = page(() => import("./views/registrations/PaymentView"));
 const PrivacyView = page(() => import("./views/legal/PrivacyView"));
 const TermsView = page(() => import("./views/legal/TermsView"));
-const ContactView = page(() => import("./views/camp/ContactView"));
-const DesignView = page(() => import("./views/camp/DesignView"));
+const ContactView = page(() => import("./views/camps/ContactView"));
+const DesignView = page(() => import("./views/camps/DesignView"));
 const NotFoundView = page(() => import("./views/errors/NotFoundView"));
 
 // Must match the <Route> list below; preloadRoute reads it before hydrating.
