@@ -1,34 +1,13 @@
 #!/usr/bin/env node
-// Puts the first screen's photograph in the document, as a preload.
-//
-// The hero is rendered by React, so its URL is inside the bundle. The browser
-// therefore cannot see it until main.js has downloaded, parsed and run, which is
-// the whole reason the largest paint lands around 3.7s while the first paint
-// lands at 1.6s. A preload link in the head moves that discovery to the opening
-// bytes of the document, where it costs nothing to find.
-//
-// Nothing about the page changes. The link names the same srcset and sizes the
-// img already carries, so the browser picks the same file it would have picked
-// and simply starts earlier.
-//
-// The hero is resolved rather than named here. A preload pointing at last
-// season's photograph would fetch a file the page never draws and slow down the
-// one it does, so this reads the chain the application itself reads:
-//
-//   the Photo element marked `priority`  ->  its image expression and sizes
-//   HERO_IMAGE = PHOTOS.<key>            ->  the photo() call for that key
-//   photo([small, large], ...)           ->  the two import identifiers
-//   import small from "../assets/..."    ->  the source basenames
-//   asset-manifest.json                  ->  the hashed files in the build
-//
-// Any break in that chain exits non-zero instead of guessing.
+// Finds the hero by reading the source the way the app does (priority Photo, then
+// HERO_IMAGE, photo(), its imports, the manifest) and fails rather than guess.
 
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
-const CONTENT = path.join(ROOT, "src", "content", "campContent.js");
+const CONTENT = path.join(ROOT, "src", "constants", "camp", "CampContentConstants.js");
 const SECTIONS = path.join(ROOT, "src", "components", "marketing", "sections");
 
 const fail = (why) => {
@@ -36,9 +15,7 @@ const fail = (why) => {
   process.exit(1);
 };
 
-// The one Photo the project marks `priority`, and the sizes it renders at. Both
-// have to come from the same element: a preload whose sizes disagree with the
-// img's is a second, unused download rather than a head start.
+// Image and sizes come from the same element: a preload with different sizes is a wasted download.
 function priorityPhoto() {
   for (const name of fs.readdirSync(SECTIONS)) {
     const text = fs.readFileSync(path.join(SECTIONS, name), "utf8");
@@ -53,7 +30,6 @@ function priorityPhoto() {
   return null;
 }
 
-/** The arguments of a call, split at the commas that are not inside a bracket. */
 function argumentsOf(content, openIndex) {
   let depth = 0;
   const args = [];
@@ -75,10 +51,7 @@ function argumentsOf(content, openIndex) {
   return null;
 }
 
-// HERO_IMAGE -> PHOTOS.<key> -> photo([avifSmall, avifLarge], ..., largeWidth)
-// -> the two AVIF import identifiers and the width the large one is offered at.
-// The AVIF branch is the one to name: it is the first source the picture
-// offers, so it is the file every browser that can decode it will ask for.
+// Preloads the AVIF pair: it is the picture's first source, so browsers that can decode it fetch it.
 function sourcesFor(exportName, content) {
   const alias = content.match(new RegExp(`export const ${exportName}\\s*=\\s*PHOTOS\\.(\\w+)`));
   if (!alias) fail(`${exportName} is not an alias of a PHOTOS entry`);
@@ -92,14 +65,12 @@ function sourcesFor(exportName, content) {
   const largeWidth = args[3].trim();
   const fileFor = (identifier) => {
     const found = content.match(new RegExp(`import ${identifier} from "([^"]+)"`));
-    if (!found) fail(`${identifier} is not imported in campContent.js`);
+    if (!found) fail(`${identifier} is not imported in CampContentConstants.js`);
     return path.basename(found[1]);
   };
   return { small: fileFor(pair[1]), large: fileFor(pair[2]), largeWidth };
 }
 
-// The hashed name the build gave a source file. The manifest keys are the paths
-// the bundler emitted, so the basename is matched up to the hash it inserted.
 function built(manifest, sourceName) {
   const stem = sourceName.replace(/\.[^.]+$/, "");
   const extension = path.extname(sourceName);
@@ -116,7 +87,6 @@ if (!fs.existsSync(indexPath)) fail("no build/index.html to read - run the build
 
 const chosen = priorityPhoto();
 if (!chosen) {
-  // A first screen with no photograph on it is a valid state, not a failure.
   console.log("no Photo is marked priority, so there is no hero to preload");
   process.exit(0);
 }
@@ -139,8 +109,7 @@ if (html.includes(smallUrl) && html.includes('rel="preload" as="image"')) {
   console.log("the hero preload is already in the document");
   process.exit(0);
 }
-// Directly after the viewport meta, so the preload scanner reaches it in the
-// opening bytes rather than behind every stylesheet and font in the head.
+// Right after the viewport meta so the browser sees it before the stylesheets and fonts.
 const VIEWPORT = /(<meta name="viewport"[^>]*>)/;
 if (VIEWPORT.test(html)) {
   html = html.replace(VIEWPORT, `$1${link}`);

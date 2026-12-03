@@ -1,32 +1,12 @@
 #!/usr/bin/env node
-// Writes the AVIF copy of every photograph derivative the site ships.
-//
-// The derivatives are committed rather than built. There is no image pipeline
-// in front of the bundler, the photographs change once a season, and a build
-// that shelled out to an encoder would need one installed on every machine and
-// in CI. So this is run by hand when a photograph is added or replaced, and
-// what it produces is checked in beside the WebP it sits in front of.
-//
-// The WebP set is the specification. Every `<name>.webp` in the image directory
-// gets a `<name>.avif` at the same pixel dimensions, because `Photo` offers the
-// two from one `srcSet` and a browser that picks the AVIF branch and finds a
-// file missing draws a broken image rather than falling back.
-//
-// Each one is encoded from the full-size JPEG rather than from the WebP beside
-// it. Both are lossy, and re-encoding one into the other compounds what each
-// threw away.
-//
-// The quality is set against the WebP it replaces, judged where the page
-// actually draws it: the hero is rendered at 370 by 380 points and desaturated
-// by `photo-mute`, so chroma error is invisible and the only thing to protect
-// is luma detail. At this rate the hero is a third smaller than its WebP and
-// the two are indistinguishable at three times the pixels a phone draws.
+// Run by hand when a photo changes and commit the output: a missing AVIF shows a
+// broken image. Encodes from the JPEG, since re-encoding the WebP loses quality twice.
 
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
-const IMAGES = path.join(__dirname, "..", "src", "assets", "images");
+const IMAGES = path.join(__dirname, "..", "src", "constants", "camp");
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const CRF = "30";
 const PRESET = "3";
@@ -44,7 +24,6 @@ try {
   fail(`${FFMPEG} is not on PATH - set FFMPEG to the binary to use`);
 }
 
-/** The pixel width of an image file, read from the file rather than its name. */
 function widthOf(file) {
   const probe = FFMPEG.replace(/ffmpeg$/, "ffprobe");
   const out = execFileSync(probe, [
@@ -72,8 +51,7 @@ if (derivatives.length === 0) fail(`no .webp derivatives in ${IMAGES}`);
 
 let written = 0;
 for (const derivative of derivatives) {
-  // `1-400w.webp` and `1-800w.webp` are both cut from `1.JPG`, which is the
-  // only file in the set that has not been through a second encoder.
+  // `1-400w.webp` and `1-800w.webp` both come from `1.JPG`.
   const stem = derivative.replace(/-\d+w\.webp$/, "").replace(/\.webp$/, "");
   const source = path.join(IMAGES, `${stem}.JPG`);
   if (!fs.existsSync(source)) fail(`${derivative} has no ${stem}.JPG to encode from`);
@@ -88,8 +66,7 @@ for (const derivative of derivatives) {
     "error",
     "-i",
     source,
-    // -2 keeps the height even and on the source's aspect ratio, which is what
-    // the width and height attributes on the img already promise.
+    // -2 keeps the aspect ratio the img's width and height attributes promise.
     "-vf",
     `scale=${width}:-2:flags=lanczos`,
     "-c:v",

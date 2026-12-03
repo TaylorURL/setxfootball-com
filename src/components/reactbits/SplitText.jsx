@@ -1,36 +1,10 @@
-/**
- * A line that arrives one unit at a time, each rising and sharpening into place.
- *
- * The entrance is the same keyframe BlurText uses, so a heading and a paragraph
- * of body copy settle on one curve rather than on two that nearly agree. What
- * this adds is the wait: a heading further down the page is meant to arrive as
- * the reader reaches it, not while it is still off screen. A paused animation
- * with a `backwards` fill is that held state exactly - the units sit in the
- * frame they would have started from - so letting it run is the whole of the
- * trigger and nothing is drawn twice.
- *
- * Units are staggered by the same delay a JS runtime would have applied, handed
- * over as a custom property per unit, which leaves the animation on the
- * compositor and out of the main thread the rest of the page is waiting on.
- *
- * The units are the only thing a reader is meant to see: the wrapper carries the
- * whole string as its accessible name and every span is hidden from the
- * accessibility tree, so a screen reader is read one line rather than twenty
- * fragments.
- *
- * @param {object} props
- * @param {string} props.text - The string to animate.
- * @param {'chars'|'words'} [props.splitType='chars'] - Split granularity.
- * @param {number} [props.delay=40] - Per-unit stagger in milliseconds.
- * @param {React.ElementType} [props.as='span'] - Rendered wrapper element.
- */
+// Uses BlurText's keyframe, held paused until in view; the wrapper carries the
+// accessible name so a screen reader hears one line, not each span. delay is ms per unit.
 import { useMemo } from "react";
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
-// A line starts when a third of it is on screen, measured against the viewport
-// itself: a heading is short enough that the shared reveal's early margin would
-// fire it a screen before the reader gets there.
+// No early margin: the shared reveal's margin would fire a short heading a screen too soon.
 const REVEAL_OPTIONS = { threshold: 0.3, rootMargin: "0px" };
 
 const SplitText = ({
@@ -43,9 +17,7 @@ const SplitText = ({
 }) => {
   const { ref, visible } = useScrollReveal(REVEAL_OPTIONS);
 
-  // A words split keeps the whitespace between words as units of its own, which
-  // is what leaves the line somewhere to wrap. Those gaps are not animated and
-  // take no turn in the stagger: a slot spent on a space is a hole in the run.
+  // Whitespace stays as its own unit so the line can wrap; it takes no turn in the stagger.
   const units = useMemo(() => {
     const parts = splitType === "words" ? text.split(/(\s+)/) : Array.from(text);
     let turn = 0;

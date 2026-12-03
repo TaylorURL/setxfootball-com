@@ -1,26 +1,11 @@
-/**
- * What the prerender renders. Bundled for Node by scripts/prerender.js and
- * called once per route.
- *
- * It mounts the same `Root` and the same `App` the browser does, and swaps only
- * the router, so anything a page draws here is what the browser would have
- * drawn for that URL. `prerenderToNodeStream` waits for the route's lazy chunk
- * to resolve before emitting, which is why the markup is the page rather than
- * the loading frame.
- */
+// Bundled for Node by scripts/prerender.js; mounts the same Root and App as the browser, swapping only the router.
 import { StaticRouter } from "react-router";
 import { prerenderToNodeStream } from "react-dom/static";
-import App from "../src/app/App";
-import Root from "../src/app/Root";
+import App from "../src/App";
+import Root from "../src/components/app-shell/Root";
 
-// React streams a Suspense boundary larger than this budget separately: the
-// fallback goes in the shell and the resolved content follows in a hidden div
-// for a script at the end of the document to swap in. That is worth doing down
-// a live connection and worth nothing in a file, where the whole document
-// arrives at once and the swap only delays the first paint. Every route sits
-// inside one boundary and every route is larger than the 12800-byte default, so
-// the budget is lifted past any page rather than set to a number a page could
-// grow past.
+// Every page is over React's 12800-byte default, above which content goes into a
+// hidden div to swap in later; in a static file that only delays first paint.
 const NEVER_STREAM_SEPARATELY = Number.MAX_SAFE_INTEGER;
 
 const read = (stream) =>
@@ -33,10 +18,7 @@ const read = (stream) =>
     stream.on("error", reject);
   });
 
-/**
- * @param {string} route - The path to render, as the browser would request it.
- * @returns {Promise<string>} The markup for that route's `#root`.
- */
+// Returns the markup for the route's #root; throws the first render error.
 export async function renderRoute(route) {
   const errors = [];
   const { prelude } = await prerenderToNodeStream(

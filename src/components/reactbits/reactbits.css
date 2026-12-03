@@ -1,11 +1,4 @@
-/* Only the CSS-driven React Bits components live here. The framer-motion ones
-   (ScrollReveal, AnimatedContent, ...) carry their animation in JS and need
-   nothing from this file. */
-
-/* The click canvas sizes itself from its container on mount, so the container
-   has to be the thing that holds the box. It redraws itself every frame it is
-   on screen for; given a layer of its own, those frames repaint the canvas and
-   nothing else. */
+/* Own layer: the canvas redraws every frame, and this keeps those repaints off the page. */
 .rb-canvas {
   display: block;
   width: 100%;
@@ -13,17 +6,8 @@
   will-change: transform;
 }
 
-/* One unit of a line that arrives a piece at a time: a word of BlurText, a word
-   or a character of SplitText. The settled state is the element's own, and the
-   keyframe names only the state it arrives from, so a unit that never animates
-   is a unit already in place. `backwards` is what holds it out of sight through
-   its stagger, which is the whole of the effect: the delay is per unit and the
-   duration is not.
-
-   The distance and the blur are the caller's, because the two lines are read at
-   different sizes: a paragraph rises a fixed 16px, while a display heading rises
-   half its own line and blurs less, so the letters stay legible at a size where
-   8px would smear them into each other. */
+/* Only a `from` frame, so a unit that never animates is already in place; `backwards`
+   hides it through its delay. Callers set distance and blur: 8px smears a large heading. */
 @keyframes rb-blur-word {
   from {
     opacity: 0;
@@ -36,17 +20,12 @@
   animation: rb-blur-word 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--rb-blur-delay, 0ms) backwards;
 }
 
-/* Held for a line that is meant to arrive as the reader reaches it rather than
-   as the page loads. A paused animation is already showing the frame it would
-   have started from, so the wait costs no second state to write and no second
-   paint to take it away: releasing the pause is the entrance. */
+/* Paused, the animation already shows its first frame, so unpausing is the entrance. */
 .rb-blur-word-held {
   animation-play-state: paused;
 }
 
-/* Cancelled outright rather than shortened. The global reduced-motion rule
-   collapses every duration to a hundredth of a millisecond, which leaves a
-   delay of its own intact and would blink each word in one at a time. */
+/* Cancelled, not shortened: the global rule keeps each delay, so words would blink in one by one. */
 @media (prefers-reduced-motion: reduce) {
   .rb-blur-word {
     animation: none;

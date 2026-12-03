@@ -1,19 +1,9 @@
-/**
- * @param {object} props
- * @param {number} props.to - The final value.
- * @param {number} [props.from=0] - The starting value.
- * @param {number} [props.duration=1.6] - Seconds for the tween.
- * @param {string} [props.prefix=''] - Text before the number (e.g. "$").
- * @param {string} [props.suffix=''] - Text after the number (e.g. "+").
- * @param {React.ElementType} [props.as='span'] - Rendered element.
- */
+// duration is in seconds.
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
-// The count starts against the viewport itself, with none of the shared
-// reveal's early margin: a figure that has finished counting before the reader
-// reaches it is a figure that never counted.
+// No early margin, or the count finishes before the reader reaches it.
 const REVEAL_OPTIONS = { threshold: 0.4, rootMargin: "0px" };
 
 const CountUp = ({
@@ -31,8 +21,6 @@ const CountUp = ({
 
   useEffect(() => {
     if (!visible) return undefined;
-    // A reader who asked for less motion gets the final figure, with no frame
-    // loop competing with their next interaction.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setValue(to);
       return undefined;

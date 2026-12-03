@@ -1,50 +1,36 @@
-/**
- * The camp's icon set: thirty flat marks with a heavy indigo outline, drawn
- * on a 64-unit canvas and transparent behind the drawing, so one sits on a
- * white card, on ice or on the turf without a tile under it.
- *
- * Each is served as its own file rather than inlined, because a page uses a
- * handful and the browser caches the ones it has seen. The mark is decorative
- * everywhere it appears: the label beside it carries the meaning, so the image
- * is hidden from assistive technology.
- *
- * @param {object} props
- * @param {keyof typeof ICONS} props.name
- * @param {number} [props.size=64] - Rendered box in CSS pixels; the file is
- *   vector, so any size stays sharp.
- * @param {string} [props.className]
- */
+// Each icon is its own file, not inlined, so the browser caches the few a page uses.
+// Always decorative: the label beside it carries the meaning.
 import clsx from "clsx";
-import americanFootball from "../../assets/icons/american-football.svg";
-import athlete from "../../assets/icons/athlete.svg";
-import badge from "../../assets/icons/badge.svg";
-import buffaloWings from "../../assets/icons/buffalo-wings.svg";
-import calendar from "../../assets/icons/calendar.svg";
-import championRing from "../../assets/icons/champion-ring.svg";
-import cleat from "../../assets/icons/cleat.svg";
-import coach from "../../assets/icons/coach.svg";
-import fansMegaphone from "../../assets/icons/fans-megaphone.svg";
-import fans from "../../assets/icons/fans.svg";
-import fieldGoal from "../../assets/icons/field-goal.svg";
-import field from "../../assets/icons/field.svg";
-import gameClock from "../../assets/icons/game-clock.svg";
-import glove from "../../assets/icons/glove.svg";
-import goalpost from "../../assets/icons/goalpost.svg";
-import helmet from "../../assets/icons/helmet.svg";
-import jersey from "../../assets/icons/jersey.svg";
-import kickoff from "../../assets/icons/kickoff.svg";
-import medal from "../../assets/icons/medal.svg";
-import mvp from "../../assets/icons/mvp.svg";
-import nachos from "../../assets/icons/nachos.svg";
-import passing from "../../assets/icons/passing.svg";
-import refereeWhistle from "../../assets/icons/referee-whistle.svg";
-import referee from "../../assets/icons/referee.svg";
-import scoreboard from "../../assets/icons/scoreboard.svg";
-import stadium from "../../assets/icons/stadium.svg";
-import strategy from "../../assets/icons/strategy.svg";
-import ticket from "../../assets/icons/ticket.svg";
-import touchdown from "../../assets/icons/touchdown.svg";
-import trophy from "../../assets/icons/trophy.svg";
+import americanFootball from "./american-football.svg";
+import athlete from "./athlete.svg";
+import badge from "./badge.svg";
+import buffaloWings from "./buffalo-wings.svg";
+import calendar from "./calendar.svg";
+import championRing from "./champion-ring.svg";
+import cleat from "./cleat.svg";
+import coach from "./coach.svg";
+import fansMegaphone from "./fans-megaphone.svg";
+import fans from "./fans.svg";
+import fieldGoal from "./field-goal.svg";
+import field from "./field.svg";
+import gameClock from "./game-clock.svg";
+import glove from "./glove.svg";
+import goalpost from "./goalpost.svg";
+import helmet from "./helmet.svg";
+import jersey from "./jersey.svg";
+import kickoff from "./kickoff.svg";
+import medal from "./medal.svg";
+import mvp from "./mvp.svg";
+import nachos from "./nachos.svg";
+import passing from "./passing.svg";
+import refereeWhistle from "./referee-whistle.svg";
+import referee from "./referee.svg";
+import scoreboard from "./scoreboard.svg";
+import stadium from "./stadium.svg";
+import strategy from "./strategy.svg";
+import ticket from "./ticket.svg";
+import touchdown from "./touchdown.svg";
+import trophy from "./trophy.svg";
 
 export const ICONS = {
   "american-football": americanFootball,

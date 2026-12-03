@@ -1,14 +1,7 @@
-/**
- * Drives the shared `.scroll-animate` classes in index.css, which already
- * handle reduced-motion, so nothing here needs to check for it.
- *
- * @param {object} props
- * @param {'up'|'left'|'right'|'scale'} [props.variant='up'] - Entrance direction.
- * @param {1|2|3|4|5|6|7|8} [props.delay] - Stagger step (maps to `.delay-N`).
- * @param {React.ElementType} [props.as='div'] - Rendered element/tag.
- */
+// The .scroll-animate classes in index.css already handle reduced motion.
+// delay is a step from 1 to 8, matching the .delay-N classes there.
 import clsx from "clsx";
-import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useScrollReveal } from "../../hooks/motion/useScrollReveal";
 
 const VARIANT_CLASS = {
   up: "",

@@ -1,18 +1,11 @@
-/**
- * The first screen: what the camp is, when it runs, and the two ways in.
- *
- * Copy on the left with the four facts a parent scans for, the photograph on
- * the right with the price badge on its corner. The trust strip sits under
- * both as the first white band on the page.
- */
 import { Link } from "react-router-dom";
-import { REGISTER_PATH } from "../../layout/navLinks";
-import { HERO_IMAGE } from "../../../content/campContent";
-import { actionClass } from "../../ui/actionClass";
+import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
+import { HERO_IMAGE } from "../../../constants/camp/CampContentConstants";
+import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import CampIcon from "../../ui/CampIcon";
 import Photo from "../../ui/Photo";
 import { BlurText } from "../../reactbits";
-import { CAMP_SEASON, SHIRT_PRICE } from "../../../utils/constants";
+import { CAMP_SEASON, SHIRT_PRICE } from "../../../constants/camp/CampConstants";
 
 export const CAMP_FACTS_ID = "camp-facts";
 
@@ -88,9 +81,6 @@ const HeroSection = () => (
       </div>
     </section>
 
-    {/* The trust strip sits under the hero rather than inside it: the first
-        screen carries the claim and the way in, and the reasons to believe it
-        are the first thing past them. */}
     <div className="border-y-rule border-ds-border bg-ds-bg-elevated text-ds-text">
       <ul className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-5 sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-10">
         {TRUST_MARKERS.map(({ icon, label }) => (

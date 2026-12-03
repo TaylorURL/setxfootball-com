@@ -1,18 +1,7 @@
-/**
- * Shared by the player Dashboard and the StaffPanel, so chrome changes belong
- * here, not in either page.
- *
- * The sidebar is the console's one navy surface; the working area stays on
- * paper so a roster reads like a printed sheet.
- *
- * @param {object} props
- * @param {'dashboard'|'staff'} props.active - highlights the current nav entry
- * @param {React.ReactNode} props.children - main page content
- */
 import { useNavigate } from "react-router-dom";
 import { Home, LayoutDashboard, ShieldCheck, LogOut } from "lucide-react";
 import { AppShell, Sidebar, SidebarItem, Button, Text } from "@bradley-t-t/sunday-design-system";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/auth/AuthContext";
 import BrandMark from "./BrandMark";
 
 const Brand = () => <BrandMark size="sm" subtitle="Camp Console" to="/" />;

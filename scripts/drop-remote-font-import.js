@@ -1,30 +1,14 @@
 #!/usr/bin/env node
-// Takes Google's font host out of the built stylesheet.
-//
-// The design system's stylesheet opens with an `@import` of Geist from Google's
-// font host. An @import inside a stylesheet is the latest a font can be
-// discovered: the browser downloads and parses the sheet, then fetches a second
-// stylesheet, then the file that one names. Lighthouse measured 751ms of
-// render-blocking time on that chain on a phone.
-//
-// The face is not dropped. index.html declares Geist from two subset files
-// served by this origin and preloads the first, so the browser meets it in the
-// opening bytes of the document instead. This step removes the duplicate that
-// would otherwise be fetched over a third connection.
-//
-// It runs from `postbuild` rather than PostCSS because react-scripts sets
-// `config: false` on its PostCSS loader, so a postcss.config.js plugin is never
-// consulted for this project.
+// Removes the design system's render-blocking Google Fonts `@import`; index.html
+// serves Geist locally. Runs from `postbuild` because react-scripts ignores postcss.config.js.
 
 const fs = require("fs");
 const path = require("path");
 
 const CSS_DIR = path.join(__dirname, "..", "build", "static", "css");
 
-// The rule is matched up to its semicolon and then tested, rather than matched
-// in one expression. The minifier writes it as `@import url(...)` unquoted where
-// the source has `@import "..."`, and a pattern that pins the quoting silently
-// stops matching the day that changes.
+// Match any @import, then test the host: the minifier may change the quoting,
+// and a pattern tied to it would quietly stop matching.
 const ANY_IMPORT = /@import[^;]*;/g;
 const REMOTE_HOST = /fonts\.googleapis\.com/;
 
@@ -45,6 +29,5 @@ for (const name of fs.readdirSync(CSS_DIR)) {
   console.log(`dropped the remote font import from ${name}`);
 }
 
-// A build whose stylesheet never carried the rule is the expected state once the
-// design system stops shipping it, so finding nothing is not a failure.
+// Not a failure: the design system may stop shipping the import.
 if (removed === 0) console.log("no remote font import in the built stylesheets");

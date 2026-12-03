@@ -1,13 +1,8 @@
-/**
- * Photographs from past camps.
- *
- * Captions sit on the tile at rest rather than arriving on hover, because a
- * phone has no hover to reveal them with.
- */
+// Captions always show, not on hover: phones have no hover.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { GALLERY, GALLERY_NOTES } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { GALLERY, GALLERY_NOTES } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import Photo from "../../ui/Photo";
 
 const GallerySection = ({ surface }) => (

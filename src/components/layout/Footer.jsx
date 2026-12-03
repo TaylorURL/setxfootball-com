@@ -1,28 +1,17 @@
-/**
- * The site footer: the end-zone stripe, a closing line, the three camp facts
- * with their marks, the ways to reach the camp, and the legal links. It is
- * the one ink band every page ends on.
- *
- * The page index lives in the bar's directory panel rather than here, so the
- * footer closes the page instead of repeating the navigation.
- *
- * The phone and email are real `tel:` and `mailto:` links rather than plain
- * text, because on a phone this is the fastest way for a parent to reach the
- * camp.
- *
- * @param {object} props
- * @param {React.ReactNode} [props.children] - The closing band, rendered as the
- *   last thing inside the footer element so it takes the footer's own ground
- *   rather than the page body's.
- */
+// No page index here: the navbar's directory panel already has it.
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { REGISTER_PATH } from "./navLinks";
-import { actionClass } from "../ui/actionClass";
+import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../ui/CampIcon";
-import { CAMP_PHONE, CAMP_EMAIL, CAMP_LOCALITY, CAMP_SEASON } from "../../utils/constants";
+import {
+  CAMP_PHONE,
+  CAMP_EMAIL,
+  CAMP_LOCALITY,
+  CAMP_SEASON,
+} from "../../constants/camp/CampConstants";
 import { SplitText } from "../reactbits";
-import { getCurrentYear } from "../../utils/helpers";
+import { getCurrentYear } from "../../utils/formatting/FormatUtility";
 
 const CONTACTS = [
   { icon: MapPin, label: `${CAMP_LOCALITY}, TX`, href: null },
@@ -70,9 +59,6 @@ const Footer = ({ children }) => (
       </div>
 
       <div className="flex flex-col gap-6 border-t-rule border-ds-surface-3 py-8 sm:flex-row sm:items-center sm:justify-between">
-        {/* `address`, because this is the camp's own contact block rather than
-            a list of links: it is what a reader, a screen reader and a crawler
-            each look for to find who stands behind the site. */}
         <address className="flex flex-wrap items-center gap-x-8 gap-y-3 not-italic">
           {CONTACTS.map(({ icon: Icon, label, href }) =>
             href ? (
@@ -113,9 +99,8 @@ const Footer = ({ children }) => (
       </div>
 
       <div className="border-t border-ds-border py-6">
-        {/* The year is read at render time, so a document built in one year and
-            read in the next carries the older one until the next build. The
-            browser corrects it on load; this says so rather than logging it. */}
+        {/* The prerendered year can be last year's until the next build; the
+            browser corrects it, so the mismatch warning is suppressed. */}
         <span className="mono-tag text-ds-text-faint" suppressHydrationWarning>
           © {getCurrentYear()} · SETX Youth Football Camp · All rights reserved
         </span>

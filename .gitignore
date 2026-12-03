@@ -34,9 +34,6 @@ INTELLIGENCE.md
 .fleet/
 .junie/
 *.sql
-# Migrations are the schema's history and have to travel with the repository;
-# the rule above is for ad-hoc query dumps.
-!supabase/migrations/*.sql
 
 # Secrets and local tooling state — never commit
 .env.*

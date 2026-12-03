@@ -1,0 +1,17 @@
+import MarketingPage from "../../components/layout/MarketingPage";
+import GallerySection from "../../components/marketing/sections/GallerySection";
+import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import SEO from "../../components/seo/SEO";
+import { PAGE_SEO } from "../../constants/seo/SEOConstants";
+import Breadcrumbs from "../../components/seo/Breadcrumbs";
+
+const GalleryView = () => (
+  <MarketingPage>
+    <SEO {...PAGE_SEO.gallery} />
+    <Breadcrumbs label="Gallery" to="/gallery" />
+    <GallerySection />
+    <JoinCallout surface="navy" />
+  </MarketingPage>
+);
+
+export default GalleryView;

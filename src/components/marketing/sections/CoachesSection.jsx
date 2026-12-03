@@ -1,9 +1,7 @@
-// The roster: one white card per coach on the ink ground, the number at the
-// corner the way a jersey carries it.
 import Reveal from "../Reveal";
 import SectionIntro from "../SectionIntro";
-import { COACHES } from "../../../content/campContent";
-import { surfaceProps } from "../surface";
+import { COACHES } from "../../../constants/camp/CampContentConstants";
+import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
 import CampIcon from "../../ui/CampIcon";
 
 const CoachesSection = ({ surface = "navy" }) => (

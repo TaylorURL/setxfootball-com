@@ -1,10 +1,4 @@
-/**
- * @param {object} props
- * @param {string} props.children - The text to reveal (plain string).
- * @param {number} [props.baseOpacity=0.15] - Starting opacity for each word.
- * @param {number} [props.blur=4] - Starting blur (px) for each word.
- * @param {React.ElementType} [props.as='p'] - Rendered wrapper element.
- */
+// children must be a plain string; it is split into words.
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import clsx from "clsx";

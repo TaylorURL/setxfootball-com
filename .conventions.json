@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/index.js", "src/App.jsx"],
+  "acronyms": ["SEO", "FAQ", "CSV", "JSON", "CTA"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel serves each file under api/ at the URL its path spells, and runs functions only from api/ at the repo top, so the folder can't move or be renamed. No outside caller of this site's /api/ was found: TaylorURL/.github's live.sh never reads /api/version and smoke.mjs only skips /api/ paths."
+  }
+}

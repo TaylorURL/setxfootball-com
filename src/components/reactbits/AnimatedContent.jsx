@@ -1,12 +1,4 @@
-/**
- * @param {object} props
- * @param {'up'|'down'|'left'|'right'} [props.direction='up'] - Entrance vector.
- * @param {number} [props.distance=48] - Travel distance in pixels.
- * @param {number} [props.delay=0] - Entrance delay in seconds.
- * @param {number} [props.duration=0.8] - Entrance duration in seconds.
- * @param {boolean} [props.scale=false] - Also scale up from 0.94.
- * @param {React.ElementType} [props.as='div'] - Rendered element.
- */
+// delay and duration are in seconds; distance is in px.
 import { motion } from "framer-motion";
 
 const AXIS = {

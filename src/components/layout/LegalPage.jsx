@@ -1,13 +1,3 @@
-/**
- * The frame the two legal pages share: a heading block, the date, and the
- * prose in one ruled panel at reading measure.
- *
- * @param {object} props
- * @param {string} props.eyebrow - The small label above the title.
- * @param {string} props.title - The page title.
- * @param {string} props.updated - When the text was last changed, as written.
- * @param {React.ReactNode} props.children - The prose.
- */
 import { Prose } from "@bradley-t-t/sunday-design-system";
 import { FadeContent } from "../reactbits";
 

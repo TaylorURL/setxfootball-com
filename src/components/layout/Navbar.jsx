@@ -1,24 +1,18 @@
-/**
- * The bar is the one navy band at the top of every page: the brand at the
- * left, the five pages across the middle, the way in at the right, and a red
- * hairline along its foot. The current page carries a red bar under its word.
- *
- * The directory drops under the bar as a white sheet: the pages with their
- * marks and a line each, and the two ways to reach the camp beside them. On
- * a phone the same pages open as a navy takeover.
- */
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, User, LogOut, LayoutDashboard, ChevronDown, Phone, Mail } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/auth/AuthContext";
 import BrandMark from "./BrandMark";
-import { PUBLIC_NAV_LINKS, REGISTER_PATH, NAV_PANEL } from "./navLinks";
-import { actionClass } from "../ui/actionClass";
+import {
+  PUBLIC_NAV_LINKS,
+  REGISTER_PATH,
+  NAV_PANEL,
+} from "../../constants/navigation/NavigationConstants";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
 import CampIcon from "../ui/CampIcon";
-import { CAMP_PHONE, CAMP_EMAIL } from "../../utils/constants";
+import { CAMP_PHONE, CAMP_EMAIL } from "../../constants/camp/CampConstants";
 
-// A plain string className lets React Router add its own `active` class, which
-// is what the red bar keys off.
+// Keep this a string, not a function: React Router then adds the `active` class the red bar needs.
 const BAR_LINK_CLASS =
   "nav-link inline-flex h-[var(--header-height)] items-center whitespace-nowrap px-3 text-[14px] font-bold";
 
@@ -41,8 +35,6 @@ const Navbar = () => {
     closeMenu();
   };
 
-  // The panel closes on Escape and on a click outside the bar, so it never
-  // outlives the reader's attention.
   useEffect(() => {
     if (!panelOpen) return undefined;
     const onKeyDown = (event) => {
@@ -59,8 +51,6 @@ const Navbar = () => {
     };
   }, [panelOpen]);
 
-  // A full-screen takeover has to be escapable, and the page behind it must not
-  // scroll while it is up.
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
@@ -142,9 +132,6 @@ const Navbar = () => {
           </div>
         </nav>
 
-        {/* The directory hangs under the bar as its own white sheet, with the
-            page rule under it, so it reads as a drawer rather than a taller
-            bar. */}
         <div
           id={PANEL_ID}
           data-surface="paper"
@@ -211,8 +198,7 @@ const Navbar = () => {
         </div>
       </header>
 
-      {/* `invisible` rather than opacity alone: an opacity-0 panel keeps every
-          link in the tab order, so a keyboard lands inside a closed menu. */}
+      {/* `invisible`, not just opacity-0, so a closed menu's links leave the tab order. */}
       <div
         data-surface="navy"
         aria-label="Site Menu"

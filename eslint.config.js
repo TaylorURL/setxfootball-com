@@ -3,14 +3,8 @@ const globals = require("globals");
 const react = require("eslint-plugin-react");
 const reactHooks = require("eslint-plugin-react-hooks");
 
-/**
- * The rules below are the ones this codebase can break silently. Everything
- * else comes from the recommended sets.
- *
- * `react/react-in-jsx-scope` is off because the automatic JSX runtime resolves
- * the factory itself, and `prop-types` is off because the components are typed
- * by their call sites rather than at runtime.
- */
+// react-in-jsx-scope is off for the automatic JSX runtime; prop-types is off because
+// nothing checks props at runtime.
 module.exports = [
   { ignores: ["build/**", "coverage/**", "node_modules/**", "vendor/**"] },
   js.configs.recommended,
@@ -19,9 +13,7 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
-      // `process` is not a browser global. Create React App substitutes each
-      // prefixed variable at build time, so the source reads them off `process`
-      // and the bundle never contains the object.
+      // Create React App replaces process.env.REACT_APP_* at build time.
       globals: { ...globals.browser, ...globals.es2021, process: "readonly" },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
@@ -51,8 +43,7 @@ module.exports = [
     languageOptions: { sourceType: "commonjs", globals: { ...globals.node } },
   },
   {
-    // Build steps run under Node, and reporting what they did to the build log is
-    // the whole of their output.
+    // Build scripts report to the build log.
     files: ["scripts/**/*.js"],
     languageOptions: { sourceType: "commonjs", globals: { ...globals.node } },
     rules: { "no-console": "off" },

@@ -1,17 +1,8 @@
-/**
- * The trail from the home page to the current page, rendered and marked up.
- *
- * Google shows this trail in place of the raw URL in a result, so the visible
- * list and the BreadcrumbList markup are built from one array here: a trail
- * that says one thing to a reader and another to a crawler is worse than none.
- *
- * The last crumb is the current page. It is plain text carrying
- * `aria-current`, not a link, because a self-link is a dead end for anyone
- * moving through the page by keyboard or screen reader.
- */
+// The visible trail and the BreadcrumbList markup come from one array so they never disagree.
+// The last crumb is text with aria-current, not a link to the page itself.
 import { Link } from "react-router-dom";
-import { breadcrumbList } from "./structuredData";
-import JsonLd from "./JsonLd";
+import { breadcrumbList } from "../../utils/seo/StructuredDataUtility";
+import JSONLD from "./JSONLD";
 
 const HOME_CRUMB = { label: "Home", to: "/" };
 
@@ -20,7 +11,7 @@ const Breadcrumbs = ({ label, to }) => {
 
   return (
     <>
-      <JsonLd data={markup} />
+      <JSONLD data={markup} />
       <nav aria-label="Breadcrumb" className="bg-ds-bg-recessed">
         <div className="mx-auto w-full max-w-[1160px] px-5 py-3 sm:px-8 lg:px-10">
           <ol className="label-caps flex flex-wrap items-center gap-3 text-ds-text-muted">
