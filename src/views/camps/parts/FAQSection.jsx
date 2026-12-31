@@ -1,11 +1,11 @@
 // The list and the FAQPage markup come from one array so search results match the page.
 // Native <details>: works without JavaScript, and find-in-page and crawlers see closed answers.
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { FAQ } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { SplitText } from "../../reactbits";
-import JSONLD from "../../seo/JSONLD";
+import { SplitText } from "../../../components/reactbits";
+import JSONLD from "../../../components/seo/JSONLD";
 import { faqPage } from "../../../utils/seo/StructuredDataUtility";
 
 const FAQ_MARKUP = faqPage(FAQ);

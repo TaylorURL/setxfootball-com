@@ -8,7 +8,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BUILD = path.join(ROOT, "build");
 const CONTENT = path.join(ROOT, "src", "constants", "camps", "CampContentConstants.js");
-const SECTIONS = path.join(ROOT, "src", "components", "marketing", "sections");
+const SECTIONS = path.join(ROOT, "src", "views", "home", "parts");
 
 const fail = (why) => {
   console.error(`hero preload: ${why}`);

@@ -34,7 +34,7 @@ const ENTRY_TAG = new RegExp(
 if (!ENTRY_TAG.test(html)) fail(`build/index.html does not load ${entryUrl}`);
 html = html.replace(ENTRY_TAG, "");
 
-// The links preload-shared-chunks added, moved into the bootstrap in the same order.
+// The links ChunkPreloadService added, moved into the bootstrap in the same order.
 const CHUNK_LINK = /<link rel="preload" as="script" href="([^"]+)">/g;
 const chunks = [...html.matchAll(CHUNK_LINK)].map((match) => match[1]);
 html = html.replace(CHUNK_LINK, "");
@@ -45,8 +45,9 @@ const bootstrap =
   // After a deploy the old entry is gone, and ErrorBoundary is inside it, so recover here.
   `function recover(){` +
   `try{if(sessionStorage.getItem("chunk-reload-attempted")==="1")return;` +
-  `sessionStorage.setItem("chunk-reload-attempted","1")}catch(e){return}` +
-  // Reload once. With no storage for the guard, don't reload: nothing could stop a loop.
+  `sessionStorage.setItem("chunk-reload-attempted","1");` +
+  `if(sessionStorage.getItem("chunk-reload-attempted")!=="1")return}catch(e){return}` +
+  // Reload once. If the mark can't be kept, don't reload: nothing could stop a loop.
   `location.reload()}` +
   `function load(){` +
   `var script=document.createElement("script");` +

@@ -35,7 +35,7 @@ module.exports = [
     },
   },
   {
-    files: ["**/*.test.{js,jsx}", "**/setupTests.js"],
+    files: ["**/*.test.{js,jsx}"],
     languageOptions: { globals: { ...globals.jest, ...globals.node } },
   },
   {

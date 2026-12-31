@@ -28,13 +28,13 @@
   "scripts": {
     "start": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts start",
     "build": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts build",
-    "postbuild": "node scripts/drop-remote-font-import.js && node scripts/preload-hero-image.js && node scripts/preload-shared-chunks.js && node scripts/start-bundle-after-hero.js && node scripts/prerender.js",
+    "postbuild": "node scripts/RemoteFontRemovalService.js && node scripts/HeroPreloadService.js && node scripts/ChunkPreloadService.js && node scripts/BundleStartService.js && node scripts/PrerenderService.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts test --passWithNoTests",
-    "images:avif": "node scripts/generate-photo-avif.js",
+    "images:avif": "node scripts/PhotoAVIFService.js",
     "eject": "react-scripts eject"
   },
   "browserslist": {
@@ -67,10 +67,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.1",
-    "@testing-library/user-event": "^13.5.0",
     "autoprefixer": "^10.4.23",
     "cross-env": "^10.1.0",
     "esbuild": "^0.28.2",

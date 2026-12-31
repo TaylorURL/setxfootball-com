@@ -87,7 +87,11 @@ const RegistrationCard = ({
         </Alert>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-10 gap-y-8 p-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Off while saving: the form closes when the save ends, and anything typed would go. */}
+      <fieldset
+        disabled={saving}
+        className="grid min-w-0 grid-cols-1 gap-x-10 gap-y-8 p-6 md:grid-cols-2 lg:grid-cols-3"
+      >
         <InfoGroup icon={Trophy} title="Camper">
           {isEditing ? (
             <div className="space-y-3">
@@ -270,7 +274,7 @@ const RegistrationCard = ({
             width="w-28"
           />
         </InfoGroup>
-      </div>
+      </fieldset>
     </SpotlightCard>
   );
 };

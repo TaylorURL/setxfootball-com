@@ -1,6 +1,6 @@
 import MarketingPage from "../../components/layout/MarketingPage";
-import GallerySection from "../../components/marketing/sections/GallerySection";
-import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import GallerySection from "./parts/GallerySection";
+import JoinCallout from "../../components/marketing/JoinCallout";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";

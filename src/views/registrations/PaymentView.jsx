@@ -5,7 +5,10 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, Copy, Check, DollarSign } from "lucide-react";
 import { Field, Input, Alert } from "@bradley-t-t/sunday-design-system";
 import MarketingPage from "../../components/layout/MarketingPage";
-import RegistrationService from "../../services/registrations/RegistrationService";
+import RegistrationService, {
+  isOutOfReach,
+  isStaleWrite,
+} from "../../services/registrations/RegistrationService";
 import { CASHAPP_USERNAME, SHIRT_PRICE } from "../../constants/camps/CampConstants";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
@@ -23,6 +26,11 @@ const SUMMARY_FIELDS = [
   { label: "Parent", key: "parent_name" },
 ];
 
+const SAVE_FAILED = "Failed to save CashApp info. Please try again.";
+const OUT_OF_REACH =
+  "CashApp info can’t be saved to this sign-up from here. Use an account with the parent email to add it from your dashboard, or contact us.";
+const NO_LONGER_EDITABLE = "This sign-up can no longer be edited. Contact us for changes.";
+
 const SummaryRow = ({ label, value }) => (
   <div className="flex items-center justify-between gap-4 border-t border-ds-border py-3.5">
     <span className="body-copy text-[15px] text-ds-text-muted">{label}</span>
@@ -33,40 +41,69 @@ const SummaryRow = ({ label, value }) => (
 const PaymentView = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [registration, setRegistration] = useState(null);
-  const [cashappUsername, setCashappUsername] = useState("");
+  const [registration, setRegistration] = useState(location.state?.registration ?? null);
+  const [cashappUsername, setCashappUsername] = useState(registration?.cashapp_username || "");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const [copied, setCopied] = useState(false);
   const copyResetRef = useRef(null);
+  const openRef = useRef(true);
 
   // Kept so the 2-second reset can be cancelled if the page closes first.
-  useEffect(() => () => clearTimeout(copyResetRef.current), []);
+  useEffect(() => {
+    openRef.current = true;
+    return () => {
+      openRef.current = false;
+      clearTimeout(copyResetRef.current);
+    };
+  }, []);
 
   useEffect(() => {
-    const regData = location.state?.registration;
-    if (!regData) {
-      navigate("/");
-      return;
-    }
-    setRegistration(regData);
-    setCashappUsername(regData.cashapp_username || "");
-  }, [location.state, navigate]);
+    if (!registration) navigate("/");
+  }, [registration, navigate]);
+
+  // Router state outlives a reload, so the page comes back knowing what it saw and sent.
+  // Skipped once the page is closed, or a late reply would pull the visitor back to it.
+  const remember = (seen, sentCashapp) => {
+    if (!openRef.current) return;
+    setRegistration(seen);
+    navigate(".", {
+      replace: true,
+      state: { ...location.state, registration: seen, sentCashapp },
+    });
+  };
 
   const handleSaveCashApp = async () => {
     if (!cashappUsername.trim() || !registration) return;
     setSaving(true);
     setSaveError(null);
+    const sentBefore = location.state?.sentCashapp ?? [];
+    // Remembered before it is sent, since the reply may never come.
+    remember(registration, [...new Set([...sentBefore, cashappUsername])]);
     try {
-      const { error } = await RegistrationService.updateCashAppUsername(
-        registration.id,
+      const { data: current, error } = await RegistrationService.updateCashAppUsername(
+        registration,
         cashappUsername,
+        sentBefore,
       );
-      if (error) throw error;
-      setSaved(true);
+      const onFile = current?.cashapp_username ?? null;
+      if (!error) {
+        remember({ ...registration, cashapp_username: cashappUsername }, []);
+        setSaved(true);
+      } else if (isStaleWrite(error) && current) {
+        const changedElsewhere = onFile !== (registration.cashapp_username ?? null);
+        if (changedElsewhere) remember({ ...registration, cashapp_username: onFile }, []);
+        setSaveError(
+          changedElsewhere
+            ? `This sign-up now has ${onFile ? `“${onFile}”` : "no CashApp info"} on file. Save again to replace it with yours.`
+            : NO_LONGER_EDITABLE,
+        );
+      } else {
+        setSaveError(isOutOfReach(error) ? OUT_OF_REACH : SAVE_FAILED);
+      }
     } catch {
-      setSaveError("Failed to save CashApp info. Please try again.");
+      setSaveError(SAVE_FAILED);
     } finally {
       setSaving(false);
     }
@@ -140,6 +177,13 @@ const PaymentView = () => {
             <p className="body-copy mt-5 max-w-xl text-lg text-ds-text-muted">
               Thanks for signing up for SETX Football Camp. See you on the field.
             </p>
+            {location.state?.changesLeftOut && (
+              <Alert tone="warning" className="mt-6">
+                Your camper was already signed up with the details below, and the changes you made
+                after that are not included. To change them, use an account with{" "}
+                {registration.parent_email}, or contact us.
+              </Alert>
+            )}
           </div>
 
           <AnimatedContent as="div" className="mt-10 space-y-6" distance={40} duration={0.7}>
@@ -218,7 +262,7 @@ const PaymentView = () => {
                     leading={<DollarSign />}
                     autoComplete="off"
                     aria-invalid={saveError ? true : undefined}
-                    disabled={saved}
+                    disabled={saved || saving}
                   />
                 </Field>
                 <button

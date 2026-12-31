@@ -1,6 +1,6 @@
 // Found by email, not user id, so a sign-up made before the account still shows.
 // RegistrationService.canEdit decides the edit window; this page doesn't measure it.
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Trophy, Inbox, ArrowRight } from "lucide-react";
 import {
@@ -17,15 +17,21 @@ import DashboardShell from "../../components/layout/DashboardShell";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { useAuth } from "../../hooks/auth/useAuth";
-import RegistrationService from "../../services/registrations/RegistrationService";
+import RegistrationService, {
+  isStaleWrite,
+} from "../../services/registrations/RegistrationService";
 import { SHIRT_PRICE } from "../../constants/camps/CampConstants";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import { LoadingRegion } from "../../components/ui/Skeleton";
+import LoadErrorAlert from "../../components/ui/LoadErrorAlert";
+import LoadErrorPanel from "../../components/ui/LoadErrorPanel";
 import { SplitText } from "../../components/reactbits";
 import RegistrationCard from "./parts/RegistrationCard";
 
 // Stands in for a registration while loading, so the real card renders with empty values.
 const AWAITED = {};
+
+const STALE_MESSAGE = "This sign-up changed or can no longer be edited.";
 
 const DashboardHeader = () => (
   <header>
@@ -59,7 +65,11 @@ const DashboardView = () => {
   const { user } = useAuth();
   const [registrations, setRegistrations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const latestLoadRef = useRef(0);
   const [editingId, setEditingId] = useState(null);
+  // The row as it was when its form opened; a save is checked against it.
+  const [editingRow, setEditingRow] = useState(null);
   const [editForm, setEditForm] = useState({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -72,19 +82,40 @@ const DashboardView = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A failed read keeps the list already shown. Returns whether the newest list is on screen.
   const loadRegistrations = async () => {
+    latestLoadRef.current += 1;
+    const thisLoad = latestLoadRef.current;
+    let failed = false;
     try {
-      const { data } = await RegistrationService.getRegistrationsByEmail(user.email);
-      setRegistrations(data || []);
+      const { data, error: readError } = await RegistrationService.getRegistrationsByEmail(
+        user.email,
+      );
+      if (readError) throw readError;
+      if (thisLoad === latestLoadRef.current) setRegistrations(data);
     } catch {
-      setError("Failed to load registrations");
-    } finally {
+      failed = true;
+    }
+    if (thisLoad === latestLoadRef.current) {
+      setLoadFailed(failed);
       setLoading(false);
     }
+    return !failed;
+  };
+
+  const retryLoad = () => {
+    setLoading(registrations.length === 0);
+    loadRegistrations();
+  };
+
+  const showStale = async () => {
+    const latestShown = await loadRegistrations();
+    setError(latestShown ? `${STALE_MESSAGE} The latest version is shown below.` : STALE_MESSAGE);
   };
 
   const startEditing = (registration) => {
     setEditingId(registration.id);
+    setEditingRow(registration);
     setEditForm({
       kid_name: registration.kid_name,
       age: registration.age,
@@ -112,8 +143,11 @@ const DashboardView = () => {
 
   const setEditField = (name, value) => setEditForm((prev) => ({ ...prev, [name]: value }));
 
-  const saveEdit = async (id) => {
+  // While `saving` is set every card's edit controls are off, so the form that closes at the
+  // end is the one that was saved, with nothing typed since.
+  const saveEdit = async (registration) => {
     setSaving(true);
+    setError("");
     try {
       const updates = {
         kid_name: editForm.kid_name,
@@ -129,26 +163,42 @@ const DashboardView = () => {
         emergency_relation: editForm.emergency_relation,
         cashapp_username: editForm.cashapp_username || null,
       };
-      const { error: updateError } = await RegistrationService.updateRegistration(id, updates);
+      const { data: savedRow, error: updateError } = await RegistrationService.updateRegistration(
+        registration,
+        updates,
+      );
       if (updateError) throw updateError;
-      await loadRegistrations();
+      // Shown from the reply, so a failed reload can't leave the old details on screen.
+      setRegistrations((rows) => rows.map((row) => (row.id === savedRow.id ? savedRow : row)));
       cancelEditing();
-    } catch {
-      setError("Failed to update registration");
+      loadRegistrations();
+    } catch (updateFailure) {
+      if (isStaleWrite(updateFailure)) {
+        await showStale();
+        cancelEditing();
+      } else {
+        setError("Failed to update registration");
+      }
     } finally {
       setSaving(false);
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (registration) => {
     setDeleting(true);
     try {
-      const { error: deleteError } = await RegistrationService.deleteRegistration(id);
+      const { error: deleteError } = await RegistrationService.deleteRegistration(registration);
       if (deleteError) throw deleteError;
       setConfirmDelete(null);
-      await loadRegistrations();
-    } catch {
-      setError("Failed to delete registration");
+      setRegistrations((rows) => rows.filter((row) => row.id !== registration.id));
+      loadRegistrations();
+    } catch (deleteFailure) {
+      if (isStaleWrite(deleteFailure)) {
+        setConfirmDelete(null);
+        await showStale();
+      } else {
+        setError("Failed to delete registration");
+      }
     } finally {
       setDeleting(false);
     }
@@ -166,12 +216,21 @@ const DashboardView = () => {
               {error}
             </Alert>
           )}
+          {loadFailed && registrations.length > 0 && (
+            <LoadErrorAlert onRetry={retryLoad}>
+              Failed to refresh your sign-ups. The list may be out of date.
+            </LoadErrorAlert>
+          )}
         </div>
 
         {loading ? (
           <LoadingRegion label="Loading your sign-ups" className="mt-10">
             <RegistrationCard reg={AWAITED} loading />
           </LoadingRegion>
+        ) : loadFailed && registrations.length === 0 ? (
+          <LoadErrorPanel title="Your sign-ups didn’t load" onRetry={retryLoad}>
+            Failed to load your roster. Check your connection and try again.
+          </LoadErrorPanel>
         ) : registrations.length === 0 ? (
           <EmptyDashboard />
         ) : (
@@ -183,7 +242,7 @@ const DashboardView = () => {
                 isEditing={editingId === reg.id}
                 editForm={editForm}
                 saving={saving}
-                onSave={() => saveEdit(reg.id)}
+                onSave={() => saveEdit(editingRow)}
                 onCancel={cancelEditing}
                 onEdit={() => startEditing(reg)}
                 onDelete={() => setConfirmDelete(reg)}
@@ -216,7 +275,7 @@ const DashboardView = () => {
               variant="danger"
               className="control"
               loading={deleting}
-              onClick={() => handleDelete(confirmDelete.id)}
+              onClick={() => handleDelete(confirmDelete)}
             >
               Delete
             </Button>

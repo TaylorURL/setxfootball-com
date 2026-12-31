@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 106,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "scripts/BundleStartService.js": "its reload also needs the mark to read back, the same guard as ChunkReloadService",
+    "src/components/reactbits/AnimatedContent.jsx": "looks its tag up instead of making it, so an input inside keeps focus",
+    "src/components/ui/LoadErrorPanel.jsx": "a component because the dashboard and the staff panel both use it, as they do LoadErrorAlert",
+    "review 8, dashboard edit form": "accepted; controls and fields are off while a save runs, simpler than numbering each opening",
+    "review 7, failed reads": "accepted; an error with Try Again on the dashboard, the staff list and the season list",
+    "review 6, edited retry": "accepted; one id until a sign-up is saved, and the payment page says when later changes were left out",
+    "review 5, export during a season switch": "accepted; rows carry their season and Export is off until that season's are loaded",
+    "review 4, refused mark-paid": "accepted; the staff panel says why, in the danger alert the dashboard uses",
+    "review 3, CashApp save": "accepted; the page remembers what it sent in router state, so its own lost save counts as its own and any other change is shown before it can be replaced; its field also kept only the first key typed, because AnimatedContent remounted its children each render",
+    "review 2, library download": "accepted; a failed download is dropped so the next call asks again",
+    "review 1, chunk reload": "accepted; the mark clears in the page loader and a reload needs it to read back, in ChunkReloadService",
+    "ralph loop": "rounds were run directly against the three end conditions",
+    "src/context/auth/AuthContext.jsx": "no guard; a late session check changes only what is shown",
+    ".github/workflows/ci.yml": "the same file in every repo, changed only from the shared source, so its header stays",
+    "api/version.js": "Vercel serves it at the address its path spells",
+    "middleware.js": "Vercel looks this name up at the repo top",
+    "scripts/PrerenderRouteUtility.jsx": "a utility because it turns a route into markup; the other scripts run jobs and are services",
+    "@testing-library packages": "removed; no test uses them",
+    "src/utils/seo/__tests__/StructuredDataUtility.test.js": "kept; bad search markup and duplicate or missing page titles fail silently without it",
+    "src/services/exports/TextFileDownloadService.js": "split from CSVUtility because it acts on the page and is not a pure helper",
+    "src/components/reactbits": "kept together though some pieces have one user, because it is one set adapted from one library",
+    "views/home/parts and views/camps/parts": "sections only one view uses moved out of components/marketing; JoinCallout stays a component because several views use it"
+  },
+  "misses": []
+}

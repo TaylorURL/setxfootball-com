@@ -19,7 +19,9 @@ const AnimatedContent = ({
   className,
   ...rest
 }) => {
-  const MotionTag = motion(as);
+  // Looked up, not made with motion(as): a new component each render remounts the children, and
+  // an input inside loses focus at every key.
+  const MotionTag = motion[as];
   const { key, sign } = AXIS[direction] ?? AXIS.up;
   const hidden = { opacity: 0, [key]: sign * distance, ...(scale ? { scale: 0.94 } : null) };
   const visible = { opacity: 1, x: 0, y: 0, ...(scale ? { scale: 1 } : null) };

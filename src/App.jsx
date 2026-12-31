@@ -8,6 +8,7 @@ import SkipLink from "./components/layout/SkipLink";
 import ProtectedRoute from "./components/app-shell/ProtectedRoute";
 import Skeleton, { LoadingRegion } from "./components/ui/Skeleton";
 import { ClickSpark } from "./components/reactbits";
+import { clearChunkReload } from "./services/assets/ChunkReloadService";
 
 // A loaded page resolves synchronously, or `lazy` suspends during hydration and React
 // throws away the prerendered markup.
@@ -17,6 +18,7 @@ const page = (load) => {
     if (held) return { then: (resolve) => resolve(held) };
     return load().then((module) => {
       held = module;
+      clearChunkReload();
       return module;
     });
   };

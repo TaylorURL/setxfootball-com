@@ -15,9 +15,13 @@ export const getSupabase = () => {
         ),
       );
     }
-    pending = import("@supabase/supabase-js").then(({ createClient }) =>
-      createClient(supabaseUrl, supabaseKey),
-    );
+    pending = import("@supabase/supabase-js")
+      .then(({ createClient }) => createClient(supabaseUrl, supabaseKey))
+      .catch((error) => {
+        // Dropped so the next call downloads again; a kept failure would last the whole visit.
+        pending = null;
+        throw error;
+      });
   }
   return pending;
 };

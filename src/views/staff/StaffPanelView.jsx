@@ -11,17 +11,20 @@ import {
   Download,
   Inbox,
 } from "lucide-react";
-import { Field, Input, Select } from "@bradley-t-t/sunday-design-system";
+import { Alert, Field, Input, Select } from "@bradley-t-t/sunday-design-system";
 import DashboardShell from "../../components/layout/DashboardShell";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import { useStaffRegistrations } from "../../hooks/registrations/useStaffRegistrations";
 import { formatDate, formatCurrency } from "../../utils/formatting/FormatUtility";
-import { toCsv, downloadTextFile } from "../../utils/exports/CSVUtility";
+import { toCsv } from "../../utils/exports/CSVUtility";
+import { downloadTextFile } from "../../services/exports/TextFileDownloadService";
 import StaffRegistrationsTable from "./parts/StaffRegistrationsTable";
 import StaffRegistrationCards from "./parts/StaffRegistrationCards";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
 import { LoadingRegion } from "../../components/ui/Skeleton";
+import LoadErrorAlert from "../../components/ui/LoadErrorAlert";
+import LoadErrorPanel from "../../components/ui/LoadErrorPanel";
 import { SplitText, CountUp } from "../../components/reactbits";
 
 const CSV_HEADERS = [
@@ -92,12 +95,18 @@ const StaffPanelView = () => {
     selectedYear,
     setSelectedYear,
     loading,
+    hasRows,
+    loadFailed,
+    yearsFailed,
+    retryLoad,
     searchTerm,
     setSearchTerm,
     paymentFilter,
     setPaymentFilter,
     updatingPayment,
     togglePayment,
+    paymentError,
+    clearPaymentError,
   } = useStaffRegistrations();
   const [expandedRows, setExpandedRows] = useState(new Set());
 
@@ -119,7 +128,7 @@ const StaffPanelView = () => {
     { icon: Clock, label: "Pending", value: stats.pending },
     { icon: DollarSign, label: "Collected", value: formatCurrency(stats.paidRevenue) },
     { icon: DollarSign, label: "Expected", value: formatCurrency(stats.totalRevenue) },
-  ];
+  ].map((card) => (hasRows ? card : { ...card, value: "–" }));
 
   return (
     <DashboardShell active="staff">
@@ -177,6 +186,7 @@ const StaffPanelView = () => {
               <button
                 type="button"
                 onClick={exportToCSV}
+                disabled={loading || !hasRows}
                 className={actionClass({ className: "shrink-0" })}
               >
                 <Download className="h-4 w-4" aria-hidden="true" /> Export
@@ -185,10 +195,32 @@ const StaffPanelView = () => {
           </div>
         </div>
 
+        <div role="status" aria-live="polite">
+          {paymentError && (
+            <Alert tone="danger" className="mt-6" onDismiss={clearPaymentError}>
+              {paymentError}
+            </Alert>
+          )}
+          {hasRows && loadFailed ? (
+            <LoadErrorAlert onRetry={retryLoad}>
+              Failed to refresh the sign-ups. The list may be out of date.
+            </LoadErrorAlert>
+          ) : (
+            hasRows &&
+            yearsFailed && (
+              <LoadErrorAlert onRetry={retryLoad}>Failed to load every season.</LoadErrorAlert>
+            )
+          )}
+        </div>
+
         {loading ? (
           <LoadingRegion label="Loading the roster" className="mt-8">
             <StaffRegistrationsTable loading groups={[]} expandedRows={expandedRows} />
           </LoadingRegion>
+        ) : !hasRows ? (
+          <LoadErrorPanel title="Sign-ups didn’t load" onRetry={retryLoad}>
+            Failed to load the sign-ups for {selectedYear}. Check your connection and try again.
+          </LoadErrorPanel>
         ) : grouped.length === 0 ? (
           <div className="mt-8 rounded-ds-lg border-rule border-dashed border-ds-border-strong bg-ds-bg-elevated p-12 text-center">
             <Inbox className="mx-auto h-7 w-7 text-ds-text-faint" aria-hidden="true" />

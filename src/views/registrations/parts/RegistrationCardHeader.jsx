@@ -71,6 +71,7 @@ const RegistrationCardHeader = ({
           <button
             type="button"
             onClick={onCancel}
+            disabled={saving}
             className={actionClass({ tone: "outline", size: "sm" })}
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" /> Cancel
@@ -82,6 +83,7 @@ const RegistrationCardHeader = ({
             <button
               type="button"
               onClick={onEdit}
+              disabled={saving}
               className={actionClass({ tone: "outline", size: "sm" })}
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
@@ -90,6 +92,7 @@ const RegistrationCardHeader = ({
           <button
             type="button"
             onClick={onDelete}
+            disabled={saving}
             className={actionClass({ tone: "danger", size: "sm" })}
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete

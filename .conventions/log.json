@@ -1,0 +1,221 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "4c25b9787204 md-files:16f661f9ab16",
+    "README.md": "e45b13bbf165",
+    "eslint.config.js": "857d6305b12e",
+    "middleware.js": "dc2187fa2fca",
+    "postcss.config.js": "fa650b380adf",
+    "scripts/BundleStartService.js": "3ffb2be7cb9d shared-state:1ec5331034ba",
+    "scripts/ChunkPreloadService.js": "23be00052d06 shared-state:ed29a83dc629",
+    "scripts/HeroPreloadService.js": "3a9cd332a2b5 shared-state:cbd8b1135f05",
+    "scripts/PhotoAVIFService.js": "1bd6040edc60",
+    "scripts/PrerenderRouteUtility.jsx": "2dba979f262d",
+    "scripts/PrerenderService.js": "26b66a37c5f6 shared-state:d077b76cffee",
+    "scripts/RemoteFontRemovalService.js": "1231110957ee shared-state:fe3e9ff8ddef",
+    "src/App.jsx": "29f630c41a45",
+    "src/components/app-shell/ErrorBoundary.jsx": "7e83a449f663",
+    "src/components/app-shell/ProtectedRoute.jsx": "5bb00207ed50",
+    "src/components/app-shell/Root.jsx": "efd902b0f8f9",
+    "src/components/app-shell/RouteFocus.jsx": "2c5df97197fc",
+    "src/components/layout/BrandMark.jsx": "fdbb2d268793",
+    "src/components/layout/DashboardShell.jsx": "a9ad2c3b44ce",
+    "src/components/layout/Footer.jsx": "fa1613bef451",
+    "src/components/layout/LegalPage.jsx": "90b1e63e2747",
+    "src/components/layout/MarketingPage.jsx": "19caac1dbf97",
+    "src/components/layout/Navbar.jsx": "3b5e0500dc1d",
+    "src/components/layout/SkipLink.jsx": "a0226a7ab962",
+    "src/components/marketing/JoinCallout.jsx": "4f1ffbb6c2bc",
+    "src/components/marketing/Reveal.jsx": "fc8b8f296dd9",
+    "src/components/marketing/SectionIntro.jsx": "a8afe6df7809",
+    "src/components/reactbits/AnimatedContent.jsx": "80c59c4e90cd",
+    "src/components/reactbits/BlurText.jsx": "7205eff8431c",
+    "src/components/reactbits/ClickSpark.jsx": "d6f95b4a6726",
+    "src/components/reactbits/CountUp.jsx": "442dfafc940d",
+    "src/components/reactbits/FadeContent.jsx": "7b1de85e803e",
+    "src/components/reactbits/ScrollReveal.jsx": "303647117b98",
+    "src/components/reactbits/SplitText.jsx": "b5147a2fce4a",
+    "src/components/reactbits/SpotlightCard.jsx": "9ed52ed883d8",
+    "src/components/reactbits/index.js": "29fab53594b4",
+    "src/components/seo/Breadcrumbs.jsx": "37e391e91d64",
+    "src/components/seo/JSONLD.jsx": "ab5c4c22e1c8",
+    "src/components/seo/SEO.jsx": "9bc8a7590b4d",
+    "src/components/ui/CampIcon.jsx": "3bd2f2dd174f",
+    "src/components/ui/LoadErrorAlert.jsx": "e9066a2768a7",
+    "src/components/ui/LoadErrorPanel.jsx": "44d6d9be2849",
+    "src/components/ui/Photo.jsx": "25aac801cdf3",
+    "src/components/ui/Skeleton.jsx": "da9ed445a9dc",
+    "src/constants/analytics/SundayAnalyticsConstants.js": "76f3f1b58f25",
+    "src/constants/camps/CampConstants.js": "e475746df679",
+    "src/constants/camps/CampContentConstants.js": "f75185300097",
+    "src/constants/legal/TermsConstants.js": "53c96fe54d0b",
+    "src/constants/navigation/NavigationConstants.js": "7f5d385a5137",
+    "src/constants/registrations/RegistrationConstants.js": "ce3766e242a5",
+    "src/constants/seo/SEOConstants.js": "735dd22c4aa1",
+    "src/context/analytics/SundayAnalyticsContext.jsx": "e31d6eafa97f",
+    "src/context/auth/AuthContext.jsx": "8838d25b2cb4",
+    "src/hooks/auth/useAuth.js": "d19bfa79980c",
+    "src/hooks/motion/useScrollReveal.js": "5177d870208e",
+    "src/hooks/registrations/useStaffRegistrations.js": "f2ebef7126e6",
+    "src/index.js": "ac4dd77ff2c9",
+    "src/services/analytics/SundayAnalyticsCollectService.js": "8dbd2264cdda",
+    "src/services/analytics/SundayAnalyticsHistoryService.js": "b40700d38023",
+    "src/services/analytics/SundayAnalyticsSessionService.js": "dcca1d3efda3",
+    "src/services/analytics/SundayAnalyticsTransportService.js": "9489a12b9f18",
+    "src/services/analytics/WebVitalsService.js": "dbd197f23dc1",
+    "src/services/assets/AssetRecoveryService.js": "13000b1cb337",
+    "src/services/assets/ChunkReloadService.js": "8750f66e5eca shared-state:ebeca2fd01aa",
+    "src/services/auth/AuthService.js": "93bc4011bdce",
+    "src/services/errors/ErrorReporterService.js": "54f54aea3156",
+    "src/services/exports/TextFileDownloadService.js": "4c2817cb78d8",
+    "src/services/registrations/RegistrationService.js": "70a30db35291",
+    "src/services/supabase/SupabaseService.js": "a91bb62bf3bf",
+    "src/utils/exports/CSVUtility.js": "52df7dcd9f64",
+    "src/utils/formatting/FormatUtility.js": "9f81465e5903",
+    "src/utils/marketing/SurfaceUtility.js": "463a2157c5f7",
+    "src/utils/registrations/RegistrationGroupingUtility.js": "457f38d0aaa9",
+    "src/utils/registrations/ShirtOrderUtility.js": "ceb35d87f206",
+    "src/utils/seo/StructuredDataUtility.js": "ad4f639c7ff9",
+    "src/utils/seo/__tests__/StructuredDataUtility.test.js": "22b609ef9080 tests:4e529d96f372",
+    "src/utils/ui/ActionClassUtility.js": "da3ce2a8155a",
+    "src/views/auth/AuthView.jsx": "c52d002ea45a",
+    "src/views/camps/AboutView.jsx": "c86578a56b37",
+    "src/views/camps/ContactView.jsx": "cc242500444e",
+    "src/views/camps/DesignView.jsx": "05271fefd9ed",
+    "src/views/camps/GalleryView.jsx": "4c4a217b2c31",
+    "src/views/camps/SponsorsView.jsx": "fcf862862721",
+    "src/views/camps/parts/CoachesSection.jsx": "977b66119904",
+    "src/views/camps/parts/DifferentiatorSection.jsx": "b68faa5dacfa",
+    "src/views/camps/parts/FAQSection.jsx": "16a262e6b0fa",
+    "src/views/camps/parts/GallerySection.jsx": "40f36707e650",
+    "src/views/camps/parts/SponsorsSection.jsx": "2c9e738cbf28",
+    "src/views/camps/parts/StorySection.jsx": "c2f043201eca",
+    "src/views/errors/NotFoundView.jsx": "d9d7f4721d9b",
+    "src/views/home/HomeView.jsx": "8e14574204ee",
+    "src/views/home/parts/HeroSection.jsx": "f309432c6340",
+    "src/views/home/parts/PerksSection.jsx": "d90797e09303",
+    "src/views/home/parts/PlaybookSection.jsx": "e70a57a74ebd",
+    "src/views/legal/PrivacyView.jsx": "49ae2b78b976",
+    "src/views/legal/TermsView.jsx": "1dcb26528adf",
+    "src/views/registrations/DashboardView.jsx": "efcbaeb49220",
+    "src/views/registrations/PaymentView.jsx": "e94e40605e61",
+    "src/views/registrations/RegisterView.jsx": "8df2f823c8e8",
+    "src/views/registrations/parts/RegistrationCard.jsx": "cca1bb259928",
+    "src/views/registrations/parts/RegistrationCardHeader.jsx": "f710a87238ab",
+    "src/views/registrations/parts/RegistrationForm.jsx": "aa4846b7996d",
+    "src/views/staff/StaffPanelView.jsx": "08bbd001718b",
+    "src/views/staff/parts/OrderLine.jsx": "6e11b3afe1a4",
+    "src/views/staff/parts/PaymentToggle.jsx": "a2077bf2c38a",
+    "src/views/staff/parts/StaffRegistrationCards.jsx": "05b6c4042a31",
+    "src/views/staff/parts/StaffRegistrationDetail.jsx": "23e5a46c6904",
+    "src/views/staff/parts/StaffRegistrationsTable.jsx": "89e7584d24f8",
+    "tailwind.config.js": "fb1147a34732"
+  },
+  "states": {
+    "camp_registrations row": {
+      "writers": "src/services/registrations/RegistrationService.js",
+      "guard": "updates and deletes match the updated_at, payment_status and total_cost the caller read, src/services/registrations/RegistrationService.js:42; a refused CashApp save reads the row and accepts its own earlier value, src/services/registrations/RegistrationService.js:159; one id until a sign-up is saved, src/views/registrations/parts/RegistrationForm.jsx:149",
+      "verdict": "guarded"
+    },
+    "staff registrations list": {
+      "writers": "src/hooks/registrations/useStaffRegistrations.js",
+      "guard": "only the newest load writes, src/hooks/registrations/useStaffRegistrations.js:63; the rows carry their year and show only under it, src/hooks/registrations/useStaffRegistrations.js:50",
+      "verdict": "guarded"
+    },
+    "dashboard edit form": {
+      "writers": "src/views/registrations/DashboardView.jsx",
+      "guard": "Edit, Cancel, Delete and every field are off while a save runs, src/views/registrations/parts/RegistrationCard.jsx:92",
+      "verdict": "guarded"
+    },
+    "dashboard registrations list": {
+      "writers": "src/views/registrations/DashboardView.jsx",
+      "guard": "only the newest load writes and a failed one keeps the list, src/views/registrations/DashboardView.jsx:95",
+      "verdict": "guarded"
+    },
+    "signed-in user and profile": {
+      "writers": "src/context/auth/AuthContext.jsx",
+      "guard": "display only: the session itself is stored by Supabase and the database checks each request",
+      "verdict": "harmless"
+    },
+    "user_profiles role": {
+      "writers": "src/services/auth/AuthService.js",
+      "guard": "nothing in the app calls it, and it sets a fixed value",
+      "verdict": "harmless"
+    },
+    "pause answer": {
+      "writers": "middleware.js",
+      "guard": "either answer is current and lasts a minute",
+      "verdict": "harmless"
+    },
+    "Supabase client": {
+      "writers": "src/services/supabase/SupabaseService.js",
+      "guard": "the promise is stored with no await before it, so both share it; a failure drops it, src/services/supabase/SupabaseService.js:22",
+      "verdict": "guarded"
+    },
+    "analytics session id": {
+      "writers": "src/services/analytics/SundayAnalyticsSessionService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "analytics last path": {
+      "writers": "src/context/analytics/SundayAnalyticsContext.jsx",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "history methods": {
+      "writers": "src/services/analytics/SundayAnalyticsHistoryService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "chunk reload flag": {
+      "writers": "src/services/assets/ChunkReloadService.js, scripts/BundleStartService.js",
+      "guard": "cleared only once a page chunk has loaded, src/App.jsx:21; no reload unless the mark reads back, here and in the page script, src/services/assets/ChunkReloadService.js:20",
+      "verdict": "guarded"
+    },
+    "error reporter counters and console switch": {
+      "writers": "src/services/errors/ErrorReporterService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "asset retry counters": {
+      "writers": "src/services/assets/AssetRecoveryService.js",
+      "guard": "each step checks the element before asking again and one cap covers all",
+      "verdict": "harmless"
+    },
+    "click sparks": {
+      "writers": "src/components/reactbits/ClickSpark.jsx",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "build output": {
+      "writers": "scripts/RemoteFontRemovalService.js, scripts/HeroPreloadService.js, scripts/ChunkPreloadService.js, scripts/BundleStartService.js, scripts/PrerenderService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "AVIF photos": {
+      "writers": "scripts/PhotoAVIFService.js",
+      "guard": "none needed",
+      "verdict": "one writer"
+    },
+    "payment page router state": {
+      "writers": "src/views/registrations/PaymentView.jsx",
+      "guard": "skipped once the page is closed, src/views/registrations/PaymentView.jsx:69",
+      "verdict": "guarded"
+    }
+  },
+  "kept": {
+    "api": "b58ecfe5f653"
+  },
+  "misses": [],
+  "seal": "cfa1072969eb"
+}

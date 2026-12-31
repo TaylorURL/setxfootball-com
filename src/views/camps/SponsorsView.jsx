@@ -1,6 +1,6 @@
 import MarketingPage from "../../components/layout/MarketingPage";
-import SponsorsSection from "../../components/marketing/sections/SponsorsSection";
-import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import SponsorsSection from "./parts/SponsorsSection";
+import JoinCallout from "../../components/marketing/JoinCallout";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";

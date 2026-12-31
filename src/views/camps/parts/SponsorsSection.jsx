@@ -1,9 +1,9 @@
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { SPONSORS, SPONSOR_NOTES } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { SplitText } from "../../reactbits";
-import Photo from "../../ui/Photo";
+import { SplitText } from "../../../components/reactbits";
+import Photo from "../../../components/ui/Photo";
 import { actionClass } from "../../../utils/ui/ActionClassUtility";
 import { CAMP_PHONE } from "../../../constants/camps/CampConstants";
 

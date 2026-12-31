@@ -1,7 +1,7 @@
-import Reveal from "../Reveal";
+import Reveal from "../../../components/marketing/Reveal";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { ScrollReveal } from "../../reactbits";
-import CampIcon from "../../ui/CampIcon";
+import { ScrollReveal } from "../../../components/reactbits";
+import CampIcon from "../../../components/ui/CampIcon";
 
 const DifferentiatorSection = ({ surface }) => (
   <section
