@@ -22,7 +22,9 @@ import {
   IconButton,
   Alert,
 } from "@bradley-t-t/sunday-design-system";
-import RegistrationService from "../../../services/registrations/RegistrationService";
+import RegistrationService, {
+  isKnownRefusal,
+} from "../../../services/registrations/RegistrationService";
 import {
   SHIRT_SIZES,
   SHIRT_PRICE,
@@ -76,6 +78,10 @@ const RegistrationForm = () => {
   const [submitResult, setSubmitResult] = useState(null);
   const [missingSizes, setMissingSizes] = useState([]);
   const shirtRefs = useRef({});
+  const resultRef = useRef(null);
+  // One id until a sign-up is saved, edits included: a failed try may have landed without its
+  // reply, and a new id would put the camper on the roster twice.
+  const attemptRef = useRef(null);
 
   const totalCost = formData.shirts.length * SHIRT_PRICE;
 
@@ -140,16 +146,44 @@ const RegistrationForm = () => {
     setSubmitResult(null);
 
     try {
-      const { data: registration, error } = await RegistrationService.createRegistration({
-        ...formData,
-        shirtSize: encodeShirtOrders(formData.shirts, formData.kidName),
-        shirtQuantity: formData.shirts.length,
-      });
+      const attempt = attemptRef.current ?? { id: crypto.randomUUID(), sent: [] };
+      attemptRef.current = attempt;
+      const row = RegistrationService.draftRegistration(
+        {
+          ...formData,
+          shirtSize: encodeShirtOrders(formData.shirts, formData.kidName),
+          shirtQuantity: formData.shirts.length,
+        },
+        null,
+        attempt.id,
+      );
+      const isThisRow = (sent) => JSON.stringify(sent) === JSON.stringify(row);
+      const sentBefore = attempt.sent;
+      if (!sentBefore.some(isThisRow)) attempt.sent = [...sentBefore, row];
+
+      const { error, alreadySaved } = await RegistrationService.createRegistration(row);
+      if (isKnownRefusal(error)) attempt.sent = sentBefore;
       if (error) throw error;
 
+      attemptRef.current = null;
       setFormData(buildFormReset());
       setMissingSizes([]);
-      navigate("/payment", { state: { registration } });
+
+      // With two different tries behind it, nothing here can tell which one was saved.
+      if (alreadySaved && sentBefore.length > 1) {
+        setSubmitResult({
+          success: true,
+          message:
+            "Your camper is already on the roster from an earlier try, and this one was not added. To check the details, use an account with the parent email you entered, or contact us.",
+        });
+        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const registration = alreadySaved ? sentBefore[0] : row;
+      navigate("/payment", {
+        state: { registration, changesLeftOut: !isThisRow(registration) },
+      });
     } catch {
       setSubmitResult({
         success: false,
@@ -163,7 +197,12 @@ const RegistrationForm = () => {
   return (
     <div className="card relative">
       {/* A live region, so the outcome is announced rather than only painted. */}
-      <div role="status" aria-live="polite" className={submitResult ? "p-7 pb-0" : undefined}>
+      <div
+        ref={resultRef}
+        role="status"
+        aria-live="polite"
+        className={submitResult ? "p-7 pb-0" : undefined}
+      >
         {submitResult && (
           <Alert tone={submitResult.success ? "positive" : "danger"}>{submitResult.message}</Alert>
         )}

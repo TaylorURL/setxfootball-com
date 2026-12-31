@@ -1,9 +1,8 @@
 // A chunk error means a deploy replaced the bundle this page points at: reload once
-// for the new page; the sessionStorage flag stops a reload loop.
+// for the new page. Any other error, or a second chunk error, shows the fallback.
 import { Component } from "react";
+import { reloadForChunk } from "../../services/assets/ChunkReloadService";
 import { actionClass } from "../../utils/ui/ActionClassUtility";
-
-const CHUNK_RELOAD_KEY = "chunk-reload-attempted";
 
 const isChunkLoadError = (error) => {
   if (!error) return false;
@@ -38,31 +37,8 @@ class ErrorBoundary extends Component {
     return { hasError: true };
   }
 
-  componentDidMount() {
-    // A clean mount clears the flag so a later deploy in this tab can reload again.
-    if (!this.state.hasError && typeof window !== "undefined") {
-      try {
-        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
-      } catch {
-        // sessionStorage can be blocked; ignore it.
-      }
-    }
-  }
-
   componentDidCatch(error, info) {
-    if (isChunkLoadError(error) && typeof window !== "undefined") {
-      let alreadyReloaded = false;
-      try {
-        alreadyReloaded = window.sessionStorage.getItem(CHUNK_RELOAD_KEY) === "1";
-        if (!alreadyReloaded) window.sessionStorage.setItem(CHUNK_RELOAD_KEY, "1");
-      } catch {
-        // Private mode blocks sessionStorage; reload anyway.
-      }
-      if (!alreadyReloaded) {
-        window.location.reload();
-        return;
-      }
-    }
+    if (isChunkLoadError(error) && reloadForChunk()) return;
     console.error("Render error:", error, info?.componentStack);
   }
 

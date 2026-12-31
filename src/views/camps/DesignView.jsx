@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import MarketingPage from "../../components/layout/MarketingPage";
 import Reveal from "../../components/marketing/Reveal";
 import SectionIntro from "../../components/marketing/SectionIntro";
-import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import JoinCallout from "../../components/marketing/JoinCallout";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";

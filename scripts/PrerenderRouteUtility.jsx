@@ -1,4 +1,4 @@
-// Bundled for Node by scripts/prerender.js; mounts the same Root and App as the browser, swapping only the router.
+// Bundled for Node by scripts/PrerenderService.js; mounts the same Root and App as the browser, swapping only the router.
 import { StaticRouter } from "react-router";
 import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";

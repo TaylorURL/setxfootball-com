@@ -1,8 +1,8 @@
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { COACHES } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import CampIcon from "../../ui/CampIcon";
+import CampIcon from "../../../components/ui/CampIcon";
 
 const CoachesSection = ({ surface = "navy" }) => (
   <section {...surfaceProps(surface)} className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">

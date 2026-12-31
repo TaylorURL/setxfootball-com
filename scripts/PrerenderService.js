@@ -51,7 +51,7 @@ const assetUrls = (manifest) => ({
 
 async function bundle(manifest, outfile) {
   await esbuild.build({
-    entryPoints: [path.join(__dirname, "prerender-entry.jsx")],
+    entryPoints: [path.join(__dirname, "PrerenderRouteUtility.jsx")],
     outfile,
     bundle: true,
     platform: "node",

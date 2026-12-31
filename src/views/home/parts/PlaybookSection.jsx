@@ -1,9 +1,9 @@
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { PLAYBOOK } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { SplitText, CountUp } from "../../reactbits";
-import CampIcon from "../../ui/CampIcon";
+import { SplitText, CountUp } from "../../../components/reactbits";
+import CampIcon from "../../../components/ui/CampIcon";
 
 const PlaybookSection = ({ surface = "navy" }) => (
   <section

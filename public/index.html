@@ -350,8 +350,8 @@
       <%= require("!!html-webpack-plugin/lib/loader.js?force=true!../src/services/errors/ErrorReporterService.js")({}) %>
     </script>
 
-    <!-- The prerendered markup starts at opacity 0, so a lost stylesheet means a blank page. Retry
-         once; if that fails, an !important rule lifts the opacity so the page reads unstyled. -->
+    <!-- The prerendered markup starts at opacity 0, so a lost stylesheet means a blank page. This
+         retries it and, meanwhile, lifts the opacity so the page reads unstyled. -->
     <script>
       <%= require("!!html-webpack-plugin/lib/loader.js?force=true!../src/services/assets/AssetRecoveryService.js")({}) %>
     </script>

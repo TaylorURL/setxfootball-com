@@ -1,9 +1,9 @@
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { CAMPER_PERKS } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { SplitText } from "../../reactbits";
-import CampIcon from "../../ui/CampIcon";
+import { SplitText } from "../../../components/reactbits";
+import CampIcon from "../../../components/ui/CampIcon";
 
 const PerksSection = ({ surface }) => (
   <section

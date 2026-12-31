@@ -5,7 +5,7 @@ import { DEFAULT_API_URL } from "../../constants/analytics/SundayAnalyticsConsta
 import { subscribeToRouteChanges } from "../../services/analytics/SundayAnalyticsHistoryService";
 import { sendHit } from "../../services/analytics/SundayAnalyticsTransportService";
 
-// Value is { track }; track records nothing, since the ingest stores pageviews only.
+// Value is { track }, a no-op so a track() call doesn't crash: the ingest stores pageviews only.
 export const SundayAnalyticsContext = createContext(null);
 
 // Mounting is enough: it hears route changes through history, with no router hook.
@@ -38,7 +38,6 @@ export function SundayAnalyticsProvider({ siteKey, apiUrl = DEFAULT_API_URL, chi
     };
   }, [siteKey, apiUrl]);
 
-  // A no-op: the ingest stores pageviews only. It exists so a track() call doesn't crash.
   const track = useCallback(() => {}, []);
 
   const api = useMemo(() => ({ track }), [track]);

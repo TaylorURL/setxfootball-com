@@ -1,9 +1,9 @@
 import MarketingPage from "../../components/layout/MarketingPage";
-import StorySection from "../../components/marketing/sections/StorySection";
-import CoachesSection from "../../components/marketing/sections/CoachesSection";
-import DifferentiatorSection from "../../components/marketing/sections/DifferentiatorSection";
-import FAQSection from "../../components/marketing/sections/FAQSection";
-import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import StorySection from "./parts/StorySection";
+import CoachesSection from "./parts/CoachesSection";
+import DifferentiatorSection from "./parts/DifferentiatorSection";
+import FAQSection from "./parts/FAQSection";
+import JoinCallout from "../../components/marketing/JoinCallout";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 import Breadcrumbs from "../../components/seo/Breadcrumbs";

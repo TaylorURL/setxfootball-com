@@ -1,8 +1,8 @@
 import MarketingPage from "../../components/layout/MarketingPage";
-import HeroSection from "../../components/marketing/sections/HeroSection";
-import PerksSection from "../../components/marketing/sections/PerksSection";
-import PlaybookSection from "../../components/marketing/sections/PlaybookSection";
-import JoinCallout from "../../components/marketing/sections/JoinCallout";
+import HeroSection from "./parts/HeroSection";
+import PerksSection from "./parts/PerksSection";
+import PlaybookSection from "./parts/PlaybookSection";
+import JoinCallout from "../../components/marketing/JoinCallout";
 import SEO from "../../components/seo/SEO";
 import { PAGE_SEO } from "../../constants/seo/SEOConstants";
 

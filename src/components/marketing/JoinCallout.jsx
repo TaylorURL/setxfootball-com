@@ -1,11 +1,11 @@
 // The price comes from CampConstants so it matches what the form charges.
 import { Link } from "react-router-dom";
-import Reveal from "../Reveal";
-import { SHIRT_PRICE, CAMP_SEASON } from "../../../constants/camps/CampConstants";
-import { REGISTER_PATH } from "../../../constants/navigation/NavigationConstants";
-import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import { actionClass } from "../../../utils/ui/ActionClassUtility";
-import CampIcon from "../../ui/CampIcon";
+import Reveal from "./Reveal";
+import { SHIRT_PRICE, CAMP_SEASON } from "../../constants/camps/CampConstants";
+import { REGISTER_PATH } from "../../constants/navigation/NavigationConstants";
+import { surfaceProps } from "../../utils/marketing/SurfaceUtility";
+import { actionClass } from "../../utils/ui/ActionClassUtility";
+import CampIcon from "../ui/CampIcon";
 
 const JoinCallout = ({ surface }) => (
   <section {...surfaceProps(surface)} className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">

@@ -1,9 +1,9 @@
 // Captions always show, not on hover: phones have no hover.
-import Reveal from "../Reveal";
-import SectionIntro from "../SectionIntro";
+import Reveal from "../../../components/marketing/Reveal";
+import SectionIntro from "../../../components/marketing/SectionIntro";
 import { GALLERY, GALLERY_NOTES } from "../../../constants/camps/CampContentConstants";
 import { surfaceProps } from "../../../utils/marketing/SurfaceUtility";
-import Photo from "../../ui/Photo";
+import Photo from "../../../components/ui/Photo";
 
 const GallerySection = ({ surface }) => (
   <section {...surfaceProps(surface)} className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">
