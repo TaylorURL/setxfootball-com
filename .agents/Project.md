@@ -13,7 +13,7 @@
 Create React App runs a `postbuild` chain in `scripts/`:
 
 - `PrerenderService.js` writes each public route's first screen into its own HTML through `PrerenderRouteUtility.jsx`, which imports `src/App.jsx` and `src/components/app-shell/Root.jsx`. A wrong path there fails the build. `/auth`, `/dashboard`, `/staff` and `/payment` get the empty shell because they need a session; those four carry `noindex`. Without it, crawlers and first paint see an empty page.
-- Unmatched paths get `404.html` with a 404 status, which Vercel does on its own. `vercel.json` sets `framework` to null because the Create React App preset answers every unknown path with a 200.
+- Unmatched paths get `404.html` with a 404 status, set by the last route in `vercel.json`. Without that route, Vercel's Create React App preset answers every unknown path with the home page and a 200. A new function in `api/` must be added to the paths that route skips.
 - `RemoteFontRemovalService.js` removes the design system's Google Fonts `@import`; Geist comes from two local subset files, the first preloaded. Without it, the page waits on a remote font.
 - `HeroPreloadService.js` adds a hero photo preload with the same srcset and sizes as the img; it reads `src/constants/camps/CampContentConstants.js` and the sections in `src/views/home/parts/`. If the sizes disagree, the preload is a second, wasted download.
 - `ChunkPreloadService.js` preloads the chunk every route needs so it starts alongside `main.js`. Without it, that chunk loads late.
