@@ -4,7 +4,10 @@ import "./styles/index.css";
 import "./components/reactbits/reactbits.css";
 import App, { preloadRoute } from "./App";
 import Root from "./components/app-shell/Root";
+import addMissingFeatures from "./services/browser/BrowserSupportService";
 import WebVitalsService from "./services/analytics/WebVitalsService";
+
+addMissingFeatures();
 
 // The static head tags are for crawlers without JavaScript. React adds the SEO tags
 // beside them, not over them, so drop the static ones or a page has two canonicals.
