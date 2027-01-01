@@ -9,9 +9,8 @@ const GallerySection = ({ surface }) => (
   <section {...surfaceProps(surface)} className="relative bg-ds-bg py-16 sm:py-20 lg:py-24">
     <div className="mx-auto w-full max-w-[1160px] px-6 sm:px-10 lg:px-16">
       <Reveal>
-        <SectionIntro as="h1" eyebrow="Camp Memories" title="From the sideline.">
-          Snapshots from past seasons. The energy, the learning, and the friendships that keep this
-          camp going.
+        <SectionIntro as="h1" eyebrow="Camp Memories" title="Photos from past camp seasons.">
+          The energy, the learning, and the friendships that keep this camp going.
         </SectionIntro>
       </Reveal>
 
@@ -27,7 +26,7 @@ const GallerySection = ({ surface }) => (
             <figure className="group photo-frame relative h-full w-full shadow-hard">
               <Photo
                 image={item.image}
-                alt={`${item.caption} at SETX Youth Football Camp`}
+                alt={item.alt}
                 sizes="(min-width: 1024px) 30vw, 50vw"
                 priority={index === 0}
                 className="photo-zoom h-full w-full object-cover"

@@ -77,7 +77,12 @@ const ContactView = () => (
 
     <section className="bg-ds-bg py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1160px] px-6 sm:px-10 lg:px-16">
-        <SectionIntro as="h1" eyebrow="Contact" title="Ask us anything." className="max-w-3xl">
+        <SectionIntro
+          as="h1"
+          eyebrow="Contact"
+          title="Contact the football camp."
+          className="max-w-3xl"
+        >
           Two coaches run this camp around full-time jobs. A phone call reaches them fastest, and a
           text works when they are on the field.
         </SectionIntro>

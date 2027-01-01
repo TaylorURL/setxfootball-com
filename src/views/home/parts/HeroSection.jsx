@@ -31,8 +31,8 @@ const HeroSection = () => (
           <div className="animate-fade-in-up">
             <span className="eyebrow">Sign-Ups Open · {CAMP_SEASON}</span>
 
-            <h1 className="display mt-6 text-[3rem] text-ds-text sm:text-[4rem] lg:text-[5rem]">
-              Every kid plays.
+            <h1 className="display mt-6 text-[3rem] text-ds-text sm:text-[4rem]">
+              Youth football camp in Daisetta, Texas.
             </h1>
 
             <BlurText

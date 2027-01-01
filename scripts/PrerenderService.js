@@ -104,6 +104,21 @@ function withHead(shell, head) {
   return shell.replace(FALLBACK_TITLE, head).replace(FALLBACK_TAG, "");
 }
 
+// The shell's fallback head describes the home page, so a page behind a sign-in must not
+// carry its canonical or ask to be indexed.
+const FALLBACK_ROBOTS = /<meta\b(?=[^>]*\bname="robots")(?=[^>]*\bdata-seo-fallback\b)[^>]*>/;
+const FALLBACK_CANONICAL = /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bdata-seo-fallback\b)[^>]*>/;
+
+function withoutIndexing(shell) {
+  if (!FALLBACK_ROBOTS.test(shell) || !FALLBACK_CANONICAL.test(shell)) {
+    console.error("build/index.html has no fallback robots or canonical tag to replace");
+    process.exit(1);
+  }
+  return shell
+    .replace(FALLBACK_ROBOTS, '<meta name="robots" data-seo-fallback content="noindex, nofollow">')
+    .replace(FALLBACK_CANONICAL, "");
+}
+
 function bodyWords(html) {
   const body = html.slice(html.indexOf("<body"));
   const text = body
@@ -198,8 +213,9 @@ async function main() {
     fs.rmSync(`${outfile}.map`, { force: true });
   }
 
+  const hiddenShell = withoutIndexing(shell);
   for (const route of SHELL) {
-    writeRoute(route, shell);
+    writeRoute(route, hiddenShell);
   }
   console.log(`prerendered ${rendered} route(s); ${SHELL.length} left as the shell they serve now`);
 }

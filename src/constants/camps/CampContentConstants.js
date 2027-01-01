@@ -233,14 +233,54 @@ export const PLAYBOOK = [
 ];
 
 export const GALLERY = [
-  { image: PHOTOS.coachesOnField, span: "col-span-2 row-span-2", caption: "Coaches on the field" },
-  { image: PHOTOS.runningTheDrill, span: "col-span-1 row-span-1", caption: "Running the drill" },
-  { image: PHOTOS.firstContact, span: "col-span-1 row-span-1", caption: "First contact" },
-  { image: PHOTOS.ballInHand, span: "col-span-1 row-span-2", caption: "Ball in hand" },
-  { image: PHOTOS.sponsorWall, span: "col-span-2 row-span-1", caption: "The sponsor wall" },
-  { image: PHOTOS.blockingPads, span: "col-span-1 row-span-1", caption: "Blocking pads" },
-  { image: PHOTOS.warmUps, span: "col-span-1 row-span-1", caption: "Warm-ups" },
-  { image: PHOTOS.waterBreak, span: "col-span-2 row-span-1", caption: "Water break" },
+  {
+    image: PHOTOS.coachesOnField,
+    span: "col-span-2 row-span-2",
+    caption: "Coaches on the field",
+    alt: "Two camp coaches seen from behind, talking on the grass by the goalpost",
+  },
+  {
+    image: PHOTOS.runningTheDrill,
+    span: "col-span-1 row-span-1",
+    caption: "Running the drill",
+    alt: "A camper sprinting past a line of teammates during a running drill",
+  },
+  {
+    image: PHOTOS.firstContact,
+    span: "col-span-1 row-span-1",
+    caption: "First contact",
+    alt: "A camper tackling a blocking dummy while two coaches watch",
+  },
+  {
+    image: PHOTOS.ballInHand,
+    span: "col-span-1 row-span-2",
+    caption: "Ball in hand",
+    alt: "A camper holding a football, ready to throw, as another runs ahead",
+  },
+  {
+    image: PHOTOS.sponsorWall,
+    span: "col-span-2 row-span-1",
+    caption: "The sponsor wall",
+    alt: "Banner on the field fence thanking the camp's sponsors",
+  },
+  {
+    image: PHOTOS.blockingPads,
+    span: "col-span-1 row-span-1",
+    caption: "Blocking pads",
+    alt: "Young campers lined up with coaches behind a row of red step-over pads",
+  },
+  {
+    image: PHOTOS.warmUps,
+    span: "col-span-1 row-span-1",
+    caption: "Warm-ups",
+    alt: "Campers and a coach with arms raised during group warm-ups",
+  },
+  {
+    image: PHOTOS.waterBreak,
+    span: "col-span-2 row-span-1",
+    caption: "Water break",
+    alt: "Campers gathered in a large group on the field beside packs of bottled water",
+  },
 ];
 
 // Served from public/sponsors, not imported, so a sponsor change is just a file drop.
