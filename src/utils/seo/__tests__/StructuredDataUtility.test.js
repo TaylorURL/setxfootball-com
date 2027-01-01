@@ -24,7 +24,7 @@ describe("the static islands in the shell", () => {
   it("declare the publisher, the place, and what the camp sells", () => {
     const types = islandsOf(readShell()).map((body) => JSON.parse(body)["@type"]);
     expect(types).toEqual(
-      expect.arrayContaining(["Organization", "WebSite", "LocalBusiness", "Product"]),
+      expect.arrayContaining(["Organization", "WebSite", "SportsActivityLocation", "Product"]),
     );
   });
 

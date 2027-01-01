@@ -12,7 +12,7 @@ const StorySection = ({ surface }) => (
         <SectionIntro
           as="h1"
           eyebrow="Our Mission"
-          title="Built for our community."
+          title="About the SETX Youth Football Camp."
           className="max-w-4xl"
         >
           SETX Youth Football Camp was built to give every kid in Daisetta and Southeast Texas a
