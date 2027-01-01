@@ -12,7 +12,10 @@
     rule.id = "stylesheet-fallback";
     rule.textContent =
       '[style*="opacity:0"],[style*="opacity: 0"]' +
-      "{opacity:1!important;filter:none!important;transform:none!important}";
+      "{opacity:1!important;filter:none!important;transform:none!important}" +
+      // The same for the headings and sections the stylesheet itself holds back.
+      ".scroll-animate{opacity:1!important;transform:none!important}" +
+      ".rb-blur-word{animation:none!important}";
     (document.head || document.documentElement).appendChild(rule);
   }
   // A <picture> won't fall back to the next format by itself, so a failed source is retried
@@ -317,6 +320,12 @@
   window.addEventListener(
     "error",
     function (event) {
+      // A browser too old to read a script never runs the code that fades the page in, so the
+      // prerendered page is shown as it stands.
+      if (event.error && event.error.name === "SyntaxError") {
+        readable();
+        return;
+      }
       var link = event.target;
       if (!link) return;
       if (link.tagName === "IMG") {
